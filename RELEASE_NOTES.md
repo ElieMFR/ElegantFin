@@ -24,7 +24,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 - TV: the checkbox you move to with the remote shows a thick white outline.
 - TV: in a selected episode row, the duration and rating are now readable.
 - TV: a hidden blur is removed from full-screen menus, with no visible change.
-- Keyboard: a selected section header in the filters turns white.
+- Keyboard: a section header in the filters turns white when focused.
 - Books: the read button now shows Jellyfin's label in your language (Play or Resume in English) instead of "Read".
 - Desktop and phone: a disabled main button now looks dimmed.
 
@@ -640,7 +640,7 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 #### v1.5.11 : Lecteur au téléphone, cibles tactiles, focus TV et clavier
 
 - Téléphone : dans le lecteur, un titre long s'affiche en entier et les boutons du haut restent à l'écran.
-- Téléphone : le groupe de boutons de la barre du haut, le bouton Lecture des cartes et les onglets de l'accueil sont plus faciles à toucher.
+- Téléphone : le groupe de boutons de la barre du haut, le bouton Lire des cartes et les onglets de l'accueil sont plus faciles à toucher.
 - Téléphone : l'espace vide sous le mini-lecteur n'est plus doublé.
 - Téléphone en paysage : l'en-tête garde désormais une marge latérale pour l'encoche.
 - TV : la surbrillance blanche des liens de série et de saison d'une fiche n'est plus coupée.
@@ -648,7 +648,7 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 - TV : la case atteinte avec la télécommande affiche un contour blanc épais.
 - TV : sur la ligne d'épisode sélectionnée, la durée et la note sont désormais lisibles.
 - TV : un flou caché est retiré des menus plein écran, sans changement visible.
-- Clavier : l'en-tête de section sélectionné dans les filtres devient blanc.
+- Clavier : dans les filtres, un en-tête de section devient blanc quand il a le focus.
 - Livres : le bouton de lecture affiche désormais le libellé de Jellyfin dans votre langue (« Lire » ou « Reprendre » en français) au lieu de « Read ».
 - PC et téléphone : un bouton principal désactivé paraît maintenant atténué.
 
