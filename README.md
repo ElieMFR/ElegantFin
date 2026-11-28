@@ -52,7 +52,7 @@ ElegantFin Cinema Edition is a Jellyfin theme inspired by streaming platforms, b
 *   **Details**: glass dialogs and menus, a modern player bar, thin scrollbars.
 *   **Plugins**: dedicated styling for Jellyfin Enhanced, Media Carousel and Editor's Choice.
 *   **Fonts included**: Inter and Material Icons ship with the theme, nothing is loaded from Google.
-*   **Older devices and reduced motion**: old TVs and browsers keep a clean interface, and most animations switch off when the system asks for reduced motion.
+*   **Older devices and reduced motion**: fallbacks are provided for old TVs and browsers (not verified with every release), and most animations switch off when the system asks for reduced motion.
 
 ## 📦 Installation
 
@@ -71,7 +71,7 @@ ElegantFin Cinema Edition is a Jellyfin theme inspired by streaming platforms, b
     ```
 4.  Reload the page (`Ctrl+F5`). On a TV, close and reopen the Jellyfin app.
 
-**For your account only:** paste the same line in **Settings → Display → Custom CSS code**.
+**For your account, on one device only:** paste the same line in **Settings → Display → Custom CSS code**, then click **Save**. It isn't synced to your other devices.
 
 ### 📌 Pin a version
 
@@ -141,8 +141,10 @@ Other plugins keep their own look.
 | Issue | Solution |
 |-------|----------|
 | **The theme doesn't show** | The `@import` line must be the **first** line of the field. Click **Save**, then `Ctrl+F5`. |
-| **A TV still shows the old version** | Close and reopen the app. If it persists, [pin a version](#-pin-a-version). |
-| **`@main` hasn't updated yet** | The CDN can take a few hours (up to 12 h). Pin the new version to get it right away. |
+| **It shows on some devices only** | On the device without the theme, in **Settings → Display**, untick **Disable server-provided custom CSS code**, then click **Save**. |
+| **The Dashboard keeps its usual look** | Normal: Jellyfin doesn't load custom CSS on the Dashboard. |
+| **A TV still shows the old version** | Close and reopen the app. If the old version stays (a device may keep the file for up to 7 days), [pin a version](#-pin-a-version). |
+| **`@main` hasn't updated yet** | The CDN can take up to 12 hours, and a device that already loaded the file may keep it for up to 7 days. Pin the new version to get it right away. |
 | **Square icons on an LG TV** | Add `--iconPack: 'Material Icons';` in a `:root { }` block after the import. |
 | **No arrows on the home tabs in Firefox** | Normal: these arrows need a recent Chrome or Edge. Firefox keeps a thin scrollbar. |
 | **A plugin doesn't match the rest** | Only the [plugins listed above](#-supported-plugins) are styled. Open an issue to suggest one. |
@@ -155,6 +157,8 @@ ElegantFin Cinema Edition goes well with [**NotifySync**](https://github.com/Eli
 
 - **Original theme:** [ElegantFin](https://github.com/lscambo13/ElegantFin) by [lscambo13](https://github.com/lscambo13)
 - **Cinema Edition:** [ElieMFR](https://github.com/ElieMFR)
+- **Styles adapted from:** [elegantfin-jf12](https://github.com/mihaif7/elegantfin-jf12) by mihaif7 (GPL-2.0)
+- **Fonts:** [Inter](./Theme/fonts/LICENSE-Inter-OFL.txt) (SIL OFL 1.1) and [Material Icons Round](./Theme/fonts/LICENSE-MaterialIconsRound-Apache-2.0.txt) (Apache 2.0)
 
 Bug reports and suggestions are welcome on [GitHub](https://github.com/ElieMFR/ElegantFin/issues).
 
@@ -190,7 +194,7 @@ ElegantFin Cinema Edition est un thème Jellyfin inspiré des plateformes de str
 *   **Détails** : fenêtres et menus en verre, barre du lecteur moderne, barres de défilement fines.
 *   **Plugins** : un habillage dédié pour Jellyfin Enhanced, Media Carousel et Editor's Choice.
 *   **Polices incluses** : Inter et Material Icons sont livrées avec le thème, rien n'est chargé depuis Google.
-*   **Anciens appareils et mouvement réduit** : une ancienne TV ou un vieux navigateur garde une interface propre, et la plupart des animations se coupent quand le système demande moins de mouvement.
+*   **Anciens appareils et mouvement réduit** : des replis sont prévus pour les anciennes TV et les vieux navigateurs (non vérifiés à chaque version), et la plupart des animations se coupent quand le système demande moins de mouvement.
 
 ## 📦 Installation
 
@@ -209,7 +213,7 @@ ElegantFin Cinema Edition est un thème Jellyfin inspiré des plateformes de str
     ```
 4.  Rechargez la page (`Ctrl+F5`). Sur une TV, fermez puis rouvrez l'appli Jellyfin.
 
-**Pour votre compte seulement :** collez la même ligne dans **Paramètres → Affichage → Code CSS personnalisé**.
+**Pour votre compte, sur un seul appareil :** collez la même ligne dans **Paramètres → Affichage → Code CSS personnalisé**, puis cliquez sur **Sauvegarder**. Elle n'est pas synchronisée avec vos autres appareils.
 
 ### 📌 Figer une version
 
@@ -279,8 +283,10 @@ Les autres plugins gardent leur propre apparence.
 | Problème | Solution |
 |----------|----------|
 | **Le thème ne s'affiche pas** | La ligne `@import` doit être la **première** du champ. Cliquez sur **Sauvegarder**, puis `Ctrl+F5`. |
-| **Une TV affiche encore l'ancienne version** | Fermez puis rouvrez l'appli. Si ça persiste, [figez une version](#-figer-une-version). |
-| **`@main` n'est pas encore à jour** | Le CDN peut mettre quelques heures (jusqu'à 12 h). Figez la nouvelle version pour l'avoir tout de suite. |
+| **Il ne s'affiche que sur certains appareils** | Sur l'appareil sans thème, dans **Paramètres → Affichage**, décochez **Désactiver le code CSS personnalisé fourni par le serveur**, puis cliquez sur **Sauvegarder**. |
+| **Le tableau de bord garde son apparence habituelle** | Normal : Jellyfin n'y charge pas le CSS personnalisé. |
+| **Une TV affiche encore l'ancienne version** | Fermez puis rouvrez l'appli. Si l'ancienne version reste (un appareil peut garder le fichier jusqu'à 7 jours), [figez une version](#-figer-une-version). |
+| **`@main` n'est pas encore à jour** | Le CDN peut mettre jusqu'à 12 heures, et un appareil qui a déjà chargé le fichier peut le garder jusqu'à 7 jours. Figez la nouvelle version pour l'avoir tout de suite. |
 | **Icônes carrées sur une TV LG** | Ajoutez `--iconPack: 'Material Icons';` dans un bloc `:root { }` après l'import. |
 | **Pas de flèches sur les onglets de l'accueil dans Firefox** | Normal : ces flèches demandent un Chrome ou un Edge récent. Firefox garde une fine barre de défilement. |
 | **Un plugin ne ressemble pas au reste** | Seuls les [plugins listés plus haut](#-plugins-pris-en-charge) sont habillés. Ouvrez une issue pour en proposer un. |
@@ -293,6 +299,8 @@ ElegantFin Cinema Edition va bien avec [**NotifySync**](https://github.com/ElieM
 
 - **Thème original :** [ElegantFin](https://github.com/lscambo13/ElegantFin) de [lscambo13](https://github.com/lscambo13)
 - **Édition Cinéma :** [ElieMFR](https://github.com/ElieMFR)
+- **Styles adaptés de :** [elegantfin-jf12](https://github.com/mihaif7/elegantfin-jf12) de mihaif7 (GPL-2.0)
+- **Polices :** [Inter](./Theme/fonts/LICENSE-Inter-OFL.txt) (SIL OFL 1.1) et [Material Icons Round](./Theme/fonts/LICENSE-MaterialIconsRound-Apache-2.0.txt) (Apache 2.0)
 
 Signalements de bugs et suggestions bienvenus sur [GitHub](https://github.com/ElieMFR/ElegantFin/issues).
 
