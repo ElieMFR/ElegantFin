@@ -19,6 +19,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 - Phones: the top bar button group, the Play button on cards and the home tabs are easier to tap.
 - Phones: the empty space under the mini player is no longer doubled.
 - Phones in landscape: the header now keeps a side margin for the notch.
+- TV: the white highlight on the series and season links of a detail page is no longer cut off.
 - TV: the checkbox you move to with the remote shows a thick white outline.
 - TV: in a selected episode row, the duration and rating are now readable.
 - TV: a hidden blur is removed from full-screen menus, with no visible change.
@@ -641,6 +642,7 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 - Téléphone : le groupe de boutons de la barre du haut, le bouton Lecture des cartes et les onglets de l'accueil sont plus faciles à toucher.
 - Téléphone : l'espace vide sous le mini-lecteur n'est plus doublé.
 - Téléphone en paysage : l'en-tête garde désormais une marge latérale pour l'encoche.
+- TV : la surbrillance blanche des liens de série et de saison d'une fiche n'est plus coupée.
 - TV : la case atteinte avec la télécommande affiche un contour blanc épais.
 - TV : sur la ligne d'épisode sélectionnée, la durée et la note sont désormais lisibles.
 - TV : un flou caché est retiré des menus plein écran, sans changement visible.

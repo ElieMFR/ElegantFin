@@ -5092,6 +5092,18 @@ html:lang(fr) .visualLoginForm::before {
 .layout-mobile #itemDetailPage .nameContainer:has(.subtitle) h1.parentName {
     font-size: 1.5em !important;
 }
+.layout-tv #itemDetailPage .nameContainer > h1.parentName,
+.layout-tv #itemDetailPage .nameContainer > h3.subtitle {
+    overflow: visible !important;
+}
+.layout-tv #itemDetailPage .nameContainer > h1.parentName bdi {
+    padding: 0.15em 0.25em !important;
+    margin: -0.15em -0.25em !important;
+}
+.layout-tv #itemDetailPage .nameContainer h1.parentName a:focus,
+.layout-tv #itemDetailPage .nameContainer h3.subtitle a:focus {
+    text-shadow: none !important;
+}
 .editorsChoiceContainer {
     margin-bottom: 2em;
 }

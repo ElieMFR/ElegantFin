@@ -7958,6 +7958,26 @@ html:lang(fr) .visualLoginForm::before {
     font-size: 1.5em !important;   /* = .layout-mobile .subtitle */
 }
 
+/* TV : la pastille de focus des liens « série » et « saison » dépasse de 0.15em,
+   et le titre coupait ce débord (`overflow: hidden`) : coins carrés, haut rasé.
+   Le `bdi` coupe aussi (limite de lignes) : le padding lui fait la place, la
+   marge négative garde la page en place. Sans `:has()`, pour les vieilles TV. */
+.layout-tv #itemDetailPage .nameContainer > h1.parentName,
+.layout-tv #itemDetailPage .nameContainer > h3.subtitle {
+    overflow: visible !important;
+}
+
+.layout-tv #itemDetailPage .nameContainer > h1.parentName bdi {
+    padding: 0.15em 0.25em !important;
+    margin: -0.15em -0.25em !important;
+}
+
+/* Texte noir sur la pastille blanche : l'ombre du titre y faisait un halo gris. */
+.layout-tv #itemDetailPage .nameContainer h1.parentName a:focus,
+.layout-tv #itemDetailPage .nameContainer h3.subtitle a:focus {
+    text-shadow: none !important;
+}
+
 /* ============================================================
    FIN CINEMA FEATURES
    ============================================================ */
