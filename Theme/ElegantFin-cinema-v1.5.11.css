@@ -7978,6 +7978,32 @@ html:lang(fr) .visualLoginForm::before {
     text-shadow: none !important;
 }
 
+/* TV : titre sous les cartes Seerr (Jellyfin Enhanced). Le lien, en `inline-flex`,
+   prenait la largeur du titre entier : `.cardText` le tranchait sans « … », pastille
+   de focus comprise. La marge laisse la place du contour ; le plugin impose
+   `margin: 0`. Sans `:has()`, pour les vieilles TV. */
+.layout-tv .jellyseerr-card .cardText-first {
+    overflow: visible !important;
+}
+
+.layout-tv .cardText-first > a.jellyseerr-more-info-link {
+    display: inline-block !important;
+    max-width: calc(100% - 0.3em);
+    vertical-align: top;
+    margin: 0 0.15em !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.layout-tv .cardText-first > a.jellyseerr-more-info-link bdi {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ============================================================
    FIN CINEMA FEATURES
    ============================================================ */

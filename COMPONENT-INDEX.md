@@ -9,7 +9,7 @@ sinon on en corrige une pendant qu'une autre, ailleurs, continue de gagner.
 C'est exactement ce qui a produit la régression v1.2.88 sur le bouton skip,
 dont les huit règles s'étalaient sur 3 700 lignes.
 
-Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
+Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8198 lignes.
 
 | Composant | Règles | Zones | Lignes |
 |---|---:|---:|---|
@@ -18,7 +18,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `cardImageContainer` | 21 | 13 | 462, 530, 866, 894–923, 958, 1016–1040, 6265–6269, 6349, 7058, 7174, 7214, 7340–7359, 7480 |
 | `material-icons` | 17 | 13 | 393–412, 1794, 1892, 1945, 3613, 3781, 3853–3859, 3979, 4143, 4710, 5253, 5287–5295, 5921 |
 | `itemDetailPage` | 23 | 12 | 1637, 1718, 1803, 1830, 2059–2099, 2134–2149, 2185–2189, 2299, 2611, 4845, 5146, 7919–7976 |
-| `skinHeader` | 21 | 12 | 296, 1718, 4123–4139, 4517, 4563–4590, 6119–6123, 6558, 6614–6622, 6692–6724, 7158, 7311, 8010 |
+| `skinHeader` | 21 | 12 | 296, 1718, 4123–4139, 4517, 4563–4590, 6119–6123, 6558, 6614–6622, 6692–6724, 7158, 7311, 8036 |
 | `js` | 13 | 12 | 330, 360, 1704–1718, 1803, 2370, 2973, 3417, 3755, 5921, 6930, 7263, 7506 |
 | `emby-button` | 14 | 11 | 657–674, 701–719, 3251, 3385–3392, 3801, 3834, 3946, 4004, 4736, 5429, 5482 |
 | `nameContainer` | 30 | 9 | 731, 2306–2329, 2370, 2399, 2434–2481, 2518, 2549–2553, 5677–5730, 7919–7976 |
@@ -31,7 +31,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `card-hoverable` | 22 | 7 | 547, 914–1009, 6269, 7076, 7214–7253, 7340, 7731 |
 | `listItem` | 19 | 7 | 314, 674, 2566, 4630–4656, 4687–4727, 4772, 7708–7725 |
 | `loginPage` | 19 | 7 | 3940–3946, 6123–6157, 6195–6214, 6250–6269, 7105, 7154, 7469–7496 |
-| `emby-tab-button` | 12 | 7 | 674, 741–750, 1127, 3915, 6775–6786, 6814–6831, 8022 |
+| `emby-tab-button` | 12 | 7 | 674, 741–750, 1127, 3915, 6775–6786, 6814–6831, 8048 |
 | `navMenuOption` | 12 | 7 | 674, 770–780, 4192, 4697, 4727, 4826–4831, 7382–7393 |
 | `paper-icon-button-light` | 12 | 7 | 619–674, 1718, 1794, 1892, 3553–3573, 5429, 5566 |
 | `nowPlayingBar` | 7 | 7 | 330, 3175, 6401, 7121, 7208, 7297, 7671 |
@@ -61,6 +61,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `sectionTitleTextButton` | 9 | 4 | 473, 5206–5214, 5241–5253, 5287–5295 |
 | `skip-button` | 9 | 4 | 674, 3924, 5405–5439, 5466–5484 |
 | `backgroundContainer` | 8 | 4 | 2153, 2677, 2718–2736, 2768 |
+| `cardText-first` | 8 | 4 | 963, 3619–3645, 6330, 7981–8000 |
 | `detailRibbon` | 8 | 4 | 1662–1686, 1898, 1983–1995, 7914 |
 | `button-submit` | 7 | 4 | 3940–3946, 4034, 6250–6258, 7793–7808 |
 | `visualCardBox` | 7 | 4 | 451, 875–888, 914–919, 1045 |
@@ -68,6 +69,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `cardText-secondary` | 6 | 4 | 314, 963, 3645–3649, 7236–7244 |
 | `skinHeader-blurred` | 6 | 4 | 6119, 6582–6589, 7311, 7671–7690 |
 | `squareCard` | 6 | 4 | 898, 2553, 2589–2607, 6219–6223 |
+| `cardText` | 5 | 4 | 963–973, 3645, 7485, 7981 |
 | `itemsContainer` | 4 | 4 | 785, 1830, 1865, 5146 |
 | `raised` | 4 | 4 | 674, 760, 3801, 3834 |
 | `tsx` | 4 | 4 | 1141, 1718, 4517, 4594 |
@@ -83,7 +85,6 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `listItemBodyText` | 6 | 3 | 4651–4670, 4710, 7725 |
 | `mediaInfoItem` | 6 | 3 | 1902–1945, 4719, 7263 |
 | `actionSheetContent` | 5 | 3 | 4764–4768, 7105–7121, 7147 |
-| `cardText-first` | 5 | 3 | 963, 3619–3645, 6330 |
 | `detailPagePrimaryContent` | 5 | 3 | 1675–1691, 2505, 7323 |
 | `dialog` | 5 | 3 | 3469–3479, 7105–7121, 7147 |
 | `dialog-fullscreen` | 5 | 3 | 3479, 7105–7121, 7147 |
@@ -95,8 +96,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `secondary` | 5 | 3 | 314, 4660–4670, 4710 |
 | `album` | 4 | 3 | 2299, 2558–2562, 2598 |
 | `cardPadder` | 4 | 3 | 447, 1045, 3636–3640 |
-| `cardText` | 4 | 3 | 963–973, 3645, 7485 |
-| `emby-scrollbuttons` | 4 | 3 | 1883–1888, 7506, 8056 |
+| `emby-scrollbuttons` | 4 | 3 | 1883–1888, 7506, 8082 |
 | `folder` | 4 | 3 | 1983–1988, 3755, 3817 |
 | `formDialogFooter` | 4 | 3 | 3537, 4041, 7742–7766 |
 | `infoWrapper` | 4 | 3 | 2242–2247, 2505, 2533 |
@@ -156,7 +156,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `cardOverlayButtonIcon` | 3 | 2 | 1057–1069, 1152 |
 | `castCollapsible` | 3 | 2 | 866, 3631–3640 |
 | `detailPageSecondaryContainer` | 3 | 2 | 1670–1695, 1820 |
-| `emby-scrollbuttons-button` | 3 | 2 | 1892, 8063–8070 |
+| `emby-scrollbuttons-button` | 3 | 2 | 1892, 8089–8096 |
 | `guestCastContent` | 3 | 2 | 866, 3631–3640 |
 | `guide-channelHeaderCell` | 3 | 2 | 674, 5887–5903 |
 | `guide-date-tab-button` | 3 | 2 | 674, 4015–4023 |
@@ -174,9 +174,9 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `collapseContent` | 2 | 2 | 3542, 4039 |
 | `collectionItemsContainer` | 2 | 2 | 1830, 5070 |
 | `content-primary` | 2 | 2 | 5140, 5189 |
-| `editorsChoiceContainer` | 2 | 2 | 6930, 7981 |
+| `editorsChoiceContainer` | 2 | 2 | 6930, 8007 |
 | `editorsChoiceItemBanner` | 2 | 2 | 6930, 7690 |
-| `editorsChoiceItemOverview` | 2 | 2 | 7981, 8074 |
+| `editorsChoiceItemOverview` | 2 | 2 | 8007, 8100 |
 | `f5f5f5` | 2 | 2 | 5405, 5444 |
 | `fieldDescription` | 2 | 2 | 314, 7808 |
 | `formDialogFooter-clear` | 2 | 2 | 3537, 4041 |
@@ -197,7 +197,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `runtime` | 2 | 2 | 6287, 6315 |
 | `sectionTitleContainer-cards` | 2 | 2 | 5218, 5283 |
 | `sidebarHeader` | 2 | 2 | 4179, 7399 |
-| `splide` | 2 | 2 | 6930, 8030 |
+| `splide` | 2 | 2 | 6930, 8056 |
 | `tagline` | 2 | 2 | 2668, 4937 |
 | `upNextDialog-title` | 2 | 2 | 5335, 5369 |
 | `vertical-list` | 2 | 2 | 1865, 7909 |
@@ -210,7 +210,7 @@ Source indexée : `ElegantFin-cinema-v1.5.11.css` — 8172 lignes.
 | `itemProgressBar` | 6 | 1 | 2883–2917 |
 | `streaming-lookup-container` | 6 | 1 | 3273–3318 |
 | `trackSelectionFieldContainer` | 6 | 1 | 4900–4923 |
-| `editorsChoiceScrollButtonsContainer` | 5 | 1 | 8030–8070 |
+| `editorsChoiceScrollButtonsContainer` | 5 | 1 | 8056–8096 |
 | `emby-select-withcolor` | 5 | 1 | 5580–5644 |
 | `innerCardFooter` | 5 | 1 | 3432–3461 |
 | `chapterCardImageContainer` | 4 | 1 | 3432–3461 |
