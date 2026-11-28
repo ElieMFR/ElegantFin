@@ -1116,6 +1116,21 @@ body {
     font-size: 60%;
 }
 
+/* Téléphone : cibles tactiles d'au moins 44 px (avant : groupe de la barre 30,
+   Lecture sur carte 39, onglets 36). */
+.layout-mobile .MuiAppBar-root .MuiButtonGroup-root > .MuiButton-root,
+.layout-mobile .cardOverlayButton {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.layout-mobile .sectionTabs .emby-tab-button,
+.layout-mobile .sectionTabs .emby-tab-button-active {
+    height: 44px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
 .layout-mobile .cardOverlayButton-br,
 [dir="ltr"] .layout-mobile .cardOverlayButton-br {
     bottom: 0.25em;
@@ -3691,6 +3706,14 @@ progress + span {
     }
 }
 
+/* TV : la case focalisée ne se distinguait que par la couleur de son bord.
+   `:not(:checked)` : sans lui, la règle ci-dessus (plus précise) l'emporte. */
+.layout-tv .emby-checkbox:focus + span + .checkboxOutline,
+.layout-tv .emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+    outline: 3px solid #fff !important;
+    outline-offset: 3px !important;
+}
+
 .cardIndicators {
     -webkit-align-items: center;
     align-items: center;
@@ -3953,10 +3976,8 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
     justify-content: flex-start;
 }
 
-/* Book "Play" button → show "Read" (language-neutral — removed [title="Play"] qualifier) */
-.mainDetailButtons:has(.detailButton[data-type="Book"]) .btnPlay:after {
-    content: "Read";
-}
+/* Bouton de lecture d'un livre : icône de livre. Le libellé reste celui de
+   Jellyfin, traduit (un « Read » en dur s'y substituait). */
 
 .mainDetailButtons:has(.detailButton[data-type="Book"]) .btnPlay .material-icons.play_arrow:before {
     content: "book";
@@ -4595,6 +4616,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
     background-color: #e8e8e8 !important;
 }
 
+/* Désactivé : le blanc forcé ci-dessus le rendait identique à un bouton actif. */
+.MuiButton-containedPrimary.Mui-disabled {
+    opacity: 0.3;
+}
+
 .listItemImage {
     border-radius: var(--smallRadius);
     margin-right: 0.75em !important;
@@ -4688,6 +4714,14 @@ div[data-role="controlgroup"] a.ui-btn-active {
 .listItem:focus .listItemMediaInfo,
 .listItem:focus .material-icons {
     color: #000 !important;
+}
+
+/* TV : les pastilles de la rangée focalisée (durée, note, classification)
+   gardaient leur texte clair sur le fond blanc. */
+.layout-tv .listItem:focus .mediaInfoItem:not(.endsAt),
+.layout-tv .listItem:focus .mediaInfoOfficialRating {
+    color: #000 !important;
+    border-color: rgba(0, 0, 0, 0.35) !important;
 }
 
 .listItem:active,
@@ -5065,6 +5099,12 @@ div[data-role="controlgroup"] a.ui-btn-active {
    par MUI. Sans effet en legacy : aucun `Paper` n'y est rendu. */
 .alphaPicker-fixed-right .MuiPaper-root {
     background-color: transparent;
+}
+
+/* Téléphone : la barre grandit avec les boutons de 44 px ; Jellyfin fige le haut
+   de l'index à 144 px, 2 px passaient sous elle. */
+.layout-mobile .alphaPicker-fixed-right.MuiBox-root {
+    margin-top: 2px;
 }
 
 .alphaPicker-vertical {
@@ -6034,6 +6074,17 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
     border-radius: var(--smallRadius);
 }
 
+/* Focus clavier d'un en-tête de section : blanc plein, comme le reste. */
+.MuiAccordionSummary-root.Mui-focusVisible {
+    background-color: #fff !important;
+}
+
+.MuiAccordionSummary-root.Mui-focusVisible,
+.MuiAccordionSummary-root.Mui-focusVisible .MuiTypography-root,
+.MuiAccordionSummary-root.Mui-focusVisible .MuiSvgIcon-root {
+    color: #000 !important;
+}
+
 .MuiPopover-paper .MuiButton-root {
     border-radius: var(--largeRadius);
 }
@@ -6656,6 +6707,13 @@ html:lang(fr) .visualLoginForm::before {
     overflow: visible !important;
 }
 
+/* Jellyfin 12, lecteur au téléphone : l'en-tête est une boîte MUI dont le titre
+   et les boutons passent à la ligne. Figé à 3em (43 px à 393 px de large), un titre
+   long était coupé (y=46) et les boutons sortaient de l'écran visible (y=89). */
+.skinHeader.osdHeader.MuiBox-root {
+    height: auto !important;
+}
+
 .osdHeader .headerButton,
 .skinHeader.osdHeader .headerButton {
     height: 2.75em !important;
@@ -7054,6 +7112,12 @@ html:lang(fr) .visualLoginForm::before {
     -webkit-backdrop-filter: none !important;
 }
 
+/* Menus plein écran : le flou était calculé derrière un fond opaque. */
+.layout-tv .actionSheet.dialog-fullscreen {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
 /* v1.2.50 — TV : le blur des panneaux "verre" est coupé juste au-dessus (perf).
    Sans flou, leur fond translucide (ou absent côté Jellyfin) laisse passer la
    vidéo/le contenu → illisible en lecture (menu réglages, carte "épisode suivant",
@@ -7256,10 +7320,6 @@ html:lang(fr) .visualLoginForm::before {
     padding-top: env(safe-area-inset-top, 0) !important;
 }
 
-.layout-mobile .nowPlayingBar {
-    padding-bottom: env(safe-area-inset-bottom, 0);
-}
-
 /* Landscape iPhone: notch at left/right depending on rotation.
    v1.2.41: removed .detailPagePrimaryContent from this block — it has
    `padding-left/right: var(--sidePadding) !important` (see
@@ -7267,8 +7327,8 @@ html:lang(fr) .visualLoginForm::before {
    env() padding never applied there (dead rule). Container keeps it. */
 @media screen and (orientation: landscape) {
     .layout-mobile .skinHeader {
-        padding-left: env(safe-area-inset-left, 0);
-        padding-right: env(safe-area-inset-right, 0);
+        padding-left: env(safe-area-inset-left, 0) !important;
+        padding-right: env(safe-area-inset-right, 0) !important;
     }
     .layout-mobile .detailPagePrimaryContainer {
         padding-left: env(safe-area-inset-left, 0);

@@ -642,6 +642,17 @@ body {
     padding: 1em;
     font-size: 60%;
 }
+.layout-mobile .MuiAppBar-root .MuiButtonGroup-root > .MuiButton-root,
+.layout-mobile .cardOverlayButton {
+    min-width: 44px;
+    min-height: 44px;
+}
+.layout-mobile .sectionTabs .emby-tab-button,
+.layout-mobile .sectionTabs .emby-tab-button-active {
+    height: 44px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
 .layout-mobile .cardOverlayButton-br,
 [dir="ltr"] .layout-mobile .cardOverlayButton-br {
     bottom: 0.25em;
@@ -2405,6 +2416,11 @@ progress + span {
         outline: var(--borderWidth) solid rgba(255, 255, 255, 0.95);
     }
 }
+.layout-tv .emby-checkbox:focus + span + .checkboxOutline,
+.layout-tv .emby-checkbox:focus:not(:checked) + span + .checkboxOutline {
+    outline: 3px solid #fff !important;
+    outline-offset: 3px !important;
+}
 .cardIndicators {
     -webkit-align-items: center;
     align-items: center;
@@ -2588,9 +2604,6 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
     -webkit-justify-content: unset;
     align-content: unset;
     justify-content: flex-start;
-}
-.mainDetailButtons:has(.detailButton[data-type="Book"]) .btnPlay:after {
-    content: "Read";
 }
 .mainDetailButtons:has(.detailButton[data-type="Book"]) .btnPlay .material-icons.play_arrow:before {
     content: "book";
@@ -2918,6 +2931,9 @@ div[data-role="controlgroup"] a.ui-btn-active {
 .MuiButton-containedPrimary:hover {
     background-color: #e8e8e8 !important;
 }
+.MuiButton-containedPrimary.Mui-disabled {
+    opacity: 0.3;
+}
 .listItemImage {
     border-radius: var(--smallRadius);
     margin-right: 0.75em !important;
@@ -2993,6 +3009,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
 .listItem:focus .listItemMediaInfo,
 .listItem:focus .material-icons {
     color: #000 !important;
+}
+.layout-tv .listItem:focus .mediaInfoItem:not(.endsAt),
+.layout-tv .listItem:focus .mediaInfoOfficialRating {
+    color: #000 !important;
+    border-color: rgba(0, 0, 0, 0.35) !important;
 }
 .listItem:active,
 .navMenuOption:active {
@@ -3261,6 +3282,9 @@ div[data-role="controlgroup"] a.ui-btn-active {
 }
 .alphaPicker-fixed-right .MuiPaper-root {
     background-color: transparent;
+}
+.layout-mobile .alphaPicker-fixed-right.MuiBox-root {
+    margin-top: 2px;
 }
 .alphaPicker-vertical {
     height: 70%;
@@ -3916,6 +3940,14 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
 .MuiPopover-paper .MuiAccordionSummary-root {
     border-radius: var(--smallRadius);
 }
+.MuiAccordionSummary-root.Mui-focusVisible {
+    background-color: #fff !important;
+}
+.MuiAccordionSummary-root.Mui-focusVisible,
+.MuiAccordionSummary-root.Mui-focusVisible .MuiTypography-root,
+.MuiAccordionSummary-root.Mui-focusVisible .MuiSvgIcon-root {
+    color: #000 !important;
+}
 .MuiPopover-paper .MuiButton-root {
     border-radius: var(--largeRadius);
 }
@@ -4361,6 +4393,9 @@ html:lang(fr) .visualLoginForm::before {
     padding: 0 0.5em !important;
     overflow: visible !important;
 }
+.skinHeader.osdHeader.MuiBox-root {
+    height: auto !important;
+}
 .osdHeader .headerButton,
 .skinHeader.osdHeader .headerButton {
     height: 2.75em !important;
@@ -4588,6 +4623,10 @@ html:lang(fr) .visualLoginForm::before {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
+.layout-tv .actionSheet.dialog-fullscreen {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
 .layout-tv .actionSheet,
 .layout-tv .actionSheetContent,
 .layout-tv .dialog:not(.dialog-fullscreen),
@@ -4684,13 +4723,10 @@ html:lang(fr) .visualLoginForm::before {
 .layout-mobile .skinHeader {
     padding-top: env(safe-area-inset-top, 0) !important;
 }
-.layout-mobile .nowPlayingBar {
-    padding-bottom: env(safe-area-inset-bottom, 0);
-}
 @media screen and (orientation: landscape) {
     .layout-mobile .skinHeader {
-        padding-left: env(safe-area-inset-left, 0);
-        padding-right: env(safe-area-inset-right, 0);
+        padding-left: env(safe-area-inset-left, 0) !important;
+        padding-right: env(safe-area-inset-right, 0) !important;
     }
     .layout-mobile .detailPagePrimaryContainer {
         padding-left: env(safe-area-inset-left, 0);
