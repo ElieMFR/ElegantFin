@@ -39,7 +39,7 @@ ElegantFin Cinema Edition is a Jellyfin theme inspired by streaming platforms, b
 - [📱 Compatibility](#-compatibility)
 - [🔌 Supported Plugins](#-supported-plugins)
 - [❓ Troubleshooting](#-troubleshooting)
-- [🔔 Recommended Plugin](#-recommended-plugin)
+- [🔔 My Other Jellyfin Projects](#-my-other-jellyfin-projects)
 - [👥 Authors & Credits](#-authors--credits)
 
 ## ✨ Key Features
@@ -52,7 +52,7 @@ ElegantFin Cinema Edition is a Jellyfin theme inspired by streaming platforms, b
 *   **Details**: glass dialogs and menus, a modern player bar, thin scrollbars.
 *   **Plugins**: dedicated styling for Jellyfin Enhanced, Media Carousel and Editor's Choice.
 *   **Fonts included**: Inter and Material Icons ship with the theme, nothing is loaded from Google.
-*   **Older devices and reduced motion**: fallbacks are provided for old TVs and browsers (not verified with every release), and most animations switch off when the system asks for reduced motion.
+*   **Older devices and reduced motion**: fallbacks are included for older TVs and browsers, and most animations switch off when the system asks for reduced motion.
 
 ## 📦 Installation
 
@@ -118,12 +118,12 @@ Most of these options come from the original ElegantFin. Add them **after** the 
 |----------|--------|
 | **Jellyfin 12** | Target |
 | **Chrome, Edge, Firefox** | Supported |
-| **Safari** | Should work, not tested |
+| **Safari** | Expected to work, feedback welcome |
 | **Jellyfin Android app** | Supported |
 | **Samsung Tizen** (community app) | Supported, tested on a real TV |
 | **Android TV apps based on the Jellyfin web interface** | Supported, tested on an Android TV box |
-| **LG webOS** | Should work, not tested (may need the icon option) |
-| **Jellyfin Desktop** (formerly Jellyfin Media Player) | Not tested |
+| **LG webOS** | Expected to work (may need the icon option), feedback welcome |
+| **Jellyfin Desktop** (formerly Jellyfin Media Player) | No feedback yet |
 | **Native Android TV app** | Not supported: it doesn't load custom CSS |
 
 ## 🔌 Supported Plugins
@@ -149,9 +149,13 @@ Other plugins keep their own look.
 | **No arrows on the home tabs in Firefox** | Normal: these arrows need a recent Chrome or Edge. Firefox keeps a thin scrollbar. |
 | **A plugin doesn't match the rest** | Only the [plugins listed above](#-supported-plugins) are styled. Open an issue to suggest one. |
 
-## 🔔 Recommended Plugin
+## 🔔 My Other Jellyfin Projects
 
-ElegantFin Cinema Edition goes well with [**NotifySync**](https://github.com/ElieMFR/NotifySync), a notification bell for Jellyfin.
+| Project | What it brings |
+|---|---|
+| [**NotifySync**](https://github.com/ElieMFR/NotifySync) | A notification bell with the latest movies, series and music added |
+| [**Media Carousel**](https://github.com/peterdu1109/MediaCarousel) | Ranked rows on the home page, such as a Top 10 of what your users watch |
+| [**OpEdSync**](https://github.com/ElieMFR/OpEdSync) | The opening of your favorite anime, as soon as you open its page |
 
 ## 👥 Authors & Credits
 
@@ -181,7 +185,7 @@ ElegantFin Cinema Edition est un thème Jellyfin inspiré des plateformes de str
 - [📱 Compatibilité](#-compatibilité)
 - [🔌 Plugins pris en charge](#-plugins-pris-en-charge)
 - [❓ Dépannage](#-dépannage)
-- [🔔 Plugin recommandé](#-plugin-recommandé)
+- [🔔 Mes autres projets Jellyfin](#-mes-autres-projets-jellyfin)
 - [👥 Auteurs & Crédits](#-auteurs--crédits)
 
 ## ✨ Fonctionnalités
@@ -194,7 +198,7 @@ ElegantFin Cinema Edition est un thème Jellyfin inspiré des plateformes de str
 *   **Détails** : fenêtres et menus en verre, barre du lecteur moderne, barres de défilement fines.
 *   **Plugins** : un habillage dédié pour Jellyfin Enhanced, Media Carousel et Editor's Choice.
 *   **Polices incluses** : Inter et Material Icons sont livrées avec le thème, rien n'est chargé depuis Google.
-*   **Anciens appareils et mouvement réduit** : des replis sont prévus pour les anciennes TV et les vieux navigateurs (non vérifiés à chaque version), et la plupart des animations se coupent quand le système demande moins de mouvement.
+*   **Anciens appareils et mouvement réduit** : des replis sont prévus pour les anciennes TV et les vieux navigateurs, et la plupart des animations se coupent quand le système demande moins de mouvement.
 
 ## 📦 Installation
 
@@ -260,12 +264,12 @@ La plupart de ces options viennent d'ElegantFin d'origine. Ajoutez-les **après*
 |------------|------|
 | **Jellyfin 12** | Cible |
 | **Chrome, Edge, Firefox** | Pris en charge |
-| **Safari** | Devrait fonctionner, non testé |
+| **Safari** | Devrait fonctionner, retours bienvenus |
 | **Appli Android Jellyfin** | Prise en charge |
 | **Samsung Tizen** (appli communautaire) | Prise en charge, testée sur une vraie TV |
 | **Applis Android TV basées sur l'interface web de Jellyfin** | Prises en charge, testées sur une box Android TV |
-| **LG webOS** | Devrait fonctionner, non testé (l'option icônes peut être nécessaire) |
-| **Jellyfin Desktop** (ex-Jellyfin Media Player) | Non testé |
+| **LG webOS** | Devrait fonctionner (l'option icônes peut être nécessaire), retours bienvenus |
+| **Jellyfin Desktop** (ex-Jellyfin Media Player) | Aucun retour pour l'instant |
 | **Appli native Android TV** | Non prise en charge : elle ne charge pas de CSS personnalisé |
 
 ## 🔌 Plugins pris en charge
@@ -291,9 +295,13 @@ Les autres plugins gardent leur propre apparence.
 | **Pas de flèches sur les onglets de l'accueil dans Firefox** | Normal : ces flèches demandent un Chrome ou un Edge récent. Firefox garde une fine barre de défilement. |
 | **Un plugin ne ressemble pas au reste** | Seuls les [plugins listés plus haut](#-plugins-pris-en-charge) sont habillés. Ouvrez une issue pour en proposer un. |
 
-## 🔔 Plugin recommandé
+## 🔔 Mes autres projets Jellyfin
 
-ElegantFin Cinema Edition va bien avec [**NotifySync**](https://github.com/ElieMFR/NotifySync), une cloche de notifications pour Jellyfin.
+| Projet | Ce qu'il apporte |
+|---|---|
+| [**NotifySync**](https://github.com/ElieMFR/NotifySync) | Une cloche de notifications avec les derniers films, séries et musiques ajoutés |
+| [**Media Carousel**](https://github.com/peterdu1109/MediaCarousel) | Des rangées classées sur l'accueil, comme un Top 10 de ce que regardent vos utilisateurs |
+| [**OpEdSync**](https://github.com/ElieMFR/OpEdSync) | Le générique de vos animés préférés, dès que vous ouvrez leur page |
 
 ## 👥 Auteurs & Crédits
 
