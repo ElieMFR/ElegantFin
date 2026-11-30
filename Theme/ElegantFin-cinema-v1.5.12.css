@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.11 */
+/* ElegantFin Cinema Edition v1.5.12 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -6,7 +6,7 @@
    chercher les bannières « ==== » ou les titres ci-dessous)
     1. Polices self-hostées (@font-face Inter + Material Icons Round)
     2. Variables & palette (navy · violet=actif · blanc=focus · vert=vu)
-    3. Focus cartes TV (contour instantané + pop différé)
+    3. Focus cartes TV (contour et zoom immédiats)
     4. Focus boutons TV — 3 traitements (v1.2.46)
     5. PASTILLE BLANCHE GÉNÉRALISÉE (v1.2.58/59) + ⚠️ INVARIANT
     6. Header, backdrop & pages détail
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.11";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.12";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -504,7 +504,7 @@ body {
     outline: none !important;
     transform: scale(1.05);
     box-shadow: none !important;   /* ni ombre ni halo blanc en rectangle autour du titre */
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s !important;
+    transition: none !important;   /* v1.5.12 : zoom immédiat, voir ci-dessous */
     z-index: 10;
     position: relative;
 }
@@ -516,15 +516,17 @@ body {
     outline: none !important;
     transform: scale(1.05);
     box-shadow: none !important;   /* ni ombre ni halo blanc en rectangle autour du titre */
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s !important;
+    transition: none !important;   /* v1.5.12 : zoom immédiat, voir ci-dessous */
     z-index: 10;
     position: relative;
 }
 
-/* Sortie de focus : IMMÉDIATE et courte (la règle de base ci-dessous, sans délai) —
-   rien ne traîne derrière le curseur. */
+/* v1.5.12 : plus aucune transition sur le zoom, à l'entrée comme à la sortie (elle
+   remplace le « pop différé » v1.2.58). Mesuré sur Tizen 9, rangée Top 10, 16 flèches,
+   3 passes : images de plus de 50 ms de 56-72 avec la transition à 16-24 sans, zoom
+   conservé. Non mesuré sur les autres TV. */
 .layout-tv .cardBox {
-    transition: transform 0.1s ease !important;
+    transition: none !important;
 }
 
 .layout-tv .card,
@@ -7188,10 +7190,12 @@ html:lang(fr) .visualLoginForm::before {
    Ne se manifeste que si l'option Jellyfin « Arrière-plans » est cochée — elle est
    désactivée par défaut (`enableBackdrops` → false, vérifié dans le source 10.11),
    ce qui explique qu'il soit passé inaperçu. */
-.layout-tv .backdropImage::before {
-    filter: none !important;
-    -webkit-filter: none !important;
-    transform: none !important;
+/* v1.5.12 : sans flou, ce calque et `::after` (haut de 90vh, donc cadré 27 px plus haut
+   à 1080p) superposaient deux images nettes : bas de l'image dédoublé. Les deux
+   tombent en TV ; l'image de base reste, sans le rognage `--backdropTrimFromTop`. */
+.layout-tv .backdropImage::before,
+.layout-tv .backdropImage::after {
+    display: none !important;
 }
 
 /* Mobile : réduire le blur pour la perf.
@@ -7733,8 +7737,8 @@ html:lang(fr) .visualLoginForm::before {
    le squelette ; voir « 1. RETIRÉ en v1.3.8 » dans CINEMA FEATURES.) */
 
 /* 2) Ombre hover upstream des cartes (12px+30px, !important, GLOBALE) : le hover
-   suit la télécommande → repeinte à chaque appui. Le pop différé (plus haut) la
-   remplace en mieux, uniquement à l'arrêt. */
+   suit la télécommande → repeinte à chaque appui. L'ombre de focus (plus bas) la
+   remplace, au focus seulement. */
 .layout-tv .card-hoverable:hover .cardBox {
     box-shadow: none !important;
 }

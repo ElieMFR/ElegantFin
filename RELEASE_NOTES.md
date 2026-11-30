@@ -13,6 +13,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.12: TV card zoom and background image
+
+- TV: the selected card now zooms at once, without animation, to reduce stutter when moving between cards.
+- TV: the bottom of a background image no longer looks doubled; the image now sits slightly lower.
+
+---
+
 #### v1.5.11: Phone player, tap targets, TV and keyboard focus
 
 - Phones: in the player, a long title shows in full and the top buttons stay on screen.
@@ -634,6 +641,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.12 : Zoom des cartes et image de fond sur TV
+
+- TV : la carte sélectionnée s'agrandit désormais d'un coup, sans animation, pour réduire les saccades d'une carte à l'autre.
+- TV : le bas d'une image de fond n'apparaît plus dédoublé ; l'image est désormais placée un peu plus bas.
 
 ---
 

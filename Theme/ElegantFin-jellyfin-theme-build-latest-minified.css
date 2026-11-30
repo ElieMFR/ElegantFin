@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.11 */
+/* ElegantFin Cinema Edition v1.5.12 */
 @font-face {
     font-family: "Inter";
     src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -32,7 +32,7 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.11";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.12";
     color-scheme: dark;
     --darkerGradientPoint: #111827;
     --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -241,7 +241,7 @@ body {
     outline: none !important;
     transform: scale(1.05);
     box-shadow: none !important;
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s !important;
+    transition: none !important;
     z-index: 10;
     position: relative;
 }
@@ -249,12 +249,12 @@ body {
     outline: none !important;
     transform: scale(1.05);
     box-shadow: none !important;
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0.28s !important;
+    transition: none !important;
     z-index: 10;
     position: relative;
 }
 .layout-tv .cardBox {
-    transition: transform 0.1s ease !important;
+    transition: none !important;
 }
 .layout-tv .card,
 .layout-tv .cardImageContainer {
@@ -4666,10 +4666,9 @@ html:lang(fr) .visualLoginForm::before {
 .layout-tv .cardScalable {
     will-change: auto !important;
 }
-.layout-tv .backdropImage::before {
-    filter: none !important;
-    -webkit-filter: none !important;
-    transform: none !important;
+.layout-tv .backdropImage::before,
+.layout-tv .backdropImage::after {
+    display: none !important;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .layout-mobile .dialog:not(.dialog-fullscreen),
