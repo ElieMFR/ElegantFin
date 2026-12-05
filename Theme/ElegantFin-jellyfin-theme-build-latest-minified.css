@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.12 */
+/* ElegantFin Cinema Edition v1.5.13 */
 @font-face {
     font-family: "Inter";
     src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -32,7 +32,7 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.12";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.13";
     color-scheme: dark;
     --darkerGradientPoint: #111827;
     --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -5165,6 +5165,40 @@ html:lang(fr) .visualLoginForm::before {
 .layout-desktop .editorsChoiceItemOverview {
     -webkit-line-clamp: 3 !important;
     line-clamp: 3 !important;
+}
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent {
+    justify-content: flex-end !important;
+    padding-top: 3em !important;
+    padding-bottom: calc(180px - 1.8em) !important;
+}
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent > * {
+    flex-shrink: 0;
+}
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceItemLogo {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    object-position: left bottom;
+    align-self: flex-start;
+}
+@media (min-width: 64em) {
+    .layout-desktop .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent {
+        justify-content: flex-end !important;
+        padding-top: 110px !important;
+        padding-bottom: calc(180px - 1.8em) !important;
+    }
+    .layout-desktop .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent > * {
+        flex-shrink: 0;
+    }
+    .layout-desktop .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceItemLogo {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        object-position: left bottom;
+        align-self: flex-start;
+    }
+}
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceBackdropCenter {
+    background-position: center top !important;
 }
 @supports not (display: grid) {
     .innerCardFooter,

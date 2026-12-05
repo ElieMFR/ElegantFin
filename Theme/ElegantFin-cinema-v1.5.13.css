@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.12 */
+/* ElegantFin Cinema Edition v1.5.13 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.12";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.13";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -8104,6 +8104,60 @@ html:lang(fr) .visualLoginForm::before {
 .layout-desktop .editorsChoiceItemOverview {
     -webkit-line-clamp: 3 !important;
     line-clamp: 3 !important;
+}
+
+/* v1.5.13 — mode héros, bannière de 500 : le plugin remonte les rangées de 150 px sur la
+   bannière (`margin-bottom: -150px` sur `.splide.cardScalable`, moins la marge de 1.8em du
+   conteneur) et CENTRE le contenu : avec un logo haut, le bouton « Regarder » descendait
+   jusque sur « Mes médias » (Samsung, serveur réel : bas du bouton 657 px, section à 607 ;
+   PC 1920x1080 : 560 contre 559). Le contenu est ancré par le bas, au-dessus de la zone
+   recouverte (150 px - 1.8em, plus l'écart) : le bouton garde sa place quel que soit le
+   logo, qui grandit vers le haut et ne rétrécit (proportions gardées) que si la place
+   manque. Les rangées ne bougent pas. Les autres hauteurs de bannière ont d'autres marges
+   côté plugin (-75, -105, -170 px) et n'ont pas été essayées : non touchées. */
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent {
+    justify-content: flex-end !important;
+    padding-top: 3em !important;
+    padding-bottom: calc(180px - 1.8em) !important;
+}
+
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent > * {
+    flex-shrink: 0;
+}
+
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceItemLogo {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+    object-position: left bottom;
+    align-self: flex-start;
+}
+
+/* PC : fenêtres larges seulement (essayé à 1920x1080 et 1280x720). Le plafond de logo du
+   plugin (`calc(50% - 45px)`) est levé : il réduisait un grand logo alors que la place y est. */
+@media (min-width: 64em) {
+    .layout-desktop .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent {
+        justify-content: flex-end !important;
+        padding-top: 110px !important;
+        padding-bottom: calc(180px - 1.8em) !important;
+    }
+
+    .layout-desktop .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent > * {
+        flex-shrink: 0;
+    }
+
+    .layout-desktop .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceItemLogo {
+        flex: 0 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        object-position: left bottom;
+        align-self: flex-start;
+    }
+}
+
+/* v1.5.13 — TV : image centrée en hauteur, remontée sous le haut de l'écran, les visages
+   étaient coupés. Calée en haut ; les réglages « haut » et « bas » du plugin sont gardés. */
+.layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceBackdropCenter {
+    background-position: center top !important;
 }
 
 /* === Editor's Choice Plugin overrides — end === */

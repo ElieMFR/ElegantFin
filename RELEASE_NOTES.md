@@ -13,6 +13,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.13: Editor's Choice banner
+
+- TV and desktop (wide windows): in the Editor's Choice banner (hero style, "Large" height), "Watch" now stays in the same place, above the first row, even with a tall logo; the rows don't move.
+- TV: in this same banner, with the image position on "Center (Default)", the image is now anchored at the top, so faces are less often cut off.
+
+---
+
 #### v1.5.12: TV card zoom and background image
 
 - TV: the selected card now zooms at once, without animation, to reduce stutter when moving between cards.
@@ -641,6 +648,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.13 : Bannière Editor's Choice
+
+- TV et PC (fenêtres larges) : dans la bannière Editor's Choice (mode héros, hauteur « Large »), « Regarder » reste à la même place, au-dessus de la première rangée, même avec un logo haut ; les rangées ne bougent pas.
+- TV : dans cette même bannière, avec la position d'image « Center (Default) », l'image est désormais calée en haut, les visages sont donc moins souvent coupés.
 
 ---
 

@@ -1,4 +1,4 @@
-# Index des composants — ElegantFin Cinema Edition v1.5.12
+# Index des composants — ElegantFin Cinema Edition v1.5.13
 
 Généré par `python scripts/component-index.py`. **Ne pas éditer à la main.**
 
@@ -9,12 +9,12 @@ sinon on en corrige une pendant qu'une autre, ailleurs, continue de gagner.
 C'est exactement ce qui a produit la régression v1.2.88 sur le bouton skip,
 dont les huit règles s'étalaient sur 3 700 lignes.
 
-Source indexée : `ElegantFin-cinema-v1.5.12.css` — 8202 lignes.
+Source indexée : `ElegantFin-cinema-v1.5.13.css` — 8256 lignes.
 
 | Composant | Règles | Zones | Lignes |
 |---|---:|---:|---|
 | `card` | 38 | 16 | 451–481, 512–549, 787, 900, 1576–1596, 2205–2238, 2265–2269, 2546–2564, 2600, 7054, 7090–7100, 7248, 7344–7363, 7441–7463, 7493–7500, 7670 |
-| `cardScalable` | 29 | 14 | 451, 481, 537–549, 850–890, 916–960, 2564, 3658, 3778, 3855, 6113, 7068–7100, 7176, 7344, 7484–7500 |
+| `cardScalable` | 30 | 15 | 451, 481, 537–549, 850–890, 916–960, 2564, 3658, 3778, 3855, 6113, 7068–7100, 7176, 7344, 7484–7500, 8109 |
 | `cardImageContainer` | 21 | 13 | 462, 532, 868, 896–925, 960, 1018–1042, 6267–6271, 6351, 7060, 7176, 7218, 7344–7363, 7484 |
 | `material-icons` | 17 | 13 | 393–412, 1796, 1894, 1947, 3615, 3783, 3855–3861, 3981, 4145, 4712, 5255, 5289–5297, 5923 |
 | `itemDetailPage` | 23 | 12 | 1639, 1720, 1805, 1832, 2061–2101, 2136–2151, 2187–2191, 2301, 2613, 4847, 5148, 7923–7980 |
@@ -82,6 +82,7 @@ Source indexée : `ElegantFin-cinema-v1.5.12.css` — 8202 lignes.
 | `homePage` | 7 | 3 | 4519, 4565–4592, 6855 |
 | `playedIndicator` | 7 | 3 | 815–829, 3739, 7344–7368 |
 | `detailSectionContent` | 6 | 3 | 3419, 4929–4939, 5022–5032 |
+| `editorsChoiceHeroMode` | 6 | 3 | 6931–6932, 8109–8128, 8157 |
 | `listItemBodyText` | 6 | 3 | 4653–4672, 4712, 7729 |
 | `mediaInfoItem` | 6 | 3 | 1904–1947, 4721, 7267 |
 | `actionSheetContent` | 5 | 3 | 4766–4770, 7107–7123, 7149 |
@@ -120,6 +121,7 @@ Source indexée : `ElegantFin-cinema-v1.5.12.css` — 8202 lignes.
 | `readOnlyContent` | 3 | 3 | 4085, 6210, 6871 |
 | `sectionTitle-cards` | 3 | 3 | 1800, 5225, 5285 |
 | `sectionTitleContainer` | 3 | 3 | 1832, 1890, 5068 |
+| `splide` | 3 | 3 | 6932, 8060, 8109 |
 | `itemExternalLinks` | 13 | 2 | 3190–3268, 3419 |
 | `checkboxOutline` | 11 | 2 | 3592–3633, 3664–3711 |
 | `mdl-slider` | 11 | 2 | 2971, 3026–3101 |
@@ -146,6 +148,7 @@ Source indexée : `ElegantFin-cinema-v1.5.12.css` — 8202 lignes.
 | `visualLoginForm` | 5 | 2 | 6192–6236, 6277 |
 | `withSectionTabs` | 5 | 2 | 2729–2746, 6591 |
 | `alphaPickerButton` | 4 | 2 | 676, 5083–5095 |
+| `editorsChoiceHeight-500` | 4 | 2 | 8109–8128, 8157 |
 | `emby-select` | 4 | 2 | 5582–5603, 7812 |
 | `mediaSourceIndicator` | 4 | 2 | 806–829, 7746 |
 | `play_arrow` | 4 | 2 | 3783–3799, 3981 |
@@ -176,6 +179,7 @@ Source indexée : `ElegantFin-cinema-v1.5.12.css` — 8202 lignes.
 | `content-primary` | 2 | 2 | 5142, 5191 |
 | `editorsChoiceContainer` | 2 | 2 | 6932, 8011 |
 | `editorsChoiceItemBanner` | 2 | 2 | 6932, 7694 |
+| `editorsChoiceItemLogo` | 2 | 2 | 8029, 8128 |
 | `editorsChoiceItemOverview` | 2 | 2 | 8011, 8104 |
 | `f5f5f5` | 2 | 2 | 5407, 5446 |
 | `fieldDescription` | 2 | 2 | 314, 7812 |
@@ -197,7 +201,6 @@ Source indexée : `ElegantFin-cinema-v1.5.12.css` — 8202 lignes.
 | `runtime` | 2 | 2 | 6289, 6317 |
 | `sectionTitleContainer-cards` | 2 | 2 | 5220, 5285 |
 | `sidebarHeader` | 2 | 2 | 4181, 7403 |
-| `splide` | 2 | 2 | 6932, 8060 |
 | `tagline` | 2 | 2 | 2670, 4939 |
 | `upNextDialog-title` | 2 | 2 | 5337, 5371 |
 | `vertical-list` | 2 | 2 | 1867, 7913 |
