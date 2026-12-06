@@ -13,6 +13,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.15: Phone row titles
+
+- Phones: row titles ("Top 10 on this server", "Continue watching") are no longer cut short; "…" only appears when a title is wider than the screen or a button beside it lacks space.
+- Phones: the bottom of the "Customize" button and of the clickable row title (with its arrow) can be tapped again; the next row used to cover it.
+
+---
+
 #### v1.5.14: TV playback screen
 
 - TV: on the playback screen opened with the music icon (during a theme song, for example), the dark veil no longer stops partway down when the queue is short, so the bottom of the background image is darker.
@@ -655,6 +662,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.15 : Titres de rangées sur téléphone
+
+- Téléphone : les titres de rangées (« Top 10 sur ce serveur », « Continuer de regarder ») ne sont plus coupés trop tôt ; « … » n'apparaît que si le titre dépasse l'écran ou si un bouton à côté manque de place.
+- Téléphone : le bas du bouton « Personnaliser » et du titre de rangée cliquable (avec sa flèche) répond de nouveau au toucher ; la rangée suivante le recouvrait.
 
 ---
 

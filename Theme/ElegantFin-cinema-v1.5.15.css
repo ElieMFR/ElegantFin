@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.14 */
+/* ElegantFin Cinema Edition v1.5.15 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.14";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.15";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -5228,6 +5228,27 @@ div[data-role="controlgroup"] a.ui-btn-active {
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: calc(100vw - 8em);
+}
+
+/* v1.5.15 — Téléphone : 8em vaut ~178 px (em = taille du titre) et plafonnait les titres à
+   196 px sur 375 sans bouton à protéger : « Top 10 sur ce serveur », « Continuer
+   de regarder » et « test, ajouts récents » étaient tronqués. Le titre prend la
+   largeur disponible ; dans une rangée flex (Media Carousel) il se réduit de
+   lui-même avec « … » si « Personnaliser » manque de place. Ensuite, la marge
+   négative de `.sectionTitleContainer-cards` faisait passer la rangée suivante
+   sur le bas du bouton et du lien « Voir tout » (appui sur la carte au lieu du
+   bouton, mesuré à 375 px) : le conteneur repasse au-dessus, sans rien décaler. */
+@media (max-width: 480px) {
+    .sectionTitle,
+    .sectionTitle-cards,
+    .sectionTitleTextButton > :not(.chevron_right) {
+        max-width: 100% !important;
+    }
+
+    .sectionTitleContainer-cards {
+        position: relative;
+        z-index: 1;
+    }
 }
 
 /* Page Recherche : le titre « Suggestions » est centré par Jellyfin, mais la
