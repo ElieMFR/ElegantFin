@@ -13,6 +13,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.14: TV playback screen
+
+- TV: on the playback screen opened with the music icon (during a theme song, for example), the dark veil no longer stops partway down when the queue is short, so the bottom of the background image is darker.
+- TV: on the same screen, the equalizer of the playing track is smaller.
+
+---
+
 #### v1.5.13: Editor's Choice banner
 
 - TV and desktop (wide windows): in the Editor's Choice banner (hero style, "Large" height), "Watch" now stays in the same place, above the first row, even with a tall logo; the rows don't move.
@@ -648,6 +655,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.14 : Écran de lecture sur TV
+
+- TV : sur l'écran de lecture ouvert par l'icône musique (pendant un thème musical, par exemple), le voile sombre ne s'arrête plus en cours de page si la file est courte : le bas de l'image de fond est donc plus sombre.
+- TV : sur ce même écran, l'égaliseur du titre en cours est plus petit.
 
 ---
 

@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.13 */
+/* ElegantFin Cinema Edition v1.5.14 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.13";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.14";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -7034,6 +7034,22 @@ html:lang(fr) .visualLoginForm::before {
 .remoteControlContent {
     padding: 0 var(--sidePadding) !important;
     background: linear-gradient(transparent, var(--darkerGradientPointAlpha) 20em);
+}
+
+/* v1.5.14 — TV, écran de lecture (#/queue) : .remoteControlContent s'arrête avec son
+   contenu (699 px sur 1080 pour une file d'un titre, mesuré sur Samsung), son dégradé
+   finissait donc net à mi-écran. Il va maintenant jusqu'en bas de la page (100 % de la
+   page, qui a un padding-haut de 216 px) ; une file longue garde son voile en défilant.
+   Un voile posé sur .nowPlayingPage seul ne suit pas le défilement (essayé, abandonné). */
+.layout-tv .remoteControlContent {
+    min-height: 100%;
+}
+
+/* v1.5.14 — TV : l'égaliseur du titre en cours remplissait toute la vignette */
+.layout-tv .playlistIndexIndicatorImage {
+    background-size: 45% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
 }
 
 /* performance improvements for low-end TVs - start */
