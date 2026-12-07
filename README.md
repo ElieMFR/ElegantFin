@@ -1,4 +1,6 @@
-<h1 align="center">🎬 ElegantFin Cinema Edition</h1>
+<p align="center">
+  <img src="logo.png" alt="ElegantFin Cinema Edition" width="480">
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/github/v/release/ElieMFR/ElegantFin?label=version&color=red&cacheSeconds=3600" alt="Version">
