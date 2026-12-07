@@ -13,6 +13,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.16: XFusion series page
+
+- XFusion series page: a selected episode turns white, like other list rows, instead of getting a purple outline.
+- XFusion series page: the chosen season is filled in purple; moving to a season with the remote or keyboard turns it white.
+- Desktop, keyboard: the XFusion search button in the top bar turns white when selected.
+
+---
+
 #### v1.5.15: Phone row titles
 
 - Phones: row titles ("Top 10 on this server", "Continue watching") are no longer cut short; "…" only appears when a title is wider than the screen or a button beside it lacks space.
@@ -662,6 +670,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.16 : Fiche série XFusion
+
+- Fiche série XFusion : l'épisode sélectionné passe en blanc, comme les lignes des autres listes, au lieu de prendre un contour violet.
+- Fiche série XFusion : la saison choisie est remplie en violet ; à la télécommande ou au clavier, la saison atteinte passe en blanc.
+- PC, clavier : le bouton de recherche XFusion de la barre du haut passe en blanc quand il est sélectionné.
 
 ---
 

@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.15 */
+/* ElegantFin Cinema Edition v1.5.16 */
 @font-face {
     font-family: "Inter";
     src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -32,7 +32,7 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.15";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.16";
     color-scheme: dark;
     --darkerGradientPoint: #111827;
     --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -5244,4 +5244,48 @@ html:lang(fr) .visualLoginForm::before {
         flex-direction: column;
         align-items: stretch;
     }
+}
+html body #xfusionEpisodes .xfSeason:focus {
+    outline: none !important;
+}
+html.layout-tv body #xfusionEpisodes .xfSeason:focus {
+    outline: none !important;
+}
+html body #xfusionEpisodes .xfSeason[aria-pressed="true"]:not(:focus) {
+    background: var(--activeColor) !important;
+    color: #fff;
+    box-shadow: none;
+}
+html body #xfusionEpisodes .xfSeason[aria-pressed="true"]:focus {
+    box-shadow: none;
+}
+html.layout-tv body #xfusionEpisodes .xfSeason[aria-pressed="true"]:focus {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+html:not(.layout-tv) body #xfusionEpisodes .xfSeason[aria-pressed="true"]:focus:not(:focus-visible) {
+    background: var(--activeColor) !important;
+    color: #fff !important;
+}
+html body #xfusionEpisodes .xfEp:focus-visible {
+    background: #fff !important;
+    color: #000 !important;
+    outline: none !important;
+    box-shadow: none;
+}
+html.layout-tv body #xfusionEpisodes .xfEp:focus {
+    background: #fff !important;
+    color: #000 !important;
+    outline: none !important;
+    box-shadow: none;
+}
+html body #xfusionEpisodes .xfEp:focus-visible .xfThumb {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+html.layout-tv body #xfusionEpisodes .xfEp:focus .xfThumb {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
+    background-color: #fff !important;
+    color: #000 !important;
+    outline: none !important;
 }

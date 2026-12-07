@@ -1,4 +1,4 @@
-# Index des composants — ElegantFin Cinema Edition v1.5.15
+# Index des composants — ElegantFin Cinema Edition v1.5.16
 
 Généré par `python scripts/component-index.py`. **Ne pas éditer à la main.**
 
@@ -9,7 +9,7 @@ sinon on en corrige une pendant qu'une autre, ailleurs, continue de gagner.
 C'est exactement ce qui a produit la régression v1.2.88 sur le bouton skip,
 dont les huit règles s'étalaient sur 3 700 lignes.
 
-Source indexée : `ElegantFin-cinema-v1.5.15.css` — 8293 lignes.
+Source indexée : `ElegantFin-cinema-v1.5.16.css` — 8356 lignes.
 
 | Composant | Règles | Zones | Lignes |
 |---|---:|---:|---|
@@ -52,6 +52,7 @@ Source indexée : `ElegantFin-cinema-v1.5.15.css` — 8293 lignes.
 | `emby-scroller-container` | 6 | 5 | 1800–1805, 1843, 2788, 7206, 7304 |
 | `portraitCard` | 6 | 5 | 1143, 1227, 1985–1990, 2265, 2908 |
 | `appfooter` | 5 | 5 | 330, 2851, 6772, 7238, 7712 |
+| `raised` | 5 | 5 | 676, 762, 3803, 3836, 8319 |
 | `skinHeader-withBackground` | 5 | 5 | 1702, 4125, 6142, 6576, 6626 |
 | `detailButton` | 14 | 4 | 621–676, 3846–3916, 3981, 5452 |
 | `itemName` | 11 | 4 | 733, 2372, 5706–5753, 5844–5861 |
@@ -71,7 +72,6 @@ Source indexée : `ElegantFin-cinema-v1.5.15.css` — 8293 lignes.
 | `squareCard` | 6 | 4 | 900, 2555, 2591–2609, 6242–6246 |
 | `cardText` | 5 | 4 | 965–975, 3647, 7526, 8022 |
 | `itemsContainer` | 4 | 4 | 787, 1832, 1867, 5148 |
-| `raised` | 4 | 4 | 676, 762, 3803, 3836 |
 | `tsx` | 4 | 4 | 1143, 1720, 4519, 4596 |
 | `x` | 4 | 4 | 2372, 4200, 5809, 7304 |
 | `itemSelectionPanel` | 9 | 3 | 929–933, 3587, 3615–3658 |
@@ -208,11 +208,13 @@ Source indexée : `ElegantFin-cinema-v1.5.15.css` — 8293 lignes.
 | `videoOsdBottom` | 2 | 2 | 3173, 6567 |
 | `videoOsdBottom-maincontrols` | 2 | 2 | 3173, 6567 |
 | `userPreferencesPage` | 12 | 1 | 7834–7930 |
+| `xfusionEpisodes` | 10 | 1 | 8294–8347 |
 | `checkboxContainer` | 7 | 1 | 3621–3658 |
 | `itemDetailsGroup` | 7 | 1 | 4946–5032 |
 | `itemProgressBar` | 6 | 1 | 2885–2919 |
 | `streaming-lookup-container` | 6 | 1 | 3275–3320 |
 | `trackSelectionFieldContainer` | 6 | 1 | 4902–4925 |
+| `xfSeason` | 6 | 1 | 8294–8319 |
 | `editorsChoiceScrollButtonsContainer` | 5 | 1 | 8097–8137 |
 | `emby-select-withcolor` | 5 | 1 | 5603–5667 |
 | `innerCardFooter` | 5 | 1 | 3434–3463 |
@@ -220,6 +222,7 @@ Source indexée : `ElegantFin-cinema-v1.5.15.css` — 8293 lignes.
 | `endTimeText` | 4 | 1 | 6310–6338 |
 | `overview-controls` | 4 | 1 | 3407–3419 |
 | `startTimeText` | 4 | 1 | 6310–6332 |
+| `xfEp` | 4 | 1 | 8328–8347 |
 | `backgroundProgress` | 3 | 1 | 2896–2908 |
 | `button-flat` | 3 | 1 | 3154–3164 |
 | `cardIndicators` | 3 | 1 | 3719–3729 |

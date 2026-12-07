@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.15 */
+/* ElegantFin Cinema Edition v1.5.16 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.15";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.16";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -8289,4 +8289,67 @@ html:lang(fr) .visualLoginForm::before {
         flex-direction: column;
         align-items: stretch;
     }
+}
+
+/* v1.5.16 — XFusion, fiche série : violet = saison choisie, blanc = focus.
+   Préfixe `html body` : le plugin ajoute ses <style> après le thème, seule la
+   spécificité départage. */
+html body #xfusionEpisodes .xfSeason:focus {
+    outline: none !important;
+}
+
+html.layout-tv body #xfusionEpisodes .xfSeason:focus {
+    outline: none !important;
+}
+
+html body #xfusionEpisodes .xfSeason[aria-pressed="true"]:not(:focus) {
+    background: var(--activeColor) !important;
+    color: #fff;
+    box-shadow: none;
+}
+
+html body #xfusionEpisodes .xfSeason[aria-pressed="true"]:focus {
+    box-shadow: none;
+}
+
+html.layout-tv body #xfusionEpisodes .xfSeason[aria-pressed="true"]:focus {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+/* Clic ou appui : la saison choisie garde le focus et restait blanche (`.raised:focus`).
+   Elle reste violette ; au clavier elle passe au blanc. Pas sur TV, où le blanc est le
+   repère de la télécommande. */
+html:not(.layout-tv) body #xfusionEpisodes .xfSeason[aria-pressed="true"]:focus:not(:focus-visible) {
+    background: var(--activeColor) !important;
+    color: #fff !important;
+}
+
+/* `:focus-visible` dans ses propres règles : un moteur ancien rejette la règle entière. */
+html body #xfusionEpisodes .xfEp:focus-visible {
+    background: #fff !important;
+    color: #000 !important;
+    outline: none !important;
+    box-shadow: none;
+}
+
+html.layout-tv body #xfusionEpisodes .xfEp:focus {
+    background: #fff !important;
+    color: #000 !important;
+    outline: none !important;
+    box-shadow: none;
+}
+
+/* Vignette sans image : son fond blanc à 8 % disparaissait sur la ligne blanche. */
+html body #xfusionEpisodes .xfEp:focus-visible .xfThumb {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+html.layout-tv body #xfusionEpisodes .xfEp:focus .xfThumb {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
+    background-color: #fff !important;
+    color: #000 !important;
+    outline: none !important;
 }
