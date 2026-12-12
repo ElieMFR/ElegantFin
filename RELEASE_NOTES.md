@@ -13,6 +13,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.17: TV home tabs
+
+- TV: on the home page, many tabs (Requests, Calendar…) no longer slide under the top-right icons; they stay centered, and the next ones appear as you move along with the remote.
+
+---
+
 #### v1.5.16: XFusion series page
 
 - XFusion series page: a selected episode turns white, like other list rows, instead of getting a purple outline.
@@ -670,6 +676,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.17 : Onglets de l'accueil sur TV
+
+- TV : sur l'accueil, de nombreux onglets (Demandes, Calendrier…) ne passent plus sous les icônes de droite ; ils restent centrés, et les suivants apparaissent en avançant à la télécommande.
 
 ---
 

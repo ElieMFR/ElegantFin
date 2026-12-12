@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.16 */
+/* ElegantFin Cinema Edition v1.5.17 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.16";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.17";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -6832,6 +6832,35 @@ html:lang(fr) .visualLoginForm::before {
    octobre 2026 et gardée en réserve. */
 .layout-tv .sectionTabs {
     max-width: calc(100% - 38em);
+}
+
+/* v1.5.17 — TV, accueil : Jellyfin Enhanced porte la limite à 55 % avec une règle plus
+   précise que la nôtre, et 4 ou 5 onglets passaient sous les icônes de droite (icônes
+   mesurées à partir de 1346 px sur 1920 sur la Freebox, 1268 quand de la musique ajoute
+   son icône). Cadre centré de 31 % de la largeur (662 à 1258 px) ; les onglets en trop
+   défilent à la télécommande. Accueil seul (le seul à porter le logo).
+   Fondu de 40 px sur les bords ; la marge de gauche et le bloc vide de droite gardent le
+   premier et le dernier onglet hors du fondu. Ne pas passer la rangée en `inline-block` :
+   Jellyfin lit sa largeur pour calculer le défilement, qui ne se fait alors plus. */
+@media all and (min-width: 100em) {
+    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs {
+        max-width: 31vw;
+    }
+
+    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs .emby-tabs-slider {
+        padding-left: 40px;
+    }
+
+    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs .emby-tabs-slider::after {
+        content: "";
+        display: inline-block;
+        width: 40px;
+    }
+
+    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs .emby-tabs {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    }
 }
 
 .sectionTabs .emby-tab-button {
