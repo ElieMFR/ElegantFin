@@ -2,7 +2,7 @@
 """Conservative CSS minifier for the ElegantFin deploy workflow.
 
 Strips /* comments */ (except the very first one: the version header, used to
-verify the deployed file over the CDN) and blank lines. String-aware so that
+verify the deployed file over the CDN), indentation and blank lines. String-aware so that
 quoted content (font names, footer text, url(...)) is never touched. Rules and
 their one-per-line layout are preserved on purpose: the deployed file stays
 greppable for post-deploy verification.
@@ -46,8 +46,10 @@ def minify(css: str) -> str:
         out.append(c)
         i += 1
     text = "".join(out)
-    lines = [ln.rstrip() for ln in text.split("\n")]
-    lines = [ln for ln in lines if ln.strip()]
+    # Indentation retiree aussi : une chaine CSS ne passe pas a la ligne, et le
+    # saut de ligne conserve separe encore les selecteurs.
+    lines = [ln.strip() for ln in text.split("\n")]
+    lines = [ln for ln in lines if ln]
     return "\n".join(lines) + "\n"
 
 
