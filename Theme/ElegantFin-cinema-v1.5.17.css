@@ -7529,6 +7529,12 @@ html.layout-tv body .emby-scroller:focus-within .card:focus-within {
     transition: none !important;
 }
 
+/* Même cause : pas de contour blanc, les règles des cartes visent `.card:focus`. */
+html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
+    border-color: #fff !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 255, 255, 0.3) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .layout-tv .emby-scroller:focus-within .card:not(:focus) {
         opacity: 1 !important;
