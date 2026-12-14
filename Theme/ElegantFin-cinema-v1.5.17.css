@@ -761,7 +761,16 @@ body {
 
 /* Boutons de dialogue (OK / Annuler / « Quitter Jellyfin ? » / Épisode suivant).
    L'ancien feedback (brightness 1.2) était quasi invisible à distance TV. */
-.raised:focus {
+/* Hors TV, au clavier seulement : un bouton cliqué restait blanc. Deux règles
+   séparées : un moteur ancien rejette `:focus-visible`. */
+.raised:focus-visible {
+    background: #fff !important;
+    color: #000 !important;
+    filter: none;
+    outline: none;
+}
+
+.layout-tv .raised:focus {
     background: #fff !important;
     color: #000 !important;
     filter: none;
@@ -3708,6 +3717,12 @@ progress + span {
     }
 }
 
+/* PC au clavier : une case non cochée focalisée ne se repérait pas. */
+:root:not(.layout-tv) .emby-checkbox:focus-visible + span + .checkboxOutline:not(.multiSelectCheckboxOutline) {
+    outline: 2px solid #fff !important;
+    outline-offset: 2px !important;
+}
+
 /* TV : la case focalisée ne se distinguait que par la couleur de son bord.
    `:not(:checked)` : sans lui, la règle ci-dessus (plus précise) l'emporte. */
 .layout-tv .emby-checkbox:focus + span + .checkboxOutline,
@@ -3908,8 +3923,6 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
 }
 
 .btnPlay.detailButton:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.95);
-    outline-offset: 3px;
     box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
 
@@ -3917,11 +3930,6 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
    !important }` : même spécificité que la règle du focus clavier plus haut (fond blanc, icône
    noire) et placée après elle, elle l'annulait (mesuré : fond à 10 % de blanc sous une
    icône noire, donc invisible). Son contour était déjà mort (`outline: none !important`). */
-
-.sectionTabs .emby-tab-button:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 0.95);
-    outline-offset: 2px;
-}
 
 /* v1.2.48 : bouton Skip intro/générique au focus = fond blanc plein + texte
    sombre (au lieu d'un contour fin peu visible pendant la lecture). */
@@ -4832,7 +4840,6 @@ div[data-role="controlgroup"] a.ui-btn-active {
 
 [dir="ltr"] .navMenuOption {
     padding: 0.75em 1em !important;
-    margin-bottom: unset;
 }
 
 #myPreferencesMenuPage .listItemIcon {
@@ -5003,10 +5010,6 @@ div[data-role="controlgroup"] a.ui-btn-active {
     word-break: break-word;
     overflow-wrap: break-word;
     min-width: 0;
-}
-
-.layout-tv .itemDetailsGroup {
-    order: 2;
 }
 
 .detailSection > .nextUpSection {
@@ -5237,18 +5240,19 @@ div[data-role="controlgroup"] a.ui-btn-active {
    lui-même avec « … » si « Personnaliser » manque de place. Ensuite, la marge
    négative de `.sectionTitleContainer-cards` faisait passer la rangée suivante
    sur le bas du bouton et du lien « Voir tout » (appui sur la carte au lieu du
-   bouton, mesuré à 375 px) : le conteneur repasse au-dessus, sans rien décaler. */
+   bouton, mesuré à 375 px) : le conteneur repasse au-dessus (règle plus bas,
+   étendue hors TV à toutes les largeurs : même défaut sur PC et en paysage). */
 @media (max-width: 480px) {
     .sectionTitle,
     .sectionTitle-cards,
     .sectionTitleTextButton > :not(.chevron_right) {
         max-width: 100% !important;
     }
+}
 
-    .sectionTitleContainer-cards {
-        position: relative;
-        z-index: 1;
-    }
+:root:not(.layout-tv) .sectionTitleContainer-cards {
+    position: relative;
+    z-index: 1;
 }
 
 /* Page Recherche : le titre « Suggestions » est centré par Jellyfin, mais la
@@ -6501,7 +6505,6 @@ html:lang(fr) .visualLoginForm::before {
 }
 
 .MuiToggleButtonGroup-root .MuiToggleButtonGroup-grouped.Mui-selected {
-    color: #fff;
     background-color: transparent !important;
 }
 
@@ -6545,6 +6548,11 @@ html:lang(fr) .visualLoginForm::before {
         background-color: transparent;
     }
 
+    /* Icônes de la barre du haut : léger fond au survol. */
+    html body .MuiAppBar-root .MuiButtonBase-root.MuiIconButton-root:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
     /* Survol dans la nouvelle interface : violet du thème à 35 % au lieu du gris
        de MUI (blanc à 8 %, mesuré) — titre « Séries ▾ », liens de la barre,
        filtre / tri / affichage, flèches, lettres A-Z, entrées de menu et du tiroir.
@@ -6575,19 +6583,6 @@ html:lang(fr) .visualLoginForm::before {
 
 .skinHeader-withBackground.osdHeader {
     background: rgba(0, 0, 0, 0.85) !important;
-}
-
-/* TV: reduce OSD header height — avoid oversized black bar */
-.layout-tv .osdHeader,
-.layout-tv .skinHeader.osdHeader {
-    min-height: 3em !important;
-    height: 3em !important;
-}
-
-.layout-tv .osdHeader .headerTop {
-    height: 3em !important;
-    max-height: 3em !important;
-    padding: 0 0.5em !important;
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -6838,26 +6833,27 @@ html:lang(fr) .visualLoginForm::before {
    précise que la nôtre, et 4 ou 5 onglets passaient sous les icônes de droite (icônes
    mesurées à partir de 1346 px sur 1920 sur la Freebox, 1268 quand de la musique ajoute
    son icône). Cadre centré de 31 % de la largeur (662 à 1258 px) ; les onglets en trop
-   défilent à la télécommande. Accueil seul (le seul à porter le logo).
+   défilent à la télécommande. Toutes les pages à onglets (v1.5.18 :
+   Séries passait sous les icônes, Freebox).
    Fondu de 40 px sur les bords ; la marge de gauche et le bloc vide de droite gardent le
    premier et le dernier onglet hors du fondu. Ne pas passer la rangée en `inline-block` :
    Jellyfin lit sa largeur pour calculer le défilement, qui ne se fait alors plus. */
 @media all and (min-width: 100em) {
-    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs {
+    html.layout-tv .skinHeader .headerTabs.sectionTabs {
         max-width: 31vw;
     }
 
-    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs .emby-tabs-slider {
+    html.layout-tv .skinHeader .headerTabs.sectionTabs .emby-tabs-slider {
         padding-left: 40px;
     }
 
-    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs .emby-tabs-slider::after {
+    html.layout-tv .skinHeader .headerTabs.sectionTabs .emby-tabs-slider::after {
         content: "";
         display: inline-block;
         width: 40px;
     }
 
-    html.layout-tv .skinHeader:has(.pageTitleWithDefaultLogo) .headerTabs.sectionTabs .emby-tabs {
+    html.layout-tv .skinHeader .headerTabs.sectionTabs .emby-tabs {
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
         mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
     }
@@ -7070,10 +7066,6 @@ html:lang(fr) .visualLoginForm::before {
 
     .sectionTabs {
         padding-bottom: 1.5em;
-    }
-
-    .layout-mobile .sectionTabs {
-        align-content: center;
     }
 }
 
@@ -7528,6 +7520,13 @@ html:lang(fr) .visualLoginForm::before {
 
 .layout-tv .emby-scroller:focus-within .card:not(:focus) {
     opacity: 0.5;
+}
+
+/* Cartes Seerr : le focus est sur un enfant de la carte, qui restait à 50 %.
+   Règle à part : un moteur sans `:focus-within` la rejette seule. */
+html.layout-tv body .emby-scroller:focus-within .card:focus-within {
+    opacity: 1;
+    transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8377,6 +8376,7 @@ html.layout-tv body #xfusionEpisodes .xfEp:focus .xfThumb {
     background-color: rgba(0, 0, 0, 0.12);
 }
 
+html body #netflix-bell.MuiIconButton-root:focus-visible,
 html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
     background-color: #fff !important;
     color: #000 !important;
