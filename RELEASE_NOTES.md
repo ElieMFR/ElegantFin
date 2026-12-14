@@ -13,6 +13,18 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.18: TV focus and desktop fixes
+
+- TV: the tabs of library pages (Movies, Series, Live TV…) use the same centered frame as the home tabs, clear of the top-right icons.
+- TV: the selected Seerr search card (Jellyfin Enhanced) is no longer dimmed and now has a white outline.
+- Desktop and phones: a button no longer stays white after a click or a tap.
+- Desktop and phones in landscape: the bottom of clickable row titles and of the "Customize" button responds again.
+- Desktop, keyboard: you can now see when the NotifySync bell or an unchecked box is selected.
+- Desktop: the top bar icons get a light background on hover.
+- Lighter theme file (about 145 KB instead of 159 KB).
+
+---
+
 #### v1.5.17: TV home tabs
 
 - TV: on the home page, many tabs (Requests, Calendar…) no longer slide under the top-right icons; they stay centered, and the next ones appear as you move along with the remote.
@@ -676,6 +688,18 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.18 : Focus TV et correctifs sur PC
+
+- TV : les onglets des bibliothèques (Films, Séries, TV en direct…) prennent le même cadre centré que ceux de l'accueil, à distance des icônes en haut à droite.
+- TV : la carte Seerr sélectionnée dans la recherche (Jellyfin Enhanced) n'est plus assombrie et a maintenant un contour blanc.
+- PC et téléphone : un bouton ne reste plus blanc après un clic ou un appui.
+- PC et téléphone à l'horizontale : le bas des titres de rangée cliquables et du bouton « Personnaliser » répond de nouveau.
+- PC, clavier : on voit maintenant quand la cloche NotifySync ou une case non cochée est sélectionnée.
+- PC : les icônes de la barre du haut prennent un léger fond au survol.
+- Fichier du thème allégé (environ 145 Ko au lieu de 159).
 
 ---
 
