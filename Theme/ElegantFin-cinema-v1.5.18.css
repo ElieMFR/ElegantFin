@@ -3948,8 +3948,9 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
 }
 
 #loginPage .button-submit:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
+    color: #fff !important; /* sinon texte noir de `.raised:focus-visible` sur fond violet */
+    outline: 2px solid #fff !important;
+    outline-offset: 3px !important;
     box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
 

@@ -2579,8 +2579,9 @@ color: #000 !important;
 box-shadow: 0 0 18px rgba(255, 255, 255, 0.45) !important;
 }
 #loginPage .button-submit:focus-visible {
-outline: 2px solid #fff;
-outline-offset: 3px;
+color: #fff !important;
+outline: 2px solid #fff !important;
+outline-offset: 3px !important;
 box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
 .layout-tv #loginPage .button-submit:focus-visible {
