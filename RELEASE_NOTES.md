@@ -13,6 +13,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.19: Login screen
+
+- The login title, now a bit smaller, sits inside the card: when it wraps onto two lines, it no longer overlaps the top edge. The card is no longer shifted down.
+- "Sign In" button: it no longer lifts on hover, and when pressed it sinks and darkens instead of flashing lighter.
+- Desktop, keyboard: on "Sign In", the text stays white instead of turning black on purple, and the white outline now shows.
+
+---
+
 #### v1.5.18: TV focus and desktop fixes
 
 - TV: the tabs of library pages (Movies, Series, Live TV…) use the same centered frame as the home tabs, clear of the top-right icons.
@@ -688,6 +696,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.19 : Page de connexion
+
+- Le titre de connexion, un peu plus petit, est maintenant dans le cadre : sur deux lignes, il ne chevauche plus son bord haut. Le cadre n'est plus décalé vers le bas.
+- Bouton « Se connecter » : il ne se soulève plus au survol, et au clic il s'enfonce et fonce au lieu de s'éclaircir d'un coup.
+- PC, clavier : sur « Se connecter », le texte reste blanc au lieu de passer en noir sur violet, et le contour blanc s'affiche maintenant.
 
 ---
 
