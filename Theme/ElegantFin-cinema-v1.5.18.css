@@ -6190,7 +6190,6 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
         0 25px 50px rgba(0, 0, 0, 0.5),
         0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
     box-sizing: border-box;
-    transform: translateY(3em);
     animation: loginCardAppear 0.8s var(--ease-bounce) forwards;
 }
 
@@ -6206,11 +6205,11 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 @keyframes loginCardAppear {
     from {
         opacity: 0;
-        transform: translateY(3em) scale(0.97);
+        transform: translateY(1em) scale(0.97);
     }
     to {
         opacity: 1;
-        transform: translateY(3em) scale(1);
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -6261,11 +6260,9 @@ html:lang(fr) .visualLoginForm::before {
 .manualLoginForm::before,
 .visualLoginForm::before {
     content: var(--loginPageText, "Sign in to continue");
-    position: relative;
     display: block;
-    top: -3.5em;
-    margin-bottom: -1em;
-    font-size: 2em !important;
+    margin-bottom: 1em;
+    font-size: 1.5em !important;
     font-weight: 700 !important;
     letter-spacing: -0.02em;
     color: #fff !important;
@@ -6279,13 +6276,19 @@ html:lang(fr) .visualLoginForm::before {
     border-color: var(--btnSubmitBorderColor) !important;
     font-weight: 600;
     letter-spacing: 0.03em;
-    transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
+    transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth), filter 0.15s, transform 0.12s;
 }
 
 #loginPage .button-submit:hover {
     background: var(--activeColor) !important;
-    transform: translateY(-1px);
     box-shadow: 0 4px 15px var(--activeColorAlpha);
+}
+
+/* Au clic : le bouton s'enfonce et fonce, au lieu de l'éclair clair de `.raised:active`. */
+#loginPage .button-submit:active {
+    filter: brightness(0.85) !important;
+    transform: scale(0.98);
+    box-shadow: none;
 }
 
 /* Avatars des utilisateurs */
