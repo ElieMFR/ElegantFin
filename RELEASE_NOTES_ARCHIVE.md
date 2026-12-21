@@ -1212,3 +1212,9 @@ Texte retiré de treize gros commentaires de `Theme/ElegantFin-cinema-v1.5.21.cs
 Même principe : les commentaires ont été raccourcis sans toucher aux règles, fichier minifié identique. Le texte complet d'origine est dans le commit `80e17c3` : `git show 80e17c3:Theme/ElegantFin-cinema-v1.5.21.css`. Lignes de cette version : 106, 274, 335, 457, 1032, 1578, 2033, 2087, 2289, 2807, 4116, 4131, 4167, 4600, 5766, 5843, 5968, 6310, 6332, 6595, 6722, 6951, 7376, 7777, 7914.
 
 - Ce qui a été retiré : numéros de versions intermédiaires et historique des essais (v1.2.58, v1.2.71 à v1.2.76, v1.3.25, v1.3.26…), chiffres de mesure redondants, récits du type « la version précédente croyait que… ». Les invariants (deux arrêts de dégradé, pas d'attribut réécrit dans `:has()`, pas de `*` après `:focus`, pas d'empilement de transparence) et les mises en garde `⚠️` sont conservés.
+
+### Lot 2 : vingt-cinq autres commentaires raccourcis
+
+Même principe, minifié identique. Texte complet d'origine dans le commit `793abd0` : `git show 793abd0:Theme/ElegantFin-cinema-v1.5.21.css`. Lignes de cette version : 9, 117, 499, 875, 1656, 1692, 1922, 2013, 2061, 2443, 3064, 3086, 3146, 3944, 4276, 4944, 6331, 6485, 6498, 6885, 6923, 7286, 7346, 7392, 7774.
+
+- Retiré : historique des essais intermédiaires (v1.2.22, v1.2.70/74, v1.3.26, v1.4.0…), chiffres de mesure redondants, détails de sizing de police. Gardés : invariants perf (`:has()`, `[style]`), mises en garde `⚠️` (structure Jellyfin à re-vérifier, ne pas descendre le contenu des fiches Saison TV), conditions de version (Chromium 115+/135+).

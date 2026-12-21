@@ -6,15 +6,12 @@
    (⚠️ fonds opaques) · cinéma · portage upstream · titre de série · plugins · repli
    Tizen 4.0 (fin). Jellyfin 12 : chercher « Jellyfin 12 ». Minifié par minify.py. */
 
-/* Inter Variable Font — self-hosted (v1.2.42 ; v1.2.67 : builds SUBSET latin +
-   latin-ext au lieu de la couverture mondiale → texte 723→421 Ko, dont les blocs
-   latin-ext chargés PARESSEUSEMENT par unicode-range (uniquement si la page
-   contient des macrons rōmaji : Shōnen, Jūjutsu…). Le français est 100 % dans
-   le bloc latin (accents + œŒ + €). Le japonais (kana/kanji) n'a JAMAIS été
-   couvert par Inter → retombe sur la police système, comme avant, inchangé.
-   Axes wght 100-900 + opsz conservés (requis pour font-weight: 425 et
-   font-optical-sizing). URLs relatives (jsDelivr résout contre l'URL du CSS).
-   unicode-range copiés tels quels des builds officiels Google — ne pas éditer. */
+/* Inter Variable Font, hébergée : builds SUBSET latin + latin-ext (723 → 421 Ko), les blocs
+   latin-ext ne se chargent que si la page contient des macrons rōmaji (unicode-range).
+   Le français est 100 % dans le bloc latin. Le japonais n'a jamais été couvert par Inter
+   (police système). Axes wght 100-900 + opsz conservés (font-weight: 425, optical-sizing).
+   URLs relatives (jsDelivr résout contre l'URL du CSS). unicode-range copiés des builds
+   officiels Google : ne pas éditer. */
 @font-face {
     font-family: "Inter";
     src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -114,15 +111,12 @@
     --headerBlurMask: linear-gradient(180deg, white 50%, 85%, transparent);
 
     --cardFooterGradient: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 75%);
-    /* ⚠️ v1.2.92 — CES DEUX-LÀ NE SONT LUES PAR AUCUNE RÈGLE DE CE FICHIER : notre
-       OSD est habillé par des dégradés écrits en dur (chercher .videoOsdBottom et
-       .osdHeader). Elles sont conservées parce qu'UPSTREAM les consomme : les
-       garder rend le prochain diff amont lisible. Même raison pour
+    /* ⚠️ Ces deux variables ne sont lues par AUCUNE règle de ce fichier (l'OSD est habillé par
+       des dégradés écrits en dur : chercher .videoOsdBottom et .osdHeader). Gardées parce
+       qu'UPSTREAM les consomme, pour garder le prochain diff amont lisible ; idem
        --osdSeekBarThumbColor, --btnMiniPlayColor, --btnMiniPlayBorderColor,
-       --highlightOutlineColor,
-       et pour les @keyframes animMoveUp / animScaleUp. Ne pas les « corriger »
-       en croyant piloter l'OSD — la campagne Firefox v1.2.82 les a réécrites en
-       deux arrêts sans aucun effet, faute de consommateur. */
+       --highlightOutlineColor et les @keyframes animMoveUp / animScaleUp. Ne pas les
+       « corriger » en croyant piloter l'OSD : sans consommateur, aucun effet. */
     --topOSDGradient: linear-gradient(180deg, hsla(0, 0%, 0%, 0.8) 0%, hsla(0, 0%, 0%, 0) 85%);
     --bottomOSDGradient: linear-gradient(0deg, hsla(0, 0%, 0%, 0.8) 0%, hsla(0, 0%, 0%, 0) 85%);
 
@@ -496,15 +490,11 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
    v1.2.46 — Focus boutons TV : 3 traitements selon le type
    (un contour blanc est invisible sur un bouton déjà blanc) */
 
-/* 1) Bouton blanc Lire/Reprendre — v1.2.70 : INVERSION SOMBRE au focus. Le négatif
-   de la pastille : les éléments sombres se remplissent de blanc, l'élément blanc se
-   remplit de navy + anneau blanc. La lueur seule (v1.2.48) restait peu visible sur
-   les scènes claires ; l'inversion garantit le contraste sur tout fond. Transition
-   douce déjà portée par la règle de base (background/color 0.2s). Aucun transform
-   → zéro conflit avec la règle perf TV (l'ancien scale était du code mort).
-   v1.2.74 : le variant :focus-visible n'est plus scopé .layout-tv → il couvre
-   aussi le focus CLAVIER sur PC (Tab), sans se déclencher au clic souris
-   (heuristique native du navigateur). TV garde son chemin .show-focus. */
+/* 1) Bouton blanc Lire/Reprendre : INVERSION SOMBRE au focus (le négatif de la pastille :
+   fond navy + anneau blanc), pour le contraste sur tout fond ; la lueur seule restait peu
+   visible sur les scènes claires. Aucun transform : pas de conflit avec la règle perf TV.
+   Le :focus-visible n'est pas scopé .layout-tv : il couvre le focus CLAVIER sur PC (Tab),
+   pas le clic souris. TV : chemin .show-focus. */
 .btnPlay:focus-visible {
     background-color: var(--darkerGradientPoint) !important;
     color: #fff !important;
@@ -872,15 +862,10 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     z-index: 2;
 }
 
-/* v1.4.0 — plus AUCUNE ombre portée au survol (demande de l'utilisateur) : la
-   carte grossit seule, avec son liseré éclairci ; l'ombre légère de base de
-   .cardScalable reste.
-   v1.3.26 — l'ombre du survol QUITTE .cardBox : elle y dessinait un rectangle
-   sombre autour de l'image ET du titre, alors que seule l'image grossit. Posée sur
-   .cardScalable, elle épouse l'image et ses coins, et suit son zoom (transition
-   box-shadow déjà portée par la règle de base). PC seulement : sur Tizen la
-   télécommande déclenche aussi :hover (v1.2.49) — le pop TV a sa propre ombre,
-   sur .cardScalable, posée par les règles de focus `.layout-tv`. */
+/* Plus AUCUNE ombre portée au survol (demande de l'utilisateur, v1.4.0) : la carte
+   grossit seule, avec son liseré éclairci ; l'ombre légère de base de .cardScalable reste.
+   PC seulement : sur Tizen la télécommande déclenche aussi :hover ; le pop TV a sa propre
+   ombre sur .cardScalable, posée par les règles de focus `.layout-tv`. */
 .layout-desktop .card-hoverable:hover .cardScalable {
     border-color: rgba(255, 255, 255, 0.3) !important;
 }
@@ -1653,14 +1638,10 @@ html.layout-mobile .skinHeader:not(.noHomeButtonHeader, .noHeaderRight) .headerH
     max-width: calc(100vw - 25em);
 }
 
-/* OSD: allow 2-line titles on TV for long episode names.
-   v1.2.99 — `!important` sur les trois propriétés de géométrie : le bloc OSD plus
-   bas dans ce fichier (`.osdHeader .pageTitle`, section lecteur) impose
-   `height: 3em !important`, `line-height: 1.2 !important` et `font-size: 1em
-   !important`. Ces réglages-ci ne s'appliquaient donc pas : mesuré 16 px / 48 px /
-   19,2 px au lieu de 14,4 px / auto / 20,8 px. La découpe sur deux lignes était
-   bien posée mais la boîte restait figée à 48 px avec `overflow: visible`, si
-   bien qu'un titre long débordait au lieu de tenir. */
+/* OSD : titres sur 2 lignes sur TV pour les noms d'épisodes longs. `!important` sur les
+   trois propriétés de géométrie : le bloc OSD plus bas (`.osdHeader .pageTitle`) impose
+   `height: 3em !important`, `line-height: 1.2 !important` et `font-size: 1em !important`,
+   la boîte restait à 48 px et un titre long débordait au lieu de tenir. */
 .layout-tv .osdHeader .headerLeft .pageTitle {
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -1689,16 +1670,11 @@ html.layout-mobile .skinHeader:not(.noHomeButtonHeader, .noHeaderRight) .headerH
     margin: 0 0 -0.5em 0;
 }
 
-/* v1.3.7 — le fond perdu (la rangée déborde jusqu'aux bords de l'écran) se pose
-   sur le DÉFILEUR seul. `.emby-scroller-container` n'est pas un défileur : c'est
-   la SECTION qui le contient. Jellyfin l'y ajoute sur PC à la souris
-   (`emby-scrollbuttons.js` : `parent.classList.add(...)`, identique en 10.11 et
-   12.1) et le plugin Jellyfin Enhanced l'écrit en dur sur ses sections Jellyseerr.
-   La cibler aussi posait le fond perdu DEUX FOIS, section puis défileur. Mesuré :
-   titres et affiches des rangées à 19 px contre 25 pour le résumé (PC, 10.11 et
-   12.1) ; en 12.1, flèche droite à moitié hors de l'écran et dernière affiche
-   coupée de 18 px en bout de rangée ; sur téléphone et TV, sections Jellyseerr
-   décalées et page plus large que l'écran (386 px pour 375, 763 pour 747). */
+/* Le fond perdu (la rangée déborde jusqu'aux bords de l'écran) se pose sur le DÉFILEUR
+   seul. `.emby-scroller-container` est la SECTION qui le contient (posée par
+   `emby-scrollbuttons.js`, et en dur par Jellyfin Enhanced sur ses sections Jellyseerr) :
+   la cibler posait le fond DEUX FOIS (titres à 19 px contre 25, flèche à moitié hors écran
+   en 12.1, page plus large que l'écran sur téléphone et TV : 386 px pour 375). */
 #itemDetailPage .emby-scroller,
 #itemDetailPage .scrollX {
     margin: 0 calc(-1 * var(--sidePadding));
@@ -1919,14 +1895,9 @@ html.layout-mobile .skinHeader:not(.noHomeButtonHeader, .noHeaderRight) .headerH
     height: calc(100vh - 27vh - var(--primaryItemPageNegativeSpace));
 }
 
-/* v1.2.22: Backdrop overlay completely removed on desktop.
-   History: v1.2.21 tried a vertical bottom→top dark fade (replacing the
-   original horizontal left-side fade), but it drowned the short backdrops
-   on season/episode pages (~13vh) where the gradient covered 100% of the
-   visible image. v1.2.22 simply removes the overlay entirely on desktop —
-   the natural dark page background BELOW the backdrop image (where Lire
-   button + description sit) provides plenty of contrast for the content.
-   Backdrop image is now fully visible on all detail pages. */
+/* Backdrop overlay entièrement retiré sur PC : un dégradé vertical noyait les fonds courts
+   des pages Saison/Épisode (~13vh). Le fond sombre naturel sous l'image (Lire, description)
+   suffit pour le contraste ; l'image est pleinement visible sur toutes les fiches. */
 .layout-desktop .itemBackdrop::before {
     display: none;
 }
@@ -2010,16 +1981,12 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     animation: none !important;
 }
 
-/* v1.3.13 — téléphone : titre remonté, deux vides retirés sous l'image.
-   1. Cadre du logo 11em → 7em (158 → 101 px). Le logo est centré dans son cadre :
-      sur 25 logos réels, un logo typique (3,3 fois plus large que haut) n'occupe
-      que 80 px, soit 39 px de vide au-dessus ET en dessous en médiane (69 au
-      pire). Les logos larges gardent leur taille ; les rares logos presque carrés
-      rapetissent un peu.
-   2. Jellyfin 12 : la marge haute de `--appBarHeight` (règle ci-dessus) faisait
-      doublon avec la place que la barre MUI réserve déjà (`OffsetAppBar`) — même
-      double décalage que les bibliothèques en v1.3.5. 84 → 12 px. La 10.11 garde sa
-      marge : sa page commence SOUS l'en-tête. */
+/* Téléphone : titre remonté, deux vides retirés sous l'image.
+   1. Cadre du logo 11em → 7em (158 → 101 px) : le logo y est centré et un logo typique
+      (3,3 fois plus large que haut) laissait 39 px de vide au-dessus et en dessous
+      (mesuré sur 25 logos réels). Les logos larges gardent leur taille.
+   2. Jellyfin 12 : la marge haute `--appBarHeight` doublonnait la place que la barre MUI
+      réserve déjà (`OffsetAppBar`) : 84 → 12 px. La 10.11 garde sa marge. */
 html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     height: 7em !important;
     max-height: 7em !important;
@@ -2058,15 +2025,12 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     top: calc(100vh - 6em - var(--secondaryItemPageNegativeSpace));
 }
 
-/* v1.4.2 — TV, fiches Saison : le cadre du logo (20vh) commençait à 54 px, dans la
-   bande de l'en-tête (135 px à 27 px de base), presque contre les icônes. Son bas
-   reste où il est (270 px en 1080p, juste au-dessus du titre) et sa hauteur passe à
-   12.5vh : le cadre va de 135 à 270 px, sous l'en-tête. Le logo est plus petit
-   (62 %) mais RIEN d'autre ne bouge. ⚠️ Ne pas « descendre le tout » à la place :
-   Jellyfin centre le bouton Lire au chargement dès que le défilement nécessaire
-   dépasse la hauteur de .headerTop (scrollManager.minimumScrollY) — descendre le
-   contenu de 81 px déclenche un défilement de 208 px et le logo repasse sous
-   l'en-tête (mesuré sur TV Samsung). */
+/* TV, fiches Saison : le cadre du logo (20vh) commençait à 54 px, dans la bande de
+   l'en-tête, contre les icônes. Son bas reste (270 px en 1080p) et sa hauteur passe à
+   12.5vh : de 135 à 270 px, sous l'en-tête ; le logo est plus petit (62 %), rien d'autre
+   ne bouge. ⚠️ Ne pas « descendre le tout » : Jellyfin centre le bouton Lire au chargement
+   dès que le défilement dépasse `.headerTop` (scrollManager.minimumScrollY), et le logo
+   repasse sous l'en-tête (mesuré sur TV Samsung). */
 .layout-tv #itemDetailPage:has(.subtitle) .detailLogo {
     height: 12.5vh;
 }
@@ -2440,15 +2404,11 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     display: none;
 }
 
-/* v1.3.13 — fiches Saison, Épisode et Album : l'image de fond reste lumineuse en
-   haut, comme sur la fiche de la série, puis se fond dans le bleu nuit là où
-   commencent le titre et les boutons (voile complet à 45vh). Avant, un voile navy à
-   85 % couvrait toute la page : on passait d'une série lumineuse à une saison
-   éteinte, et en Jellyfin 12 sur PC, la page commençant SOUS la barre du haut, les
-   48 px derrière la barre gardaient l'image en clair (bande de couleur différente).
-   Téléphone : l'image de ces pages s'arrêtait à 30 % d'opacité (`@keyframes
-   animMoveDownSecondaryPage`, retirée) ; elle garde désormais le fondu d'entrée
-   commun et reste pleine, comme celle de la série. */
+/* Fiches Saison, Épisode et Album : l'image de fond reste lumineuse en haut, comme sur la
+   fiche de la série, puis se fond dans le bleu nuit là où commencent titre et boutons
+   (voile complet à 45vh). Avant, un voile navy à 85 % éteignait toute la page, et en 12 sur
+   PC les 48 px derrière la barre restaient en clair. Téléphone : l'image s'arrêtait à 30 %
+   d'opacité (`animMoveDownSecondaryPage`, retirée) ; elle reste pleine avec le fondu commun. */
 #itemDetailPage:has(.subtitle),
 #itemDetailPage:has(.musicParentName) {
     background: linear-gradient(180deg, transparent 0, var(--darkerGradientPointAlpha) 45vh, var(--darkerGradientPointAlpha) 80%, transparent);
@@ -3061,14 +3021,11 @@ progress + span {
     color: var(--textColor) !important;
 }
 
-/* v1.3.9 — Jellyfin Enhanced : Letterboxd et Seerr en icônes nues, comme les
-   logos de sa feuille d'icônes. Le plugin transforme IMDb, TVDB, TMDB… en logos
-   sans fond (`public-icon.css` : `background: none !important`, `padding: 0`),
-   mais ses deux liens à lui (`.letterboxd-link`, `.seerr-link`) n'y figurent pas :
-   ils gardaient la pastille grise ci-dessus et le violet au survol, seuls de la
-   rangée (mesuré sur la 10.11, PC et téléphone). Le focus clavier reste la
-   pastille blanche commune à tous les liens (`.button-link.emby-button:focus-visible`,
-   plus spécifique). Sur TV, Jellyfin masque cette rangée. */
+/* Jellyfin Enhanced : Letterboxd et Seerr en icônes nues, comme les logos de sa feuille
+   d'icônes (`public-icon.css` : fond nul). Ses deux liens (`.letterboxd-link`,
+   `.seerr-link`) n'y figurent pas et gardaient la pastille grise et le violet au survol
+   (mesuré en 10.11). Le focus clavier reste la pastille blanche commune (plus spécifique).
+   Sur TV, Jellyfin masque cette rangée. */
 .itemExternalLinks > .letterboxd-link,
 .itemExternalLinks > .seerr-link {
     background: none !important;
@@ -3083,14 +3040,11 @@ progress + span {
     background: none !important;
 }
 
-/* v1.3.19 — Jellyfin Enhanced, bandeau « où regarder » des fiches
-   (`.streaming-lookup-container`) : il gardait le style par défaut du plugin
-   (cadre noir à 20 %, étiquettes grises à coins de 8 px, boutons carrés). Aux
-   couleurs du thème, validé sur maquette : panneau bleu nuit discret à fin liseré
-   comme les menus, titre en gris secondaire, services en pastilles comme les
-   onglets, loupe et réglages en boutons ronds sans fond. Le plugin pose ses styles
-   en ligne, d'où les `!important`. Structure lue sur un serveur 12.1 réel :
-   panneau > [rangée titre + boutons, rangée des services]. */
+/* Jellyfin Enhanced, bandeau « où regarder » des fiches (`.streaming-lookup-container`) :
+   aux couleurs du thème (maquette validée) : panneau bleu nuit à fin liseré comme les menus,
+   titre en gris secondaire, services en pastilles comme les onglets, loupe et réglages en
+   boutons ronds sans fond. Le plugin pose ses styles en ligne, d'où les `!important`.
+   Structure (12.1 réel) : panneau > [rangée titre + boutons, rangée des services]. */
 .streaming-lookup-container > div {
     background: rgba(30, 40, 54, 0.55) !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -3143,16 +3097,12 @@ progress + span {
     background-color: var(--uiAccentColor);
 }
 
-/* v1.3.25 : bouton « lectures en cours » de Jellyfin Enhanced parfois BLEU. Le
-   plugin pose `--je-as-accent` en style inline sur <html>, une seule fois au
-   démarrage : l'accent d'ElegantFin s'il a détecté le thème (via
-   `--elegantFinFooterText`), sinon #00a4dc. La détection échoue quand le plugin
-   démarre avant l'arrivée du thème (@import depuis le CDN, cache froid) ou quand
-   Jellyfin s'ouvre sur le tableau de bord, où le CSS personnalisé n'est jamais
-   injecté — et le bleu reste jusqu'au rechargement. `!important` d'une feuille
-   de style l'emporte sur un style inline sans `!important` : violet dès que le
-   thème est chargé, quoi qu'ait détecté le plugin. (La v1.3.10 avait retiré une
-   ligne équivalente sans `!important`, inopérante face au style inline.) */
+/* Bouton « lectures en cours » de Jellyfin Enhanced parfois BLEU : le plugin pose
+   `--je-as-accent` en style inline sur <html> une seule fois au démarrage (accent
+   d'ElegantFin s'il détecte le thème via `--elegantFinFooterText`, sinon #00a4dc). La
+   détection échoue si le plugin démarre avant le thème (@import CDN, cache froid) ou sur
+   le tableau de bord. Un `!important` de feuille l'emporte sur un style inline sans
+   `!important` : violet dès que le thème est chargé. */
 :root {
     --je-as-accent: var(--activeColor) !important;
 }
@@ -3941,16 +3891,12 @@ div[data-role="controlgroup"] a.ui-btn-active {
     content: none;
 }
 
-/* Police du thème pour tous les composants React de la 12. Jellyfin impose la
-   sienne (« Noto Sans ») à chaque composant Material UI, par ses variables
-   `--jf-font-*` et une règle par composant : barre du haut, menus, tiroir,
-   filtres, tri, page Préférences › Affichage, infobulles s'affichaient dans une
-   autre police que le reste du thème (« Inter », celle de toute la 10.11).
-   `inherit` remonte jusqu'à `html`, qui porte « Inter ».
-   `:where()` garde la spécificité basse (0,2,0), pour que les règles de police
-   plus précises posées plus bas (alphabet en monospace) gagnent par l'ordre.
-   Exclues : les polices d'icônes (`.MuiIcon-root`, `.material-icons`), qui
-   dessinent leurs glyphes par ligature — vérifié, icônes du tiroir intactes. */
+/* Police du thème pour tous les composants React de la 12 : Jellyfin impose « Noto Sans »
+   à chaque composant MUI (`--jf-font-*`), et la barre, les menus, le tiroir, les filtres
+   s'affichaient dans une autre police que « Inter ». `inherit` remonte jusqu'à `html`.
+   `:where()` garde la spécificité basse (0,2,0) pour que les règles plus précises plus bas
+   (alphabet en monospace) gagnent par l'ordre. Exclues : polices d'icônes (`.MuiIcon-root`,
+   `.material-icons`, ligatures). */
 :where([class*="Mui"]):not(.MuiIcon-root):not(.material-icons) {
     font-family: inherit;
 }
@@ -4275,12 +4221,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
 
 /* Onglets « Accueil / Favoris » VISIBLES dans la coque moderne, comme en 10.11. home.tsx les
    crée dans `.skinHeader` legacy, que AppHeader.tsx enveloppe dans un `<div style="display:
-   none">` : un `!important` de feuille rouvre l'enveloppe, cache le reste de l'en-tête legacy
-   (`.headerTop`…) et place la rangée sous la barre MUI (48 px). Navigateur sans :has(), TV et
-   Jellyfin 10.11 : règle ignorée. `:not(.layout-tv)` : pas de barre MUI sur TV, évite d'évaluer
-   le :has() pour rien (1.5.21).
-   ⚠️ Dépend de la structure de Jellyfin : à RE-VÉRIFIER à chaque version (si `.headerTop` est
-   renommée, les boutons legacy réapparaissent en doublon de la barre).
+   none">` : un `!important` rouvre l'enveloppe, cache le reste de l'en-tête legacy
+   (`.headerTop`…) et place la rangée sous la barre MUI (48 px). Sans :has(), sur TV et en
+   10.11 : ignorée. `:not(.layout-tv)` : pas de barre MUI sur TV (évite le :has() inutile).
+   ⚠️ Dépend de la structure de Jellyfin : à RE-VÉRIFIER à chaque version (si `.headerTop`
+   est renommée, les boutons legacy réapparaissent en doublon).
    ⚠️ INVARIANT PERF : sujet `[style]`, conditions DANS le sujet, jamais `:root:has(...) X` ;
    derrière un :has() ancêtre, X = une classe ou un id, jamais un attribut ou une balise seuls. */
 [style]:has(> .skinHeader):has(~ * .MuiAppBar-root):has(~ * .homePage) {
@@ -4941,15 +4886,12 @@ div[data-role="controlgroup"] a.ui-btn-active {
     max-width: calc(100vw - 8em);
 }
 
-/* v1.5.15 — Téléphone : 8em vaut ~178 px (em = taille du titre) et plafonnait les titres à
-   196 px sur 375 sans bouton à protéger : « Top 10 sur ce serveur », « Continuer
-   de regarder » et « test, ajouts récents » étaient tronqués. Le titre prend la
-   largeur disponible ; dans une rangée flex (Media Carousel) il se réduit de
-   lui-même avec « … » si « Personnaliser » manque de place. Ensuite, la marge
-   négative de `.sectionTitleContainer-cards` faisait passer la rangée suivante
-   sur le bas du bouton et du lien « Voir tout » (appui sur la carte au lieu du
-   bouton, mesuré à 375 px) : le conteneur repasse au-dessus (règle plus bas,
-   étendue hors TV à toutes les largeurs : même défaut sur PC et en paysage). */
+/* Téléphone : 8em (~178 px) plafonnait les titres à 196 px sur 375 (« Top 10 sur ce
+   serveur », « Continuer de regarder » tronqués). Le titre prend la largeur disponible ;
+   dans une rangée flex (Media Carousel) il se réduit avec « … » si « Personnaliser »
+   manque de place. La marge négative de `.sectionTitleContainer-cards` faisait passer la
+   rangée suivante sur le bouton et « Voir tout » (mesuré à 375 px) : le conteneur repasse
+   au-dessus (règle plus bas, hors TV, toutes largeurs). */
 @media (max-width: 480px) {
     .sectionTitle,
     .sectionTitle-cards,
@@ -6328,16 +6270,12 @@ html:lang(fr) .visualLoginForm::before {
     z-index: 1000 !important;
 }
 
-/* v1.3.23 — TV, fiches : en descendant à la télécommande, le logo, les pastilles
-   d'infos et le bouton Lire passent sous l'en-tête, transparent sur ces pages
-   (`.semiTransparent`), et s'y mêlent aux icônes (signalé sur Freebox Pop, vu aussi
-   sur Tizen). Voile bleu nuit DERRIÈRE les icônes (z-index -1 dans le contexte
-   d'empilement de l'en-tête, qui a z-index 1000), dont l'opacité suit le
-   défilement de la page : 0 en haut de fiche — l'image garde tout son effet
-   cinéma —, pleine après 8em de défilement. Animation pilotée par le défilement
-   (Chromium 115+ : Freebox, Tizen 9) ; ailleurs, le bloc est ignoré et l'en-tête
-   reste tel quel. Opacité seule : animée par le compositeur, sans recalcul de
-   style à chaque pas. Pas de `:has()` (coût TV, voir v1.3.15). */
+/* TV, fiches : en descendant, logo, pastilles et bouton Lire passent sous l'en-tête
+   transparent (`.semiTransparent`) et se mêlent aux icônes (Freebox Pop, Tizen). Voile bleu
+   nuit DERRIÈRE les icônes (z-index -1 dans le contexte de l'en-tête, z-index 1000), dont
+   l'opacité suit le défilement : 0 en haut de fiche (l'image garde son effet cinéma), pleine
+   après 8em. Animation pilotée par le défilement (Chromium 115+ : Freebox, Tizen 9) ;
+   ailleurs le bloc est ignoré. Opacité seule (compositeur) ; pas de `:has()` (coût TV). */
 /* v1.5.2 — le voile vaut aussi pour l'accueil et les autres pages TV (`.semiTransparent`
    retiré du sélecteur) : en descendant d'une rangée sur l'accueil, la rangée du dessus
    (« Mes médias ») passait sous les onglets et les icônes de l'en-tête, transparent, et
@@ -6482,28 +6420,22 @@ html:lang(fr) .visualLoginForm::before {
    bouton, sans contour ni ombre qui en sortent (mesuré : 0 px coupé, du premier au
    dernier onglet). ⚠️ Ne pas réimporter cette règle lors d'un portage amont. */
 
-/* v1.4.2 — TV : la rangée d'onglets (centrée, 1056 px sur 1920) passait sous les
-   premières icônes de droite, devenues plus nombreuses (SyncPlay, lectures en cours
-   de Jellyfin Enhanced, cloche NotifySync, recherche, avatar, heure : ~480 px).
-   Largeur limitée pour laisser 19em de chaque côté (513 px à 27 px de base) : la
-   rangée va de 513 à 1407 px, dégagée du titre de page (fin à 462) et des icônes
-   (début à 1424). Les onglets qui ne tiennent pas défilent au focus (v1.3.16).
-   Si un plugin ajoute encore des icônes : descendre les onglets d'un cran
-   (`margin-top: 0` + `padding-top` double des pages), solution maquettée en
-   octobre 2026 et gardée en réserve. */
+/* TV : la rangée d'onglets (centrée, 1056 px sur 1920) passait sous les icônes de droite,
+   plus nombreuses (SyncPlay, Jellyfin Enhanced, NotifySync, recherche, avatar, heure :
+   ~480 px). Largeur limitée pour laisser 19em de chaque côté : de 513 à 1407 px, dégagée
+   du titre (fin à 462) et des icônes (début à 1424) ; les onglets en trop défilent au focus.
+   Réserve si des plugins ajoutent des icônes : descendre les onglets d'un cran
+   (`margin-top: 0` + `padding-top` double des pages), maquetté en octobre 2026. */
 .layout-tv .sectionTabs {
     max-width: calc(100% - 38em);
 }
 
-/* v1.5.17 — TV, accueil : Jellyfin Enhanced porte la limite à 55 % avec une règle plus
-   précise que la nôtre, et 4 ou 5 onglets passaient sous les icônes de droite (icônes
-   mesurées à partir de 1346 px sur 1920 sur la Freebox, 1268 quand de la musique ajoute
-   son icône). Cadre centré de 31 % de la largeur (662 à 1258 px) ; les onglets en trop
-   défilent à la télécommande. Toutes les pages à onglets (v1.5.18 :
-   Séries passait sous les icônes, Freebox).
-   Fondu de 40 px sur les bords ; la marge de gauche et le bloc vide de droite gardent le
-   premier et le dernier onglet hors du fondu. Ne pas passer la rangée en `inline-block` :
-   Jellyfin lit sa largeur pour calculer le défilement, qui ne se fait alors plus. */
+/* TV, accueil et toutes les pages à onglets : Jellyfin Enhanced porte la limite à 55 % avec
+   une règle plus précise, et des onglets passaient sous les icônes de droite (dès 1346 px
+   sur 1920 sur la Freebox, 1268 avec l'icône musique). Cadre centré de 31 % (662 à
+   1258 px) ; les onglets en trop défilent à la télécommande. Fondu de 40 px sur les bords ;
+   marge de gauche et bloc vide de droite gardent premier et dernier onglet hors du fondu.
+   Ne pas passer la rangée en `inline-block` : Jellyfin lit sa largeur pour le défilement. */
 @media all and (min-width: 100em) {
     html.layout-tv .skinHeader .headerTabs.sectionTabs {
         max-width: 31vw;
@@ -6882,15 +6814,10 @@ html:lang(fr) .visualLoginForm::before {
     will-change: auto !important;
 }
 
-/* v1.2.97 — TV : le dernier flou plein écran tombe.
-   `.backdropImage:before` porte `filter: blur(10px)` + `scale(1.1)` sur toute la
-   fenêtre, sans scope de plateforme. Le bloc TV ci-dessus ne lui retirait que le
-   `will-change`, et le `backdrop-filter: none` de la section perf ne pouvait rien
-   contre un `filter`. C'était donc le seul flou survivant à la politique « pas de
-   flou sur TV » annoncée par le README.
-   Ne se manifeste que si l'option Jellyfin « Arrière-plans » est cochée — elle est
-   désactivée par défaut (`enableBackdrops` → false, vérifié dans le source 10.11),
-   ce qui explique qu'il soit passé inaperçu. */
+/* TV : le dernier flou plein écran tombe. `.backdropImage:before` portait `filter:
+   blur(10px)` + `scale(1.1)` sur toute la fenêtre, sans scope de plateforme ; le
+   `backdrop-filter: none` de la section perf ne peut rien contre un `filter`. Visible
+   seulement si l'option Jellyfin « Arrière-plans » est cochée (désactivée par défaut). */
 /* v1.5.12 : sans flou, ce calque et `::after` (haut de 90vh, donc cadré 27 px plus haut
    à 1080p) superposaient deux images nettes : bas de l'image dédoublé. Les deux
    tombent en TV ; l'image de base reste, sans le rognage `--backdropTrimFromTop`. */
@@ -6920,16 +6847,12 @@ html:lang(fr) .visualLoginForm::before {
    CINEMA FEATURES (introduced v1.2.2, expanded through current)
    ============================================================ */
 
-/* --- 1. RETIRÉ en v1.3.8 : « squelette » de chargement des vignettes
-   (`.cardImageContainer:empty::after` + `@keyframes skeletonPulse`). Mesuré sur la
-   10.11 : il ne se voyait nulle part. Pendant le chargement, la TV masque la
-   vignette (`lazy-hidden`, opacité 0) ; sur PC et téléphone, le voile pulsait à
-   moins de 1 % de blanc (dégradé à 4-8 % × opacité 0,06-0,12). Mais Jellyfin pose
-   l'image en FOND du conteneur, qui reste donc `:empty` une fois chargé : 98
-   animations infinies tournaient en permanence sur une page de bibliothèque (PC),
-   et sur TV, où l'animation est coupée depuis la v1.2.58, le voile restait figé à
-   pleine opacité, 4 à 8 % de blanc sur chaque affiche. Coût de style : 1,1 ms (TV)
-   à 3,6 ms (PC) par page. Le blurhash de Jellyfin reste le repère de chargement. */
+/* --- 1. RETIRÉ : « squelette » de chargement des vignettes (`.cardImageContainer:empty::after`
+   + `@keyframes skeletonPulse`). Invisible (< 1 % de blanc), mais Jellyfin pose l'image en
+   FOND du conteneur, qui reste `:empty` une fois chargé : 98 animations infinies tournaient
+   sur une page de bibliothèque (PC) et sur TV le voile restait figé à 4-8 % de blanc sur
+   chaque affiche. Coût de style : 1,1 ms (TV) à 3,6 ms (PC) par page. Le blurhash de
+   Jellyfin reste le repère de chargement. */
 
 /* --- 2. Hover Preview Info (streaming-style) --- */
 .layout-desktop .card-hoverable .cardFooter {
@@ -7283,15 +7206,12 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     padding-bottom: 2.5rem;
 }
 
-/* v1.3.22 — Onglets de l'accueil (Accueil, Favoris + ceux de Jellyfin Enhanced) en
-   fenêtre PC étroite : quand ils ne tiennent plus, Jellyfin les fait défiler avec
-   une fine barre grise dessous. À la place, des flèches dans le style des rangées
-   (bande en dégradé bleu nuit, chevron blanc), générées en CSS par
-   `::scroll-button()` : cliquables, masquées d'elles-mêmes (`:disabled`) quand il
-   n'y a plus rien à faire défiler de leur côté. Chromium 135+ seulement — d'où
-   le `@supports` : ailleurs (Firefox, Safari) la barre reste, rien ne casse.
-   Bande haute de 3rem = la pastille (2.5rem) et ses marges (0.25rem) : le chevron
-   tombe au centre des pastilles. TV et téléphone non concernés (`.layout-desktop`). */
+/* Onglets de l'accueil (Accueil, Favoris + ceux de Jellyfin Enhanced) en fenêtre PC étroite :
+   à la place de la fine barre grise, des flèches dans le style des rangées (bande en
+   dégradé bleu nuit, chevron blanc) générées par `::scroll-button()`, masquées d'elles-mêmes
+   (`:disabled`). Chromium 135+ seulement, d'où le `@supports` (ailleurs la barre reste).
+   Bande haute de 3rem = pastille (2.5rem) + marges (0.25rem). TV et téléphone non
+   concernés (`.layout-desktop`). */
 @supports selector(::scroll-button(*)) {
     .layout-desktop .headerTabs {
         position: relative;
@@ -7343,16 +7263,12 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     }
 }
 
-/* --- C. Aimantation du défilement des rangées (PC + mobile) : la rangée
-   relâche toujours alignée sur une carte, jamais coupée entre deux.
-   « proximity » (pas mandatory) pour ne pas se battre avec le scroll JS de
-   Jellyfin. PAS sur TV : la navigation focus y gère déjà le défilement.
-   v1.3.12 — `scroll-padding-left` = la marge intérieure de la rangée. Sans lui, le
-   point d'aimantation de la première carte était le BORD de la rangée : au
-   téléphone, le navigateur y ramenait chaque rangée dès l'affichage, et toutes les
-   affiches restaient 7 px à gauche de leur titre (mesuré sur l'accueil, les
-   favoris, les fiches, la recherche). Sans effet sur PC, où Jellyfin fait défiler
-   les rangées par script (pas de défilement natif). */
+/* --- C. Aimantation du défilement des rangées (PC + mobile) : la rangée relâche alignée sur
+   une carte. « proximity » (pas mandatory) pour ne pas se battre avec le scroll JS de
+   Jellyfin. PAS sur TV : la navigation focus gère le défilement. `scroll-padding-left` =
+   marge intérieure de la rangée : sans lui, le point d'aimantation de la première carte
+   était le BORD, et au téléphone les affiches restaient 7 px à gauche de leur titre.
+   Sans effet sur PC (défilement par script). */
 .layout-desktop .emby-scroller,
 .layout-mobile .emby-scroller {
     scroll-snap-type: x proximity;
@@ -7389,15 +7305,11 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
    TV Samsung, `blur(20px)`). Coût non mesurable sur la Samsung ; on le retire pour
    tenir la règle « pas de flou sur TV ». */
 
-/* v1.5.1 — TV : Editor's Choice anime en boucle la position de l'image de sa bannière
-   (`@keyframes banner`, background-position-y, 10 s, infinite, CSS du plugin). Une
-   animation de background-position n'est pas prise en charge par le compositeur :
-   recalcul des styles et redessin de la bannière à CHAQUE image, même sans toucher
-   à la télécommande. Mesuré au repos sur l'accueil, 10 s, avant → après :
-   Samsung 525 → 34 recalculs avec le fichier v1.5.1 (appli juste démarrée ; 620 → 30
-   et travail 1,8 → 0,7 s sur une appli déjà posée) ; Freebox 530 → 50 recalculs,
-   styles 0,6-0,77 → 0,26-0,28 s ; Philips 466 → 40 recalculs. L'image reste, elle ne
-   glisse plus. PC et téléphone gardent l'effet. */
+/* TV : Editor's Choice anime en boucle la position de l'image de sa bannière (`@keyframes
+   banner`, background-position-y, 10 s) ; non pris en charge par le compositeur, d'où un
+   recalcul des styles à CHAQUE image, même au repos. Mesuré sur 10 s : Samsung 525 → 34
+   recalculs, Freebox 530 → 50, Philips 466 → 40. L'image reste, elle ne glisse plus. PC et
+   téléphone gardent l'effet. */
 .layout-tv .editorsChoiceItemBanner {
     animation: none !important;
 }
@@ -7771,15 +7683,12 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     line-clamp: 3 !important;
 }
 
-/* v1.5.13 — mode héros, bannière de 500 : le plugin remonte les rangées de 150 px sur la
-   bannière (`margin-bottom: -150px` sur `.splide.cardScalable`, moins la marge de 1.8em du
-   conteneur) et CENTRE le contenu : avec un logo haut, le bouton « Regarder » descendait
-   jusque sur « Mes médias » (Samsung, serveur réel : bas du bouton 657 px, section à 607 ;
-   PC 1920x1080 : 560 contre 559). Le contenu est ancré par le bas, au-dessus de la zone
-   recouverte (150 px - 1.8em, plus l'écart) : le bouton garde sa place quel que soit le
-   logo, qui grandit vers le haut et ne rétrécit (proportions gardées) que si la place
-   manque. Les rangées ne bougent pas. Les autres hauteurs de bannière ont d'autres marges
-   côté plugin (-75, -105, -170 px) et n'ont pas été essayées : non touchées. */
+/* Mode héros, bannière de 500 : le plugin remonte les rangées de 150 px sur la bannière
+   (`margin-bottom: -150px` sur `.splide.cardScalable`, moins la marge de 1.8em) et CENTRE
+   le contenu : avec un logo haut, « Regarder » descendait sur « Mes médias ». Le contenu
+   est ancré par le bas, au-dessus de la zone recouverte (150 px - 1.8em, plus l'écart) :
+   le bouton garde sa place, le logo grandit vers le haut. Autres hauteurs de bannière
+   (marges plugin -75, -105, -170 px) : non essayées, non touchées. */
 .layout-tv .editorsChoiceHeroMode .editorsChoiceHeight-500 .editorsChoiceContent {
     justify-content: flex-end !important;
     padding-top: 3em !important;
