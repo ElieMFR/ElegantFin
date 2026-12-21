@@ -103,17 +103,10 @@
     --dimTextColor: rgb(156, 163, 175);
 
     /* textures */
-    /* ⚠️ v1.2.82 — INVARIANT « deux arrêts » : sur Firefox, tout dégradé posé
-       AU-DESSUS d'une image laisse une couture visible (trait net) à CHAQUE arrêt
-       de couleur intermédiaire — y compris une simple indication de couleur
-       (« color hint », le `40%` isolé qu'on utilisait). Diagnostiqué en direct
-       sur Firefox : la version d'origine (1 hint) rayait les vignettes ; une
-       version à 6 arrêts explicites rayait exactement à 20/40/60/80 % ; une
-       version à DEUX arrêts est propre. Chrome, TV et mobile lissaient déjà.
-       → Tout dégradé de superposition doit rester à deux arrêts ; on règle
-       l'allure via la POSITION du second arrêt (75 %, 85 %…), jamais en ajoutant
-       des paliers. Les fondus vers `transparent` sont écrits en rgba() de même
-       teinte pour éviter toute dérive de couleur en cours de fondu. */
+    /* ⚠️ INVARIANT « deux arrêts » : sur Firefox, un dégradé posé au-dessus d'une image
+       laisse une couture à chaque arrêt intermédiaire (color hint compris). Garder
+       deux arrêts ; régler l'allure par la position du second (75 %, 85 %…), jamais
+       par des paliers. Fondus en rgba() de même teinte que la couleur d'arrivée. */
     --backgroundGradient: linear-gradient(0deg, var(--darkerGradientPoint) 35%, var(--lighterGradientPoint));
     --cardBackgroundGradient: linear-gradient(0deg, var(--darkerGradientPoint) 0%, var(--lighterGradientPoint) 100%);
     --headerColorGradient: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 100%);
@@ -271,19 +264,10 @@ html {
     scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
 }
 
-/* Jellyfin 12 — couleurs de texte de base remises à celles de la 10.11.
-   La 12 a réécrit sa feuille de thème (src/themes/_base/_theme.scss) en variables
-   MUI. Deux changements en ont résulté, prouvés en comparant les deux feuilles et
-   mesurés sur un serveur 12.1 réel :
-   1. texte principal (`html`, `.skinHeader`) : blanc à 80 % → `text-secondary`,
-      blanc à 70 % ;
-   2. textes secondaires (seconde ligne des cartes, descriptions des réglages,
-      lignes secondaires des listes, barre de lecture, guide) : 50 % → 70 %.
-   Résultat en 12 : principal et secondaire à la MÊME intensité, la hiérarchie de
-   lecture de la 10.11 avait disparu. Valeurs 10.11 reprises à l'identique, donc
-   aucun effet sur la 10.11. Touche aussi la TV en 12 : ce thème de base est commun
-   aux deux apps, legacy comprise. Les états de focus (texte noir sur pastille
-   blanche) restent prioritaires : ils sont déclarés en `!important`. */
+/* Jellyfin 12 : couleurs de texte de base remises à celles de la 10.11. La 12 mettait
+   texte principal et secondaire à la même intensité (80 % → 70 %, et 50 % → 70 %) ;
+   la hiérarchie de la 10.11 est reprise à l'identique (mesuré sur un 12.1 réel).
+   Touche aussi la TV en 12. Les états de focus (!important) restent prioritaires. */
 .skinHeader,
 html {
     color: rgba(255, 255, 255, 0.8);
@@ -332,16 +316,10 @@ body {
     --secondaryItemPageNegativeSpace: 45vh;
 }
 
-/* Material Icons Round — self-hosted. v1.2.67 : la VRAIE police statique
-   « Material Icons Round » (v109, 169 Ko) remplace le fichier Material Symbols
-   variable de 5,2 Mo qui était servi sous ce nom (−97 %). Set classique complet
-   (~2 200 icônes) = exactement le référentiel que Jellyfin et ses plugins
-   ciblent (leur police stock EST ce set) → aucune liste à maintenir, aucun
-   risque de texte brut. Les états plein/contour (cœur favori…) survivent via
-   les NOMS de ligatures distincts (favorite / favorite_border). Les règles
-   font-variation-settings (FILL/wght/GRAD) plus bas deviennent inertes sur une
-   statique — laissées en place : inoffensives, et redeviennent actives si on
-   revient un jour à une police variable. */
+/* Material Icons Round, hébergée : la vraie police statique (169 Ko) remplace la
+   variable de 5,2 Mo. Même jeu d'icônes que Jellyfin et ses plugins, aucune liste à
+   maintenir. Plein/contour passent par des noms de ligature distincts ; les règles
+   font-variation-settings plus bas sont inertes mais laissées en place. */
 @font-face {
     font-family: "Material Icons Round";
     font-style: normal;
@@ -454,17 +432,11 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
    (= la zone IMAGE uniquement). Avant, .cardBox englobait image + titre, donc
    le contour entourait aussi le texte sous la vignette. Le scale + l'ombre de
    profondeur restent sur .cardBox (toute la card s'agrandit ensemble). */
-/* v1.2.58 — POP DIFFÉRÉ (pattern « intent ») : le zoom + l'ombre reviennent, mais
-   portés par une transition à DÉLAI d'entrée (280ms). En défilement rapide, le focus
-   repart avant la fin du délai → l'animation ne démarre jamais (zéro re-raster,
-   fluidité v1.2.55 conservée). À l'arrêt, la carte pop + ombre de profondeur.
-   Le contour blanc (.cardScalable), lui, reste INSTANTANÉ = le curseur.
-   v1.3.25 — l'ombre de profondeur QUITTE .cardBox : elle y dessinait un rectangle
-   sombre autour de l'image ET du titre, et s'animait avec le zoom (redessinée à
-   chaque image, mesuré : le seul effet du pop qui coûte sur Tizen 9). Elle est
-   désormais posée sur .cardScalable avec le contour : elle épouse l'image et ses
-   coins, apparaît d'un coup, sans transition. Le zoom garde son délai, avec une
-   courbe qui ralentit en fin de course (plus douce que `ease`). */
+/* POP DIFFÉRÉ : le zoom revient via une transition à délai d'entrée (280 ms) ; en
+   défilement rapide le focus repart avant, donc l'animation ne démarre jamais.
+   Le contour blanc (.cardScalable) reste instantané = le curseur. L'ombre de
+   profondeur est sur .cardScalable avec le contour, sans transition : sur .cardBox
+   elle était redessinée à chaque image (coût mesuré sur Tizen 9). */
 .layout-tv .card:focus-visible .cardBox {
     outline: none !important;
     transform: scale(1.05);
@@ -1029,17 +1001,10 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     z-index: 2;
 }
 
-/* ⚠️ v1.3.0 — NE PAS « RÉVEILLER » LE font-size: 75% CI-DESSUS SUR CETTE PASTILLE.
-   Il ne l'atteint pas : Jellyfin pose `.cardOverlayButtonIcon { font-size:
-   1.66956…em !important }` (card.scss, règle de premier niveau) et gagne. La
-   v1.2.99 a cru corriger un défaut en le forçant en `!important` — le résultat
-   était inutilisable : sur téléphone le bouton conteneur est DÉJÀ réduit à 60 %
-   (règle `.layout-mobile .cardOverlayButton` plus bas), donc 60 % × 75 % = 45 %
-   de la taille de base. Mesuré : l'icône passait de 16,0 px à 7,2 px, soit −55 %.
-   Retiré en v1.3.0, retour à la taille de Jellyfin. Ce `75 %` a été écrit pour
-   les DEUX AUTRES sélecteurs du groupe, dont le parent n'est pas réduit ; sur
-   cette pastille-ci il n'a jamais eu de sens. La déclaration morte protégeait en
-   fait un bon rendu — « inerte » ne veut pas dire « à faire revivre ». */
+/* ⚠️ NE PAS « réveiller » le font-size: 75% ci-dessus sur cette pastille : Jellyfin
+   le surpasse (`.cardOverlayButtonIcon … !important`) et, forcé, il se cumulait avec
+   la réduction à 60 % du bouton sur téléphone (icône de 16 px à 7,2 px, −55 %).
+   Retiré en v1.3.0. Il est fait pour les deux autres sélecteurs du groupe. */
 
 .cardOverlayContainer > .cardOverlayFab-primary:hover,
 .listItemImageButton:hover {
@@ -1575,21 +1540,11 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     background: linear-gradient(180deg, transparent, 17vh, var(--darkerGradientPointAlpha) 50vh);
 }
 
-/* v1.2.83 — TV : le voile sombre du bloc titre est passé du CONTENEUR à l'ÉCRAN.
-   Symptôme : en cliquant un épisode, une bande sombre traversait le fond pendant
-   la bascule, puis disparaissait une fois la fiche affichée. Diagnostiqué en
-   direct (contours de couleur sur les suspects + relevé du DOM pendant la
-   transition) : le voile était un dégradé exprimé en POURCENTAGES de la hauteur
-   de .detailPageWrapperContainer — or celle-ci passe d'environ 46vh (page en
-   cours de chargement, contenu absent) à ~2600px une fois remplie. Chargée, la
-   zone sombre (70 % du bas) est donc très en dessous de l'écran et seul le fondu
-   se voit ; pendant le chargement, ces mêmes 70 % retombent en plein dans la zone
-   visible = un rectangle sombre. Ni le color hint ni min-height n'étaient en
-   cause (tous deux testés et écartés).
-   Fix : le voile devient un pseudo-élément FIXE ancré au bas de l'écran → sa
-   géométrie ne dépend plus d'une hauteur qui change en cours de route, donc
-   rendu identique avant et après chargement. Aucun blur (doctrine perf TV).
-   Scopé .layout-tv : PC et mobile gardent leur propre voile, inchangé. */
+/* TV : le voile sombre du bloc titre est porté par l'ÉCRAN, pas par le conteneur.
+   En pourcentages de la hauteur de .detailPageWrapperContainer (46vh pendant le
+   chargement, ~2600px une fois rempli), il formait une bande sombre pendant la
+   bascule. Pseudo-élément FIXE ancré au bas de l'écran : même rendu avant et après.
+   Sans blur (doctrine perf TV). Scopé .layout-tv ; PC et mobile gardent le leur. */
 .layout-tv .detailPageWrapperContainer {
     padding-left: 30vw;
     min-height: 46vh;
@@ -2030,21 +1985,11 @@ html.layout-mobile .skinHeader:not(.noHomeButtonHeader, .noHeaderRight) .headerH
     background-position: bottom;
 }
 
-/* v1.2.91 — LOGO DANS LE FLUX, au-dessus du titre (PC + mobile).
-   Avant : le logo était en `position: absolute`, placé par des unités d'écran
-   (`top: 45vh` sur mobile, `calc(100vh - 6em …)` sur les pages Saison/Épisode),
-   PENDANT que le titre restait en flux normal. Deux systèmes de coordonnées →
-   leur position relative dépendait de la hauteur de l'écran, donc dérivait d'un
-   appareil à l'autre : logo sur le titre, ou coupé dans la barre du haut.
-   MESURÉ sur la vraie page : `top: 29,5px` + `transform: translateY(-100%)`
-   (hauteur 121px) donnait un rectangle à **-91px**, soit hors écran par le haut.
-   Depuis, le logo est un bloc en flux : le DOM le place déjà avant
-   `.detailPageWrapperContainer` (cf. les sélecteurs `~` de ce fichier), il se
-   retrouve donc au-dessus du titre PAR CONSTRUCTION, sans coordonnée à régler.
-   La marge haute vaut `--appBarHeight` → il ne peut plus entrer dans la barre.
-   Hauteur en `em` et non en `vh` → il ne change plus de taille avec la fenêtre.
-   ⚠️ TV NON CONCERNÉE : elle garde son placement absolu (règle plus bas), réglé
-   séparément et validé. Ne pas dé-scoper sans le retester sur la TV. */
+/* LOGO DANS LE FLUX, au-dessus du titre (PC + mobile). En `position: absolute` avec
+   des unités d'écran, le logo dérivait selon l'appareil (mesuré à −91 px, hors écran).
+   Bloc en flux : le DOM le place avant .detailPageWrapperContainer, donc au-dessus du
+   titre par construction ; marge haute `--appBarHeight`, hauteur en `em`.
+   ⚠️ TV NON CONCERNÉE : placement absolu validé à part, ne pas dé-scoper sans retest. */
 html.layout-desktop #itemDetailPage .detailLogo:not(.hide),
 html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     display: var(--clearLogoVisibility, block) !important;
@@ -2084,19 +2029,12 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     margin-top: 0.8em !important;
 }
 
-/* v1.3.14 — PC, fenêtre de moins de 1000 px de large (demi-écran) : Jellyfin 12 n'y
-   charge PAS l'image de fond des fiches (`itemDetails` : `renderBackdrop` exige
-   `innerWidth >= 1000`, et la bannière n'existe qu'en mode téléphone). La place
-   réservée à l'image restait vide : à 960 × 900, 457 px de bleu nuit sous la barre,
-   logo à 591 px et bouton Lire à 927, sous le bas de l'écran (mesuré). Sans image,
-   le logo remonte donc sous la barre, comme au téléphone (0,8em : la barre MUI
-   réserve déjà sa place). Série à 960 × 900 : logo 591 → 60 px, Lire 927 → 396.
-   Condition « pas d'image » = `.backgroundContainer` sans `withBackdrop`, classe
-   que Jellyfin pose quand une image de fond est affichée — ou un script qui en
-   affiche une (le JavaScript Injector de l'utilisateur) : la place revient alors.
-   Limitée à moins de 1000 px, où Jellyfin n'en charge jamais : au-dessus, il ne pose
-   `withBackdrop` qu'une fois l'image chargée, et la page sauterait de 450 px.
-   Jellyfin 12 seulement : en 10.11, la page commence SOUS l'en-tête fixe. */
+/* PC, fenêtre de moins de 1000 px : Jellyfin 12 n'y charge pas l'image de fond des
+   fiches (`renderBackdrop` exige `innerWidth >= 1000`) et la place restait vide
+   (logo à 591 px, Lire à 927 px à 960 × 900). Sans image, le logo remonte sous la
+   barre. Condition : `.backgroundContainer` sans `withBackdrop` (la place revient si
+   un script affiche une image). Limité à < 1000 px, sinon la page sauterait de 450 px.
+   Jellyfin 12 seulement : en 10.11 la page commence sous l'en-tête fixe. */
 @media (max-width: 999.98px) {
     :root.layout-desktop:has(.MuiAppBar-root):not(:has(.backgroundContainer.withBackdrop)) #itemDetailPage .itemBackdrop {
         height: 0 !important;
@@ -2286,18 +2224,9 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     }
 }
 
-/* ============================================================
-   v1.2.36 — Push h3.subtitle sous le logo (Saison/Episode pages, PC + Mobile)
-   ============================================================
-   Problème : sur les pages Saison/Episode, le logo est en position: absolute
-   et occupe ~9vh-34vh sur PC. Le h3.itemName.subtitle ("Saison 4" ou
-   "Saison X - 7. Episode") est en flow naturel à ~13vh → OVERLAP avec
-   le logo. La rule globale --itemTitleVisibility cache h1 mais pas h3.
-
-   Fix : padding-top sur .nameContainer pousse le contenu en flow (la
-   subtitle visible) sous le logo. Le h1.parentName overlay (v1.2.32) reste
-   absolute, non affecté. Les siblings (itemMiscInfo, boutons) suivent
-   naturellement plus bas. */
+/* Pages Saison/Épisode, PC + mobile : `padding-top` sur .nameContainer pousse le
+   h3.subtitle (« Saison 4 ») sous le logo, qui le recouvrait ; la règle globale
+   --itemTitleVisibility cache h1 mais pas ce h3. */
 /* v1.2.37 : restreindre le padding-top aux SAISON pages seulement.
    v1.2.36 utilisait :has(.subtitle) qui match Saison ET Episode → créait
    un grand vide sur les pages Episode (où c'est une card image, pas un logo,
@@ -2804,17 +2733,11 @@ html,
     border-radius: 0 var(--largeRadius) var(--largeRadius) 0;
 }
 
-/* Jellyfin 12, coque moderne : même barre de reprise, autre composant.
-   Les pages de bibliothèque de l'app « modern » rendent leurs cartes en React et
-   dessinent la barre avec un `LinearProgress` MUI, pas avec `.itemProgressBar`.
-   Mesuré sur un serveur 12.1 réel : barre rgb(0, 164, 220) et piste rgb(0, 82, 110),
-   soit le bleu Jellyfin — alors que l'accueil, resté en cartes legacy, affiche la
-   barre blanche du thème. Deux barres différentes dans la même session.
-   Alignées ici sur les valeurs legacy ci-dessus : blanc sur piste à 12 %.
-   ⚠️ `!important` INDISPENSABLE sur la barre : testé sans, elle reste bleue, la
-   classe générée par MUI l'emporte. La piste, elle, passait sans — les deux sont
-   mis pour rester cohérents. Sans effet sur TV et legacy : aucun composant MUI
-   n'y est rendu. */
+/* Jellyfin 12, coque moderne : même barre de reprise, autre composant (`LinearProgress`
+   MUI, bleu Jellyfin rgb(0, 164, 220) mesuré, contre la barre blanche de l'accueil
+   legacy). Alignée sur les valeurs legacy ci-dessus : blanc sur piste à 12 %.
+   ⚠️ `!important` indispensable sur la barre (la classe MUI l'emporte sinon).
+   Sans effet sur TV et legacy. */
 .MuiLinearProgress-colorPrimary {
     background-color: rgba(255, 255, 255, 0.12) !important;
 }
@@ -4113,35 +4036,18 @@ div[data-role="controlgroup"] a.ui-btn-active {
     --jf-palette-SnackbarContent-bg: var(--drawerColor);
 }
 
-/* v1.2.84 — Jellyfin 12 : accent du thème sur la coque « moderne ».
-   Contexte vérifié sur un serveur JF12 réel : la 12.0 scinde l'app en deux
-   (apps/legacy et apps/modern) ; le mode TV reste sur l'app legacy (thème inchangé),
-   tandis que PC et mobile passent par défaut sur l'app moderne, en React + Material UI.
-   Le thème s'y applique déjà à ~95 % (cartes, fiches, lecteur, menus), et le header
-   y est même déjà navy grâce à la règle .MuiAppBar-root ci-dessus. Restaient quatre
-   éléments figés sur la palette Jellyfin (mesurés : #00a4dc, #00729a, #66BB6A).
-   ⚠️ Ne PAS élargir aux boutons/cases du tableau de bord : vérifié, Jellyfin
-   n'injecte pas le Custom CSS dans cette partie (ni en 10.11 ni en 12.0) — ce
-   serait du code mort. Et surtout ne pas toucher aux couleurs SÉMANTIQUES :
-   rouge des actions destructives (containedError), vert des barres de progression
-   (barColorSuccess), et couleur des avatars du journal d'activité qui encode la
-   gravité — d'où le scope .MuiAppBar-root sur l'avatar, limité à celui du header.
-   Sans effet sur la 10.11 : ces éléments n'existent que dans la coque moderne. */
+/* Jellyfin 12 : accent du thème sur la coque « moderne » (PC et mobile ; la TV reste en
+   legacy). Le thème s'y applique déjà à ~95 % ; restaient quatre éléments sur la
+   palette Jellyfin (#00a4dc, #00729a, #66BB6A).
+   ⚠️ Ne PAS élargir au tableau de bord (Jellyfin n'y injecte pas le Custom CSS) ni
+   toucher aux couleurs SÉMANTIQUES : rouge destructif, vert de progression, avatars
+   du journal (gravité). Avatar limité à .MuiAppBar-root. Sans effet en 10.11. */
 
-/* Lien de la médiathèque active dans la barre (« Séries » sur PC) : pastille
-   violette et texte blanc, comme l'onglet « Accueil » actif (système deux tons du
-   thème : violet = actif, blanc = focus). Il n'était que du texte violet : sur la
-   barre en dégradé ci-dessus, il devenait presque invisible au-dessus d'une image
-   de fond claire (constaté sur une fiche).
-   Ciblé sur la variante `text` : la règle précédente visait `.MuiButton-colorPrimary`
-   et attrapait aussi « Tout lire » et « Lecture aléatoire », logés DANS la barre
-   (LibraryToolbar est rendue à l'intérieur de l'AppBar) : texte et icônes y
-   sortaient violets (mesuré rgb(119, 91, 244)) au lieu du quasi-noir voulu par la
-   règle `.MuiButton-containedPrimary` plus bas.
-   v1.5.4 : limité à la première rangée de la barre. Jellyfin 12.4 ajoute dans la
-   deuxième rangée (LibraryToolbar) un bouton « Réinitialiser les filtres » de même
-   variante, qui prenait la pastille de la médiathèque active (mesuré rgb(119, 91, 244)
-   sur un filtre « Non lu »). */
+/* Lien de la médiathèque active dans la barre (« Séries » sur PC) : pastille violette,
+   texte blanc, comme l'onglet « Accueil » actif (violet = actif, blanc = focus).
+   Ciblé sur la variante `text` : `.MuiButton-colorPrimary` attrapait aussi « Tout lire »
+   et « Lecture aléatoire » (LibraryToolbar est dans l'AppBar). Limité à la première
+   rangée : le bouton « Réinitialiser les filtres » de la 12.4 prenait la pastille. */
 .MuiAppBar-root > .MuiToolbar-root:first-child .MuiButton-textPrimary {
     background-color: var(--activeColor) !important;
     color: #fff !important;
@@ -4164,18 +4070,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
     border-radius: var(--largeRadius);
 }
 
-/* v1.3.17 — PC : bibliothèques de la barre en PASTILLES et nom du serveur en
-   EN-TÊTE. Style repris du complément communautaire elegantfin-jf12 (mihaif7,
-   GPL-2.0), validé sur maquette par l'utilisateur, mais dans la barre de 48 px du
-   thème : le complément la porte à 67 px, refusé (19 px de contenu perdus en haut
-   de chaque page, et plusieurs règles 12.1 du thème sont calées sur 48 px).
-   Système deux tons du thème conservé : bibliothèque en cours = pastille violette
-   (`.MuiButton-textPrimary` ci-dessus ; le complément la faisait blanche), focus
-   clavier = pastille blanche (`Mui-focusVisible` plus bas), survol = voile blanc
-   comme les onglets Accueil / Favoris.
-   Limité à la 1re rangée de la barre (serveur, bibliothèques, « Plus ») : la 2e
-   rangée d'une bibliothèque (choix de vue « Films ▾ ») garde son allure. (PC seulement
-   jusqu'en v1.4.2 — voir la note v1.4.3 ci-dessous.) */
+/* PC : bibliothèques de la barre en PASTILLES, nom du serveur en EN-TÊTE. Style repris du
+   complément elegantfin-jf12 (mihaif7, GPL-2.0) mais dans la barre de 48 px du thème
+   (le complément la porte à 67 px, refusé). Deux tons conservés : en cours = violet,
+   focus clavier = blanc, survol = voile blanc. Limité à la 1re rangée (serveur,
+   bibliothèques, « Plus »). PC seulement jusqu'en v1.4.2, voir la note v1.4.3. */
 /* v1.4.3 — ces pastilles valent aussi pour la disposition MOBILE : l'appli Android
    en paysage (~920 px) affiche les liens de bibliothèques de la barre MUI, restés
    en texte simple tant que ces règles exigeaient `.layout-desktop`. `:root` garde
@@ -4597,22 +4496,13 @@ div[data-role="controlgroup"] a.ui-btn-active {
     font-size: unset;
 }
 
-/* v1.3.15 — Menus de choix (pistes audio et sous-titres, réglages du lecteur,
-   listes déroulantes en mode TV…) : l'option
-   choisie est surlignée et les coches sont masquées. Jellyfin rend la coche de
-   l'option choisie SANS attribut style, celle des autres options avec
-   style="visibility:hidden;" (actionSheet.ts, identique en 10.11 et 12.1).
-   La coche devient donc le FOND de sa ligne : visible = ligne surlignée,
-   masquée = ligne transparente (survol et appui viennent alors des règles
-   génériques .listItem:hover / .listItem:active, comme les autres menus).
-   ⚠️ INVARIANT PERF : dans :has(), JAMAIS d'attribut que Jellyfin réécrit en
-   continu (style, data-src, sous-chaîne de class…). L'ancienne version testait
-   :has(.listItemIcon.check[style*="hidden"]) ; sur TV, Jellyfin réécrit
-   l'attribut style des rangées à chaque image du défilement, et chaque
-   réécriture faisait revérifier toute la page : accueil à 9 images/s, 0,4 à
-   0,7 s par flèche, contre 48 images/s sans ces règles (mesuré sur une Tizen 9,
-   2026-10-05). Sans danger : un attribut fixé à l'affichage ([data-type]), ou un
-   attribut testé sur l'élément lui-même hors de :has() (comme ci-dessous). */
+/* Menus de choix (pistes, réglages du lecteur, listes en mode TV) : l'option choisie est
+   surlignée, les coches masquées. Jellyfin rend la coche choisie SANS attribut style,
+   les autres avec style="visibility:hidden;" : la coche devient le FOND de sa ligne.
+   ⚠️ INVARIANT PERF : dans :has(), JAMAIS d'attribut que Jellyfin réécrit en continu
+   (style, data-src, sous-chaîne de class). Sur TV, [style*="hidden"] faisait revérifier
+   la page à chaque image : 9 images/s contre 48 (Tizen 9, 2026-10-05). Sans danger :
+   un attribut fixé à l'affichage ([data-type]) ou testé hors de :has(). */
 /* Sans :has() (Chromium < 105) la couche absolue n'aurait pas de parent positionné :
    le menu garde alors l'icône de coche native de Jellyfin. */
 @supports selector(:has(*)) {
@@ -5763,18 +5653,11 @@ textarea,
     color: #000 !important;
 }
 
-/* v1.3.6 — texte noir sur la pastille blanche : la liste EXPLICITE des éléments
-   qu'une cellule du guide contient, à la place de l'ancien `*`. Relevés dans
-   components/guide/guide.js (identique en 10.11 et 12.1) : le titre, les badges
-   Direct / Première / Nouveau / Rediffusion, le titre d'épisode, l'icône HD et
-   les icônes d'enregistrement ; le chevron en Material Icons est couvert aussi.
-   ⚠️ NE PAS revenir à `.programCell:focus > .guideProgramName *`. Un `*` placé
-   après `:focus` oblige le navigateur à revérifier TOUT le sous-arbre à chaque
-   changement de focus, même hors du guide : mesuré en mode TV sur la 10.11,
-   100 cartes et 400 déplacements de focus, 318 ms avec le `*`, 175 ms avec la
-   liste, 126 ms sans thème du tout. Cette seule règle faisait les trois quarts
-   du coût du thème à chaque appui de télécommande. Rendu identique vérifié :
-   même couleur et même fond pour les 8 éléments d'une cellule, focus actif. */
+/* Texte noir sur la pastille blanche : liste EXPLICITE des éléments d'une cellule du
+   guide (guide.js, identique en 10.11 et 12.1), à la place de `*`.
+   ⚠️ NE PAS revenir à `.programCell:focus > .guideProgramName *` : un `*` après
+   `:focus` fait revérifier tout le sous-arbre à chaque changement de focus (318 ms
+   avec `*`, 175 ms avec la liste, 126 ms sans thème ; 400 déplacements, 10.11 TV). */
 .programCell:focus > .guideProgramName .guideProgramNameText,
 .programCell:focus > .guideProgramName .guideProgramIndicator,
 .programCell:focus > .guideProgramName .programSecondaryTitle,
@@ -5840,18 +5723,11 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
     background: var(--lighterGradientPointAlpha) !important;
 }
 
-/* Menus déroulants de la coque moderne : le navy passe de la LISTE à la SURFACE.
-   Mesuré sur un serveur 12.1 réel, menu utilisateur ouvert : la liste était bien
-   peinte en navy par la règle ci-dessous, mais le panneau MUI sous elle restait
-   gris rgb(32, 32, 32), avec un rayon de 4 px quand la liste a un rayon de 0. Le
-   gris transparaissait donc par les 10 % de transparence du navy, et les quatre
-   coins étaient gris.
-   ⚠️ Ne PAS empiler les deux : `--drawerColor` vaut rgba(…, 0.9), et 0,9 par-dessus
-   0,9 donne 0,99 — l'effet de verre disparaîtrait. D'où la liste en transparent :
-   une seule couche translucide, portée par la surface, qui a le bon rayon et que
-   son `overflow: hidden` fait découper proprement aux coins.
-   Rayon : `--largeRadius` (14,88 px), celui des boîtes de filtre et de tri et du
-   menu « Plus » de la 10.11, mesurés sur le serveur de l'utilisateur. */
+/* Menus déroulants de la coque moderne : le navy passe de la LISTE à la SURFACE. Le
+   panneau MUI restait gris rgb(32, 32, 32) sous la liste, avec des coins gris.
+   ⚠️ Ne PAS empiler : `--drawerColor` est à 0,9 et 0,9 sur 0,9 donne 0,99 (plus de
+   verre). Liste transparente, une seule couche portée par la surface, rayon
+   `--largeRadius` (14,88 px, celui des boîtes de filtre et de tri en 10.11). */
 .MuiPopover-paper,
 .MuiMenu-paper {
     background-color: var(--drawerColor);
@@ -5965,18 +5841,10 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
     display: none;
 }
 
-/* v1.3.11 — page de connexion sans barre du haut en Jellyfin 12 aussi. La règle
-   ci-dessus masque l'en-tête legacy sur la connexion en 10.11 (`noHeaderRight` est
-   posé sur toute page autonome, `semiTransparent` par la connexion elle-même) ; en
-   coque moderne, c'est la barre MUI qui s'affiche, et la page commence SOUS elle.
-   Constaté sur la prod 12.1, PC : les 48 px derrière la barre n'avaient pas le
-   voile navy de la page, l'image d'accueil y apparaissait en clair (« un trou
-   entre la barre et la page »), et la page (`min-height: 100vh` plus bas)
-   dépassait l'écran d'autant → deux barres de défilement côte à côte.
-   Barre masquée, `OffsetAppBar` ramène son espaceur à 0 (il suit la hauteur de la
-   barre) : la page reprend tout l'écran, comme en 10.11. Dès qu'on quitte la page,
-   la barre et son espaceur de 48 px reviennent (accueil identique, vérifié).
-   `:not(.hide)` : la page de connexion reste en cache, masquée, après usage. */
+/* Page de connexion sans barre du haut en Jellyfin 12 aussi. En coque moderne, la barre
+   MUI s'affichait et la page commençait SOUS elle (48 px sans voile navy, double barre
+   de défilement). Barre masquée, `OffsetAppBar` ramène son espaceur à 0 : la page
+   reprend l'écran, comme en 10.11. `:not(.hide)` : la page reste en cache après usage. */
 /* v1.5.0 — `noHeaderRight` (index.jsx : posé sur l'en-tête tant qu'une page
    autonome est affichée — connexion, mot de passe oublié, choix du serveur) au lieu
    de `#loginPage:not(.hide)` (invariant au début du fichier). */
@@ -6307,18 +6175,11 @@ html:lang(fr) .visualLoginForm::before {
     font-family: "Inter", sans-serif;
 }
 
-/* v1.2.87 : les quatre règles .MuiTabs-* ont été retirées — le composant Tabs de
-   Material UI n'existe QUE dans le tableau de bord (vérifié dans le source de la
-   10.11 et de la 12.0), où le Custom CSS n'est pas injecté : elles n'ont jamais
-   rien stylé. La règle ToggleButtonGroup ci-dessous, elle, est bien active : la
-   12.0 s'en sert pour le sélecteur A-Z des bibliothèques (AlphabetPicker).
-   Aligné sur l'alphabet legacy de la 10.11, mesuré sur le serveur de
-   l'utilisateur : lettres en monospace, 400, blanc à 50 % ; la lettre choisie
-   passe simplement en blanc, SANS fond. La 12.1 affichait des lettres blanches en
-   500 et la lettre choisie dans un bloc violet carré (la règle générale
-   `.Mui-selected` plus haut, d'où `!important` pour le retirer ici).
-   Sélecteur à deux classes : il doit battre, par l'ordre du fichier, la règle de
-   police `:where([class*="Mui"])…` posée plus haut à même spécificité. */
+/* Sélecteur A-Z des bibliothèques (AlphabetPicker, ToggleButtonGroup MUI en 12) aligné
+   sur l'alphabet legacy de la 10.11 : monospace, 400, blanc à 50 % ; lettre choisie en
+   blanc SANS fond (`!important` pour retirer le bloc violet de `.Mui-selected`).
+   Deux classes : doit battre par l'ordre du fichier la règle de police `:where([class*="Mui"])`.
+   Les règles .MuiTabs-* ont été retirées (Tabs n'existe que dans le tableau de bord). */
 .MuiToggleButtonGroup-root .MuiToggleButtonGroup-grouped {
     color: rgba(255, 255, 255, 0.5);
     font-family: monospace;
@@ -6329,19 +6190,11 @@ html:lang(fr) .visualLoginForm::before {
     background-color: transparent !important;
 }
 
-/* Case à cocher COCHÉE du popover « Filtrer » : MUI la peint avec la couleur
-   primaire, restée sur le bleu Jellyfin rgb(0, 164, 220) — mesuré sur un serveur
-   12.1 réel, en ajoutant la classe `Mui-checked` en local puis en la retirant,
-   pour ne pas modifier les filtres de l'utilisateur.
-   Couleur : `--checkboxCheckedBgColor`, rgb(79, 70, 229) — celle des cases cochées
-   de la 10.11 (mesurée au vrai clic sur le serveur de l'utilisateur), plus sombre
-   que l'accent rgb(119, 91, 244) qu'avait pris le build K.
-   Coche BLANCHE : l'icône MUI dessine la coche en CREUX dans le carré plein, on y
-   voyait donc le fond navy de la fenêtre. Un carré blanc posé derrière l'icône,
-   plus petit que le carré violet, ne se voit qu'à travers ce creux.
-   Case décochée : rgba(255, 255, 255, 0.7), inchangée.
-   NB : `.MuiRadio-root` existe dans les sources de la 12.1 mais n'a JAMAIS été vu
-   rendu ici — pas de règle posée à l'aveugle. */
+/* Case COCHÉE du popover « Filtrer » : MUI la peint en bleu Jellyfin rgb(0, 164, 220).
+   Couleur : `--checkboxCheckedBgColor` (rgb(79, 70, 229), celle de la 10.11). Coche
+   BLANCHE : l'icône MUI est en creux dans le carré plein ; un carré blanc plus petit
+   posé derrière ne se voit qu'à travers ce creux. Case décochée inchangée.
+   NB : `.MuiRadio-root` jamais vu rendu ici, donc aucune règle posée à l'aveugle. */
 .MuiCheckbox-root.Mui-checked {
     color: var(--checkboxCheckedBgColor);
 }
@@ -6592,19 +6445,11 @@ html:lang(fr) .visualLoginForm::before {
    défilement programmatique télécommande) → barre figée hors écran même
    revenu tout en haut. Avec translateY(0), le raté devient invisible.
    PC et mobile gardent le masquage au scroll standard. */
-/* v1.2.95 : le mobile rejoint la TV, sur constat utilisateur — après une longue
-   session sur téléphone, la barre du haut restait coincée hors écran jusqu'au
-   rechargement de la page.
-   ⚠️ FAIT ÉTABLI, qui justifie de neutraliser plutôt que de contourner :
-   Jellyfin 10.11 ne style JAMAIS `headroom--unpinned` sur l'en-tête — dans son
-   source, cette classe ne sert que pour `.appfooter` et la barre de lecture en
-   cours. La règle ci-dessus est donc la SEULE à traduire la classe en « barre
-   hors écran ». Quand le détecteur de Jellyfin rate le ré-épinglage, c'est nous
-   qui rendons le raté visible ; sans transformation, il ne se voit plus.
-   Arbitrage assumé : on perd le gain de hauteur au défilement sur téléphone, on
-   gagne une barre qui ne peut plus disparaître. Au-dessus de 75em le masquage
-   était déjà neutralisé (media query plus bas) ; le bureau en dessous de cette
-   largeur le conserve, faute de symptôme constaté là. */
+/* Mobile comme TV : sur téléphone, après une longue session, la barre du haut restait
+   coincée hors écran. ⚠️ FAIT ÉTABLI : Jellyfin 10.11 ne style jamais `headroom--unpinned`
+   sur l'en-tête, la règle ci-dessus est la SEULE à le traduire en « hors écran » ;
+   on la neutralise plutôt que de la contourner. Perte assumée : le gain de hauteur au
+   défilement sur téléphone. Au-dessus de 75em déjà neutralisé ; bureau plus étroit inchangé. */
 .layout-tv .headroom--unpinned,
 .layout-mobile .headroom--unpinned {
     -webkit-transform: translateY(0);
@@ -6719,18 +6564,11 @@ html:lang(fr) .visualLoginForm::before {
     padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
 }
 
-/* Jellyfin 12, coque moderne : ce retrait est pensé pour l'en-tête LEGACY fixe et
-   sa rangée d'onglets. La barre MUI de la 12 réserve déjà sa propre place
-   (`OffsetAppBar` et son espaceur) : le retrait s'y ajoutait, et la première
-   rangée de cartes tombait sous une bande vide — mesuré sur un serveur 12.1 réel,
-   82 px sur PC, 152 px sur téléphone. Référence 10.11 mesurée : 15 px entre la
-   barre d'outils et la première carte ; 1 em donne 15 px pile.
-   Ciblée par la présence de la barre MUI, qui n'existe qu'en app moderne : la TV,
-   toujours en legacy, garde le retrait d'origine. Les moteurs sans `:has()`
-   ignorent cette règle, seule dans sa déclaration, et gardent eux aussi l'origine.
-   ⚠️ `.homePage` EXCLUE : l'accueil porte aussi `.libraryPage`, mais un autre
-   réglage du thème l'y colle déjà sous la barre (0 px sur PC, 13 px sur téléphone,
-   mesurés). Le premier essai de cette règle l'avait décalé à 15 et 27 px. */
+/* Jellyfin 12, coque moderne : ce retrait vise l'en-tête LEGACY fixe ; la barre MUI
+   réserve déjà sa place (`OffsetAppBar`), d'où une bande vide de 82 px (PC) et
+   152 px (téléphone). Référence 10.11 : 15 px, soit 1 em. Ciblée par la barre MUI : la
+   TV (legacy) garde le retrait d'origine, comme les moteurs sans `:has()`.
+   ⚠️ `.homePage` EXCLUE : l'accueil est déjà collé sous la barre par un autre réglage. */
 :root:has(.MuiAppBar-root) .libraryPage:not(.noSecondaryNavPage):not(.homePage) {
     padding-top: 1em !important;
 }
@@ -6948,17 +6786,11 @@ html:lang(fr) .visualLoginForm::before {
     box-shadow: none !important;
 }
 
-/* v1.4.0 — ombre de profondeur RETIRÉE à la demande de l'utilisateur (à peine
-   visible sur le fond bleu nuit ; le contour blanc suffit). Restent le contour et
-   le halo blancs, déclarés ici.
-   v1.3.26 — Ombre du pop TV, déclarée APRÈS les deux règles ci-dessus : elles
-   coupent toute ombre de .cardScalable sur TV en `!important` (perf, v1.2.58),
-   ce qui rendait inopérantes les ombres de focus déclarées plus haut (la v1.3.25
-   n'avait donc plus aucune ombre de profondeur sur TV). Ici :
-   contour + halo blancs et ombre de profondeur, à l'arrêt seulement — aucune
-   transition (`.layout-tv .cardScalable { transition: none }`), donc dessinée une
-   seule fois par déplacement, jamais animée. Le survol (qui suit la télécommande)
-   n'a plus d'ombre propre : rien ne se redessine pendant un défilement rapide. */
+/* Ombre du pop TV, déclarée APRÈS les deux règles ci-dessus : elles coupent toute ombre
+   de .cardScalable sur TV en `!important` (perf). Ici : contour + halo blancs, à l'arrêt
+   seulement, sans transition (`.layout-tv .cardScalable { transition: none }`), dessinés
+   une fois par déplacement. L'ombre de profondeur a été retirée en v1.4.0 (à la
+   demande de l'utilisateur) ; le survol n'a pas d'ombre propre. */
 .layout-tv .card:focus .cardScalable {
     box-shadow:
         inset 0 0 0 3px rgba(255, 255, 255, 0.95),
@@ -7373,18 +7205,12 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     border-color: #fff !important;
 }
 
-/* --- B. Flèches de défilement pleine hauteur (PC) : bandeau dégradé sur la
-   hauteur de la rangée, révélé au survol de la section (pattern des grandes
-   apps). top ≈ hauteur du titre de section pour ne pas le recouvrir.
-   v1.2.71 : SCOPÉ aux rangées (.verticalSection) et EXCLUANT la bannière
-   Editor's Choice — la v1.2.58 ciblait TOUS les .emby-scrollbuttons du desktop,
-   et ceux de la bannière EC passaient en absolute + opacity 0 jamais révélés.
-   v1.2.72 : l'exclusion v1.2.71 était INEFFICACE — le conteneur EC EST la
-   verticalSection elle-même, or :has() ne teste que les DESCENDANTS.
-   v1.2.73 : … et v1.2.72 l'était AUSSI : `editorsChoiceContainer` est une
-   CLASSE dans le template du plugin, pas un id ! Vérifié dans client.js
-   (`<div class="verticalSection section-1 editorsChoiceContainer">`).
-   Exclusions passées en `.classe` — cette fois vérifié sur banc d'essai local. */
+/* --- B. Flèches de défilement pleine hauteur (PC) : bandeau dégradé sur la hauteur de la
+   rangée, révélé au survol de la section ; top ≈ hauteur du titre de section.
+   Scopé aux rangées (.verticalSection) et EXCLUANT la bannière Editor's Choice, dont les
+   flèches passaient en absolute + opacity 0. Exclusion en `.classe` : `editorsChoiceContainer`
+   est une classe du plugin (client.js) et le conteneur EST la verticalSection, or
+   :has() ne teste que les descendants. */
 @media (hover: hover) and (pointer: fine) {
     .layout-desktop .verticalSection {
         position: relative;
@@ -7774,17 +7600,11 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     align-content: flex-end;
 }
 
-/* ============================================================
-   v1.2.65 — FORMAT UNIQUE DU TITRE DE SÉRIE (pages Saison/Épisode)
-   ============================================================
-   Fin du chat-et-la-souris : le breadcrumb série passait par TROIS chemins
-   (logo TV v1.2.26 / logo PC-mobile v1.2.40 / SANS logo = règles de base ou
-   1958) et il restait toujours un cas déformé (« Mao » fin et petit).
-   Cette règle à spécificité ID (1,x,x) bat TOUS les chemins précédents et
-   force le format de la ligne « Saison X - Épisode » (.subtitle) : 2em
-   semi-gras droit (1.5em mobile). Scopée :has(.subtitle) = uniquement les
-   pages Saison/Épisode — le titre principal des pages Série sans logo
-   (règle 1958, clamp géant) n'est PAS touché. Cliquabilité intacte. */
+/* FORMAT UNIQUE DU TITRE DE SÉRIE (pages Saison/Épisode). Le fil d'Ariane passait par
+   trois chemins (logo TV, logo PC-mobile, sans logo) et un cas restait déformé. Cette
+   règle à spécificité ID les bat tous et force la ligne « Saison X - Épisode »
+   (.subtitle) : 2em semi-gras (1.5em mobile). Scopée :has(.subtitle) : le titre des
+   pages Série sans logo (règle 1958, clamp géant) n'est pas touché. */
 #itemDetailPage .nameContainer:has(.subtitle) h1.parentName {
     font-size: 2em !important;
     font-weight: 600 !important;
@@ -7911,20 +7731,11 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     display: var(--jeTabsVisibility);
 }
 
-/* v1.2.72/73 : contrôles du plugin (flèches ‹ › + pause) — leur position d'origine
-   (z-index 99, sans top) les mettait sous notre header full-bleed (z 1099) :
-   recouverts, incliquables. Et leur mix-blend-mode: difference, une fois le
-   z-index remonté, produisait un « carré » d'inversion sur le dégradé du header.
-   v1.2.73 (vérifié sur banc d'essai local) : blend neutralisé, boîte 7em libérée,
-   flèches en pastilles rondes navy sous la barre, à droite.
-   v1.2.75→76 : +0.4em puis +2em restaient insuffisants. Mesure console sur la vraie
-   page : header d'accueil réel = 97px (pas 80), ET le carrousel .splide démarre à
-   −38px (full-bleed derrière le header) → l'offset est compté depuis −38, pas 0.
-   v1.2.76 : header affiné à ~74px (règle .headerTabs ci-dessus) + offset porté à
-   +3em → pastilles calées juste sous le header affiné en plein écran (validé en
-   direct). NB : en fenêtre étroite les pastilles suivent la bannière qui descend
-   (onglets qui passent à la ligne) = comportement responsive normal, pas un bug.
-   Ne touche que .layout-desktop (PC), zéro impact TV/mobile. */
+/* Contrôles du plugin (flèches ‹ › + pause), PC seulement (.layout-desktop) : z-index
+   remonté au-dessus du header full-bleed (1099), mix-blend-mode neutralisé (carré
+   d'inversion), boîte 7em libérée, flèches en pastilles rondes navy à droite.
+   Offset +3em compté depuis −38 px (le .splide démarre derrière le header, ~74 px) ;
+   en fenêtre étroite elles suivent la bannière : comportement normal. */
 .layout-desktop .editorsChoiceScrollButtonsContainer,
 .layout-desktop .editorsChoicePlayPauseContainer {
     mix-blend-mode: normal;
