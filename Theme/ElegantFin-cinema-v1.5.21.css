@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.20 */
+/* ElegantFin Cinema Edition v1.5.21 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.20";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.21";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -4576,9 +4576,9 @@ div[data-role="controlgroup"] a.ui-btn-active {
     display: block !important;
 }
 
-:root:has(.MuiAppBar-root):has(.homePage) .mainDrawer,
-:root:has(.MuiAppBar-root):has(.homePage) .mainDrawerHandle,
-:root:has(.MuiAppBar-root):has(.homePage) .skinHeader .headerTop {
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .mainDrawer,
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .mainDrawerHandle,
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .skinHeader .headerTop {
     display: none !important;
 }
 
@@ -4590,20 +4590,20 @@ div[data-role="controlgroup"] a.ui-btn-active {
    téléphone, mesurés), au lieu de deux dégradés superposés avec une couture.
    Vérifié en défilant : Jellyfin pose `headroom--unpinned` sur l'en-tête mais sans
    le déplacer — il reste en place, la barre n'est jamais laissée sans fond. */
-:root:has(.MuiAppBar-root):has(.homePage) .skinHeader {
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .skinHeader {
     top: 0 !important;
     padding-top: 48px !important;
 }
 
-:root:has(.MuiAppBar-root):has(.homePage) .MuiAppBar-root {
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .MuiAppBar-root {
     background: transparent !important;
 }
 
-:root:has(.MuiAppBar-root):has(.homePage) .MuiAppBar-root::after {
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .MuiAppBar-root::after {
     content: none;
 }
 
-:root:has(.MuiAppBar-root):has(.homePage) .skinHeader .sectionTabs {
+:root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .skinHeader .sectionTabs {
     margin-top: 0 !important;
 }
 
