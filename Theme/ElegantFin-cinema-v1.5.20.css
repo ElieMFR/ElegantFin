@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.19 */
+/* ElegantFin Cinema Edition v1.5.20 */
 /* Cinematic modules for a premium streaming experience */
 
 /* ============================================================
@@ -78,7 +78,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.19";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.20";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -434,8 +434,13 @@ body {
     background: var(--activeColorAlpha);
 }
 
-/* Scrollbars — Cross-browser */
-::-webkit-scrollbar { width: 4px; height: 4px; }
+/* Scrollbars — Cross-browser.
+   Seule la règle ::-webkit-scrollbar { width; height } sur tous les éléments (donc sur html)
+   coûte ~0,6 s par recalcul de styles sur la Philips (WebView 138, mesuré 2026-12-21), même
+   enveloppée dans @supports : elle est limitée à body et textarea. Les conteneurs .scrollX/.scrollY
+   gardent la largeur de Jellyfin (5,95 px, règle plus précise que la règle universelle) ; piste et
+   curseur restent universels (mesurés sans coût) ; html garde « scrollbar-width: thin ». */
+body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }

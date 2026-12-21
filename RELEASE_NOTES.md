@@ -13,6 +13,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.20: Faster on Android TV
+
+- TV: the home page now recalculates its styles about 20 times faster (0.65 s down to 0.03 s, measured on a Philips Android TV). No visible change on the desktop pages checked.
+
+---
+
 #### v1.5.19: Login screen
 
 - The login title, now a bit smaller, sits inside the card: when it wraps onto two lines, it no longer overlaps the top edge. The card is no longer shifted down.
@@ -696,6 +702,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.20 : Plus fluide sur TV Android
+
+- TV : l'accueil recalcule ses styles environ 20 fois plus vite (de 0,65 s à 0,03 s, mesuré sur une TV Android Philips). Aucun changement visible sur les pages PC contrôlées.
 
 ---
 
