@@ -1,32 +1,10 @@
 /* ElegantFin Cinema Edition v1.5.21 */
 /* Cinematic modules for a premium streaming experience */
 
-/* ============================================================
-   SOMMAIRE — repères de navigation (les numéros de ligne bougent :
-   chercher les bannières « ==== » ou les titres ci-dessous)
-    1. Polices self-hostées (@font-face Inter + Material Icons Round)
-    2. Variables & palette (navy · violet=actif · blanc=focus · vert=vu)
-    3. Focus cartes TV (contour et zoom immédiats)
-    4. Focus boutons TV — 3 traitements (v1.2.46)
-    5. PASTILLE BLANCHE GÉNÉRALISÉE (v1.2.58/59) + ⚠️ INVARIANT
-    6. Header, backdrop & pages détail
-    7. Subtitle sous logo (v1.2.36) · Lien série (v1.2.40)
-    8. Listes, menus, guide TV, formulaires, OSD
-    9. Liens metadata hover (v1.2.32)
-   10. PERFORMANCES — GPU + TV + Mobile (+ ⚠️ INVARIANT fonds opaques)
-   11. Corrections mineures
-   12. CINEMA FEATURES (modules) + finitions streaming (v1.2.58)
-   13. PORTAGE UPSTREAM — fixes additifs (v1.2.61)
-   14. FORMAT UNIQUE DU TITRE DE SÉRIE — règle ID (v1.2.65) ; les
-       chemins par-plateforme restent = fallback clients sans :has()
-   15. PLUGINS — Editor's Choice
-       (blocs balisés « start » / « end »)
-   16. REPLI SANS GRILLE CSS — Tizen 4.0 (v1.3.3), en fin de fichier
-   Jellyfin 12 (coque moderne en MUI) : pas de section à part, chaque
-   règle vit près du composant qu'elle habille → chercher « Jellyfin 12 ».
-   NB : le fichier distribué (latest-minified) est généré par
-   scripts/minify.py — commentaires retirés, règles identiques.
-   ============================================================ */
+/* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
+   boutons, pastille blanche ⚠️) · header et fiches · listes, menus, guide · performances
+   (⚠️ fonds opaques) · cinéma · portage upstream · titre de série · plugins · repli
+   Tizen 4.0 (fin). Jellyfin 12 : chercher « Jellyfin 12 ». Minifié par minify.py. */
 
 /* Inter Variable Font — self-hosted (v1.2.42 ; v1.2.67 : builds SUBSET latin +
    latin-ext au lieu de la couverture mondiale → texte 723→421 Ko, dont les blocs
@@ -678,24 +656,11 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     color: var(--uiAccentColor);
 }
 
-/* v1.2.46 : focus onglets + boutons génériques (le bouton blanc, les icônes
-   d'action et du header ont leur traitement dédié plus haut). Contour blanc +
-   lueur, fond transparent. Le :not(.btnPlay) etc. évite que cette règle ré-
-   applique le fond transparent au bouton blanc (le bug du backdrop bleu).
-   v1.2.51 : + :not(.listItem) — sinon les items du menu réglages lecture
-   (.listItem.actionSheetMenuItem.emby-button) tombaient ici → fond transparent
-   au focus (texte sombre sur la vidéo = illisible). Exclus, ils reprennent le
-   fill blanc de .listItem:focus.
-   ⚠️ INVARIANT (contrôle global v1.2.52) : TOUT élément qui reçoit un FILL BLANC +
-   texte forcé sombre au focus DOIT figurer dans ce :not(...), sinon il devient
-   « texte sombre sur fond transparent » = illisible sur la vidéo. Membres actuels :
-   listItem (+ actionSheetMenuItem hérité), guide-date-tab-button, guide-channelHeaderCell,
-   et depuis v1.2.58 (pastille généralisée) : button-link (liens texte metadata),
-   emby-tab-button (onglets de section), raised (boutons de dialogue + Épisode suivant),
-   alphaPickerButton (A-Z), navMenuOption (menu latéral), et v1.2.69 : skip-button
-   (⚠️ membre FONDATEUR de la pastille en v1.2.48… jamais ajouté à cette liste —
-   sa pastille dédiée était du code mort, battue en spécificité depuis le début).
-   (programCell reste transparent par design : son fill est sur l'enfant .guideProgramName.) */
+/* Focus onglets et boutons génériques : contour blanc + lueur, fond transparent.
+   ⚠️ Tout élément à fill blanc + texte sombre au focus DOIT figurer dans ce :not(...),
+   sinon texte sombre sur fond transparent, illisible sur la vidéo : listItem,
+   guide-date-tab-button, guide-channelHeaderCell, button-link, emby-tab-button, raised,
+   alphaPickerButton, navMenuOption, skip-button. */
 .emby-button.show-focus:focus:not(.btnPlay):not(.detailButton):not(.headerButton):not(.paper-icon-button-light):not(.listItem):not(.guide-date-tab-button):not(.guide-channelHeaderCell):not(.button-link):not(.emby-tab-button):not(.raised):not(.alphaPickerButton):not(.navMenuOption):not(.skip-button) {
     background-color: transparent !important;
     color: #fff !important;
@@ -2285,25 +2250,10 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     margin-top: -150%;
 }
 
-/* v1.2.96 — mobile : le texte repasse AU-DESSUS de l'image de fond.
-   `.layout-mobile .itemBackdrop` (plus haut) est en `position: sticky`, donc
-   c'est un élément POSITIONNÉ — et un élément positionné se peint au-dessus du
-   texte en flux de ses frères. Or `.itemBackdrop` et `.detailPageWrapperContainer`
-   (titre, sous-titre, résumé : tout le texte de la fiche) sont frères, les
-   sélecteurs `~` de ce fichier l'attestent. L'image recouvrait donc le texte.
-   MESURÉ à 375×812 : épinglée à `top: -30%` pour `height: 45vh`, elle laisse en
-   permanence 15vh collés en haut de l'écran ; moins la barre du haut, il reste
-   ~50 px où `elementFromPoint` renvoyait `itemBackdrop` (y = 80, 95, 110) au lieu
-   du texte. Le `-30%` se résout sur la FENÊTRE et non sur la page : la hauteur de
-   la fiche n'y change rien (identique sur 1 329 px et 6 818 px). Le bandeau croît
-   avec la hauteur d'écran, disparaît en paysage, et n'existe pas sur les fiches
-   épisode/saison (backdrop à 28vh → épinglé hors écran) — d'où un défaut discret,
-   qui délavait le texte au lieu de le masquer franchement.
-   Correctif : le conteneur de texte prend son propre contexte d'empilement et
-   repasse devant — exactement ce que la TV fait déjà avec
-   `.layout-tv .detailPageWrapperContainer`. L'image reste
-   visible en fond, aucun effet perdu. Sans objet sur PC : le backdrop n'y est pas
-   collant, donc pas positionné. */
+/* Mobile : le texte repasse AU-DESSUS de l'image de fond. `.layout-mobile .itemBackdrop`
+   est `position: sticky`, donc positionné, donc peint par-dessus le texte de son frère
+   `.detailPageWrapperContainer` : le conteneur prend son propre contexte d'empilement
+   (comme `.layout-tv .detailPageWrapperContainer`). Sans objet sur PC. */
 .layout-mobile .detailPageWrapperContainer {
     padding-top: 0;
     margin-top: 0.5em;
@@ -2407,25 +2357,9 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
    141,9 px sur une fenêtre de 617 px, soit exactement les 23vh. Une règle en
    moins plutôt qu'une surcharge de plus. La TV n'en a jamais eu. */
 
-/* ============================================================
-   v1.2.40 — CONSOLIDATION : lien série visible cliquable (remplace overlay v1.2.32)
-   ============================================================
-   Analyse SDK Jellyfin 10.11.x (controllers/itemDetails/index.js):
-   - h1.parentName contient un <a is="emby-linkbutton"> sur Episode/Saison
-     qui pointe vers la SÉRIE parente (data-action="link" data-id="{SeriesId}")
-   - Sur page Série principale : h1.parentName = texte plain SANS <a>
-   - Sur Film : h1.parentName n'existe pas
-   - TV NON AFFECTÉ : conserve le rendu v1.2.26 ci-dessus.
-
-   HISTORIQUE : v1.2.32 utilisait un overlay invisible (font-size:0, transparent,
-   position:absolute avec calc hardcodé) sur la zone du logo. Confirmé NON
-   FONCTIONNEL par l'utilisateur (clic logo HS). v1.2.38 avait corrigé ça pour
-   les pages Saison uniquement (lien visible). v1.2.40 SUPPRIME l'overlay et
-   généralise le lien visible à TOUTES les pages avec logo (Saison + Episode) :
-   navigation fiable, cohérente, un seul mécanisme à maintenir.
-
-   Le h1.parentName:has(a) est affiché comme un lien italique visible et
-   cliquable au-dessus du subtitle. Sur série principale (pas de <a>), caché. */
+/* Lien série visible et cliquable au-dessus du sous-titre (pages Saison et Épisode avec
+   logo). Repère Jellyfin : controllers/itemDetails/index.js, `h1.parentName` contient un
+   `<a>` vers la série parente (absent sur série et film). TV non affectée. */
 .layout-desktop .detailLogo:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1.parentName:has(a),
 .layout-mobile .detailLogo:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1.parentName:has(a) {
     /* display:block override la globale --itemTitleVisibility: none */
@@ -2773,23 +2707,10 @@ html,
     }
 }
 
-/* Page transitions — Fade-in fluide
-   v1.3.10 — `backwards` et non plus `forwards` : même fondu, mais la page ne garde
-   plus `transform: translateY(0)` une fois l'animation finie. Cette transformation
-   résiduelle faisait de chaque page un contexte d'empilement et le bloc conteneur de
-   ses éléments `position: fixed`. Deux bugs prouvés sur Jellyfin 12.1 :
-   1) téléphone (appli Android et navigateur) : sur les fiches (série, saison, film),
-      tout ce qui dépassait du premier écran ne réagissait plus au toucher — saisons,
-      épisodes, distribution… Jellyfin fige la hauteur des pages
-      (`.mainAnimatedPage { contain: style size }`), le contenu déborde, et avec la
-      transformation plus le `z-index` du bloc de texte mobile (v1.2.96), la partie
-      qui déborde n'était plus atteignable : le doigt tombait sur `.backgroundContainer`.
-      Vrais touchers : « Saison 2 » sans effet en v1.3.9, ouverte avec ce correctif ;
-      épisodes d'une saison touchables 0/10 → 10/10 ;
-   2) PC et téléphone : l'alphabet A-Z des bibliothèques (`.alphaPicker-fixed-right`)
-      partait avec la page au défilement au lieu de rester à l'écran (y −408 px après
-      600 px de défilement, contre 96 px sans thème et avec ce correctif).
-   TV non concernée : les animations de page y sont coupées. */
+/* Page transitions : fondu d'entrée. ⚠️ `backwards`, pas `forwards` : un `transform`
+   résiduel fait de la page le bloc conteneur des `position: fixed` (fiches mobiles
+   intouchables au-delà du premier écran, alphabet A-Z qui défile avec la page).
+   TV non concernée : animations de page coupées. */
 .page:not(.hide) {
     animation: pageFadeIn 0.4s var(--ease-smooth) backwards;
 }
@@ -4100,22 +4021,10 @@ div[data-role="controlgroup"] a.ui-btn-active {
     flex-direction: column !important;
 }
 
-/* Barre du haut de la coque moderne (Jellyfin 12) : même recette que l'en-tête
-   « cinéma » legacy de la 10.11, qui s'estompe au lieu de former un bandeau.
-   Mesuré sur les deux serveurs de l'utilisateur. 10.11 : sur PC, dégradé noir
-   75 % → 0 et flou 20 px qui s'efface vers le bas ; au téléphone, dégradé navy
-   → 0 et flou 12 px ; sur les fiches PC, dégradé 75 → 40 → 0 % sans flou ; jamais
-   d'ombre, même en défilant. 12.1 avant correction : bande navy 80 % unie, flou
-   5 px, bord net, et une ombre MUI dès qu'on défile (OffsetAppBar passe la barre
-   en `elevation 1` au premier pixel de défilement).
-   Les variables sont celles de l'en-tête legacy : `--headerBackground` et
-   `--blurLargest`/`--headerBlurMask` basculent seules en version téléphone via
-   `:root.layout-mobile`, exactement comme en 10.11. `!important` : MUI peint la
-   barre en `transparent` puis en `default` selon le défilement.
-   v1.2.86 : le liseré du bas reste retiré (il traçait une ligne nette en travers
-   de l'écran). Ne concerne que le mode moderne : la TV et la 10.11 n'ont pas de
-   barre MUI. Vérifié : sur la page vidéo, la 12 vide cette barre (hauteur 0) et
-   affiche son propre en-tête legacy, habillé comme en 10.11. */
+/* Barre du haut de la coque moderne (Jellyfin 12) : même recette que l'en-tête « cinéma »
+   legacy de la 10.11 (dégradé + flou qui s'estompe, jamais d'ombre ni de liseré), avec ses
+   variables. `!important` : MUI repeint la barre selon le défilement. Sans effet TV et
+   10.11 (pas de barre MUI). */
 .MuiAppBar-root {
     background: var(--headerBackground) !important;
     backdrop-filter: none !important;
@@ -6983,21 +6892,11 @@ html:lang(fr) .visualLoginForm::before {
     }
 }
 
-/* v1.5.2 → v1.5.3 — Editor's Choice en mode héros remonte l'accueil de 120 px FIXES
-   (`#homeTab.editorsChoiceHeroMode { transform: translateY(-120px) }`, CSS du plugin)
-   pour glisser sa bannière sous l'en-tête. Sur TV, le thème fait commencer la page à
-   `--appBarHeight + 0.5em` (deux fois la barre sous 100em, règles ci-dessus) : 148,5 px
-   sur la Samsung (police 27 px). Il manquait 29 px → bande sombre au-dessus des onglets.
-   ⚠️ v1.5.2 remontait tout l'accueil de la marge exacte : la bannière commençait à 0 px
-   et la flèche HAUT ne menait plus aux onglets. focusManager.js (`nav`, cas « up ») ne
-   retient qu'un élément dont le haut est STRICTEMENT au-dessus du haut de l'élément ciblé ;
-   à 0 px (et même à 1 px), plus rien dans l'en-tête ne passait ce test. Vérifié sur la
-   Samsung : v1.5.1 → « Accueil », v1.5.2 → bloqué.
-   v1.5.3 : la bannière garde sa place (29 px) pour la navigation, seule son IMAGE de fond
-   est prolongée vers le haut, du même écart, dans la même unité que la marge du thème.
-   Les conteneurs de Splide laissent dépasser l'image (overflow visible) ; en mode fondu,
-   les diapositives sont empilées au même endroit, rien d'autre ne déborde. Vérifié sur la
-   Samsung : image jusqu'en haut, et rangées → bannière → « Accueil » à la télécommande. */
+/* TV, Editor's Choice en mode héros : le plugin remonte l'accueil de 120 px fixes ; on
+   prolonge vers le haut l'IMAGE de fond de la bannière de l'écart avec la marge du thème
+   (`--appBarHeight + 0.5em`), pas la bannière.
+   ⚠️ Ne pas remonter la bannière à 0 px : focusManager.js (`nav`, « up ») exige un élément
+   STRICTEMENT plus haut, la flèche HAUT ne mènerait plus aux onglets. */
 .layout-tv .editorsChoiceHeroMode .editorsChoiceContainer .splide,
 .layout-tv .editorsChoiceHeroMode .editorsChoiceContainer .splide__track,
 .layout-tv .editorsChoiceHeroMode .editorsChoiceContainer .splide__list,
@@ -7331,25 +7230,9 @@ html:lang(fr) .visualLoginForm::before {
     );
 }
 
-/* --- 3. RETIRÉ en v1.2.97 : « Fondu des bords » des rangées horizontales.
-   Le bloc posait deux bandes de 3 em en ::before/::after de la rangée, dégradées
-   de `var(--backgroundForAppBar)` vers transparent. Cette variable n'a JAMAIS été
-   définie — ni ici, ni chez upstream, ni chez Jellyfin — et `git log -S` la donne
-   absente de tout l'historique depuis son introduction en v1.2.0. Une `var()`
-   indéfinie sans repli invalide la déclaration : `background-image` retombait à
-   `none` (vérifié au navigateur). Le fondu n'a donc jamais rien peint.
-   Il n'a pas été réparé mais SUPPRIMÉ, parce qu'il fait double emploi avec les
-   flèches de défilement plus bas (section B) : mêmes 3 em, même dégradé vers
-   transparent, même déclenchement au survol, et `rgba(17, 24, 39, 0.8)` pour
-   couleur. Le doublon est structurel, pas fortuit : la classe qu'il ciblait,
-   `.emby-scroller-container`, est posée par le composant des boutons lui-même
-   (`emby-scrollbuttons.js` : `parent.classList.add(...)` sur `.verticalSection`)
-   — il ne pouvait donc apparaître QUE là où les flèches existent déjà.
-   Deux différences, aucune en sa faveur : sa bande droite restait allumée en
-   permanence, et partant de `top: 0` elle mordait sur le titre de section, que
-   les flèches évitent exprès avec `top: 3.2em`.
-   `position: relative` est parti avec : Jellyfin le déclare déjà sur cette même
-   classe (`elements/emby-scroller/emby-scroller.scss`). */
+/* « Fondu des bords » des rangées horizontales : RETIRÉ. Il utilisait `--backgroundForAppBar`,
+   jamais définie (rien n'était peint), et doublonnait les flèches de défilement (section B,
+   emby-scrollbuttons.js). Ne pas le recréer. */
 
 /* --- 4. Media Info Badges (polished) ---
    Note: pure CSS cannot color-code badges by type (4K/HDR/DV/Atmos) in Jellyfin 10.11.x
@@ -7889,22 +7772,10 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     z-index: 2 !important;
 }
 
-/* Jellyfin 12 : la page Préférences › Affichage est réécrite en React (Material
-   UI) dans la coque moderne, et le thème ne l'habillait pas. Champs « remplis »
-   gris avec une petite étiquette flottante à l'intérieur, coins de 4 px, trait de
-   soulignement ; au clic dans un champ, étiquette et soulignement en bleu Jellyfin
-   rgb(0, 164, 220) (constaté au vrai clic) ; titres de section en 300 ; bouton
-   « Sauvegarder » blanc à 4 px. Aligné sur la même page de la 10.11 (legacy),
-   mesurée sur le serveur de l'utilisateur :
-   - étiquette AU-DESSUS du champ, blanc 80 %, blanche au focus ;
-   - champ `--selectorBackgroundColor` avec la bordure et l'arrondi des
-     `.emby-select`/`.emby-input`, 38 px de haut (idem mesuré au prototype) ;
-   - focus : bordure + contour blancs à 95 % (règle `.emby-input:focus`) ;
-   - titres de section en gras, descriptions en blanc 50 % comme `.fieldDescription` ;
-   - « Sauvegarder » = `.button-submit` : violet, collé en bas pendant le défilement.
-   Portée `.userPreferencesPage` : vérifié sur la 12.1, c'est la seule page de
-   préférences qui contienne ces éléments Material UI (les autres sont legacy et
-   n'en ont aucun). Les autres pages React des bibliothèques ne sont pas touchées. */
+/* Jellyfin 12 : Préférences › Affichage, réécrite en React (Material UI) dans la coque
+   moderne, alignée sur la page legacy de la 10.11 : étiquette au-dessus du champ, champ
+   `--selectorBackgroundColor`, focus blanc 95 %, « Sauvegarder » (`.button-submit`) violet
+   collé en bas. Portée `.userPreferencesPage` : seule page de préférences en Material UI. */
 .userPreferencesPage .MuiTypography-h2 {
     font-weight: 700;
 }
