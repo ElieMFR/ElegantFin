@@ -197,13 +197,12 @@
        block: makes them visible use block */
     --extraCardButtonsVisibility: none;
 
-    /* v1.4.5 — onglets Jellyfin Enhanced (Recommandations Seerr, Requests,
-       Calendar) sur PC et téléphone : inline-flex = onglets sous la barre [défaut] ;
-       none = icônes en haut à droite à la place. Ce n'est pas le thème qui crée les
-       icônes : JE ajoute de lui-même un raccourci dans la barre dès que l'onglet est
-       invisible, et le retire dès qu'il redevient visible. « Les deux » est donc
-       impossible côté thème. Sans place dans la barre, JE range ces icônes dans son
-       bouton « Plus de Jellyfin Enhanced ». */
+    /* Onglets Jellyfin Enhanced (Recommandations Seerr, Requests, Calendar) sur PC et
+       téléphone : inline-flex = onglets sous la barre [défaut] ; none = icônes en haut à
+       droite. Ce n'est pas le thème qui crée les icônes : JE ajoute un raccourci dans la barre
+       dès que l'onglet est invisible et le retire dès qu'il revient. « Les deux » est donc
+       impossible côté thème. Sans place dans la barre, JE les range dans « Plus de Jellyfin
+       Enhanced ». */
     --jeTabsVisibility: inline-flex;
 
     /* block: keeps the original (foreign) title visible if it is available [default];
@@ -415,13 +414,9 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     outline-offset: 2px;
 }
 
-/* v1.2.35: TV focus passé du violet (var(--uiAccentColor)) au BLANC.
-   Le violet hérité de l'upstream ElegantFin ne cohérent pas avec :
-   - Le bouton "Lire" blanc (pattern principal du thème)
-   - Les dégradés sombres cinéma
-   - L'identité chaude/dark streaming premium
-   Blanc 95% opacity = très visible à distance TV + cohérent avec le reste
-   du thème. Box-shadow inset conservé de v1.2.34 (jamais clipped). */
+/* TV : focus en BLANC (et non violet hérité de l'upstream), cohérent avec le bouton « Lire »
+   blanc et les dégradés cinéma ; blanc à 95 % très visible à distance. Box-shadow inset
+   (jamais clippé). */
 /* v1.2.45 : contour blanc du focus déplacé de .cardBox vers .cardScalable
    (= la zone IMAGE uniquement). Avant, .cardBox englobait image + titre, donc
    le contour entourait aussi le texte sous la vignette. Le scale + l'ombre de
@@ -545,13 +540,11 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
         0 0 18px rgba(255, 255, 255, 0.5) !important;
 }
 
-/* 2) Icônes d'action (page détail) + icônes du header — PASTILLE BLANCHE PLEINE,
-   icône qui passe en sombre (pattern streaming premium). Un contour fin était trop
-   faible à distance TV ; le remplissage est imparable ET ne dépend pas du zoom
-   (donc immunisé à la règle perf qui tue les transform sur TV).
-   v1.2.74 : variants :focus-visible dé-scopés .layout-tv → la pastille apparaît
-   aussi au focus CLAVIER sur PC (icônes header / détail / OSD), jamais au clic
-   souris. TV conserve son chemin .show-focus. */
+/* 2) Icônes d'action (page détail) + icônes du header : PASTILLE BLANCHE PLEINE, icône
+   sombre. Un contour fin était trop faible à distance TV ; le remplissage ne dépend pas du
+   zoom (la règle perf tue les transform sur TV). Les variants :focus-visible ne sont pas
+   scopés .layout-tv : pastille aussi au focus CLAVIER sur PC, jamais au clic souris.
+   TV : chemin .show-focus. */
 .detailButton:not(.btnPlay):focus-visible,
 .headerButton:focus-visible,
 .paper-icon-button-light:focus-visible {
@@ -735,13 +728,10 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     backdrop-filter: blur(8px);
 }
 
-/* Chiffre et coche des pastilles en BLANC, comme en 10.11. Jellyfin 12 a ajouté
-   `color` et `fill: var(--jf-palette-primary-contrastText)` à ces quatre pastilles
-   (src/themes/_base/_theme.scss), soit rgba(0, 0, 0, 0.87) : noir, pensé pour son
-   fond bleu clair. Sur notre fond navy, mesuré sur un serveur 12.1 réel : contraste
-   1,37:1, chiffres illisibles — et coche « vu » noire sur le vert. En blanc :
-   14,87:1. La 10.11 ne posait que le fond, le chiffre restait blanc : ces deux
-   règles n'y changent rien. Touche aussi la TV en 12 (règle du thème de base). */
+/* Chiffre et coche des pastilles en BLANC, comme en 10.11. Jellyfin 12 leur pose `color` et
+   `fill: var(--jf-palette-primary-contrastText)` (rgba(0, 0, 0, 0.87), noir, pensé pour un
+   fond bleu clair) : sur notre navy, contraste 1,37:1 (mesuré en 12.1), 14,87:1 en blanc.
+   Sans effet en 10.11. Touche aussi la TV en 12 (thème de base). */
 .countIndicator,
 .fullSyncIndicator,
 .mediaSourceIndicator,
@@ -1926,13 +1916,11 @@ html.layout-mobile .skinHeader:not(.noHomeButtonHeader, .noHeaderRight) .headerH
     height: calc(100vh - 27vh - var(--secondaryItemPageNegativeSpace));
 }
 
-/* v1.3.13 — TV, fiches Saison : le titre de la série s'écrivait par-dessus le bas
-   du logo sur un téléviseur 1080p. Le logo y est placé par rapport à l'écran
-   (`top: calc(100vh - 6em - …)`, règle plus bas), le titre suit la page : en 720p
-   il restait 10 px d'écart, en 1080p les deux se chevauchaient sur 86 px (mesuré).
-   Le contenu commence désormais 0,8em sous le logo, quelle que soit la hauteur de
-   l'écran : même formule que le logo, moins la marge haute de la page (4,2em).
-   Les fiches Épisode ne sont pas concernées : elles masquent leur logo. */
+/* TV, fiches Saison : le titre de la série s'écrivait par-dessus le bas du logo en 1080p
+   (le logo suit l'écran, `top: calc(100vh - 6em - …)`, le titre suit la page : 86 px de
+   chevauchement mesuré, 10 px d'écart en 720p). Le contenu commence 0,8em sous le logo
+   quelle que soit la hauteur : même formule que le logo, moins la marge haute (4,2em).
+   Fiches Épisode non concernées (logo masqué). */
 /* v1.5.0 — condition « logo affiché » retirée (coût TV, invariant au début du
    fichier) : les épisodes, qui masquent leur logo, sont déjà exclus par leur vignette
    (`.backdropCard`). Seule une saison SANS logo change : son contenu commence 9,4em
@@ -2743,13 +2731,11 @@ progress + span {
     height: unset;
 }
 
-/* v1.2.81 : précision de la seekbar (porté du fix #274 upstream, adapté à nos
-   mesures). La piste visuelle s'étendait sur toute la largeur alors que la course
-   réelle du curseur s'arrête un demi-curseur avant chaque bord → clics et bulle de
-   preview décalés aux extrémités, curseur jamais collé au bout. Vérifié dans le
-   source 10.11 : emby-slider.js calcule la position de la bulle ET la fraction de
-   seek depuis le rect de .sliderBubbleTrack → la marge le recale exactement.
-   --thumb = 4px = la largeur réelle de NOTRE curseur (pas le 0.4em upstream). */
+/* Précision de la seekbar (fix #274 upstream, adapté) : la piste visuelle couvrait toute
+   la largeur alors que la course du curseur s'arrête un demi-curseur avant chaque bord
+   (clics et bulle décalés aux extrémités). emby-slider.js (10.11) calcule bulle et fraction
+   de seek depuis le rect de .sliderBubbleTrack : la marge le recale. --thumb = 4px = la
+   largeur réelle de NOTRE curseur. */
 .sliderContainer {
     --thumb: 4px;
 }
@@ -3521,14 +3507,10 @@ progress + span {
     letter-spacing: 0.05em;
 }
 
-/* v1.2.99 — `!important` ajouté : sans lui ces trois couleurs ne s'affichaient
-   PAS. La règle de base `.videoIndicator` ci-dessus pose `background:
-   var(--headerColor) !important`, qu'aucune déclaration sans `!important` ne peut
-   battre, quelle que soit sa spécificité. Mesuré au navigateur sur le vrai
-   fichier : les trois variantes calculaient `rgba(30, 40, 54, 0.8)`, exactement
-   la même valeur que l'indicateur sans couleur. Pastille de type posée par
-   `indicators.js` (getTypeIndicator) sur quatre types seulement : Folder,
-   PhotoAlbum, Photo, Video — jamais sur un film ni une série. */
+/* `!important` indispensable : la règle de base `.videoIndicator` pose `background:
+   var(--headerColor) !important`, qu'aucune déclaration sans `!important` ne bat (les trois
+   variantes calculaient rgba(30, 40, 54, 0.8)). Pastille de type posée par `indicators.js`
+   (getTypeIndicator) sur quatre types seulement : Folder, PhotoAlbum, Photo, Video. */
 .videoIndicator:has(.photo_album),
 .videoIndicator:has(.folder) {
     background: rgb(180, 130, 70) !important;
@@ -3547,13 +3529,10 @@ progress + span {
     background: var(--cardBackgroundGradient);
 }
 
-/* v1.2.88 : icônes désignées par NOM de ligature, plus par codepoint. Ces codes
-   dataient de la v1.1.0, quand le thème chargeait Material Symbols ; depuis le
-   passage à Material Icons Round (v1.2.67) ils ne pointent plus sur les mêmes
-   glyphes — \f1c6 donnait text_snippet, \e5d0 fullscreen, \e8eb view_carousel.
-   Les noms, eux, sont indépendants de la police : ils résolvent aussi bien dans
-   la nôtre que dans la police stock Jellyfin déclarée en fallback sur
-   .material-icons. Ne jamais revenir à des codepoints ici. */
+/* Icônes désignées par NOM de ligature, plus par codepoint : les codes de la v1.1.0
+   (Material Symbols) ne pointent plus sur les mêmes glyphes depuis Material Icons Round
+   (\f1c6 donnait text_snippet, \e5d0 fullscreen). Les noms résolvent aussi dans la police
+   stock Jellyfin en fallback. Ne jamais revenir à des codepoints ici. */
 div[data-type="Book"] .play_arrow:before {
     content: "book";
     font-size: 85%;
@@ -3799,13 +3778,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
     border: solid var(--btnSubmitBorderColor) var(--borderWidth) !important;
 }
 
-/* v1.2.99 — `.collapseContent` retiré de ce groupe : il n'y servait à rien. Plus
-   haut dans le fichier, `.collapseContent { background-color: unset !important;
-   backdrop-filter: unset !important }` annule les deux propriétés. Les deux
-   règles viennent d'upstream, présentes dès son commit initial : le verre dépoli
-   n'a donc JAMAIS été visible sur les blocs repliables, ni ici ni chez eux.
-   On enlève la branche morte sans toucher à l'apparence — la rétablir serait un
-   choix esthétique neuf, pas une correction. Les dialogues gardent l'effet. */
+/* `.collapseContent` retiré de ce groupe : plus haut, `.collapseContent { background-color:
+   unset !important; backdrop-filter: unset !important }` annule les deux propriétés
+   (règles d'upstream, dès son commit initial) : le verre dépoli n'a jamais été visible sur
+   les blocs repliables. Branche morte enlevée sans toucher à l'apparence ; les dialogues
+   gardent l'effet. */
 .formDialogFooter:not(.formDialogFooter-clear),
 .formDialogHeader:not(.formDialogHeader-clear) {
     background-color: var(--headerColor);
@@ -3871,13 +3848,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
     pointer-events: none;
 }
 
-/* Fiches (PC) : le dégradé des fiches legacy (`.skinHeader-withBackground.
-   semiTransparent`, plus bas), sans flou, pour laisser voir l'image de fond. Au
-   téléphone, la 10.11 garde le dégradé navy flouté sur les fiches : rien à faire,
-   la règle générale ci-dessus le donne déjà.
-   ⚠️ `:not(.hide)` indispensable : la fiche est une page legacy que le gestionnaire
-   de vues garde en cache, masquée, après qu'on l'a quittée. Sans lui, le dégradé
-   des fiches restait sur la bibliothèque visitée ensuite (constaté au prototype). */
+/* Fiches (PC) : le dégradé des fiches legacy (`.skinHeader-withBackground.semiTransparent`,
+   plus bas), sans flou, pour laisser voir l'image de fond. Au téléphone la 10.11 garde le
+   dégradé navy flouté : la règle générale ci-dessus le donne déjà.
+   ⚠️ `:not(.hide)` indispensable : le gestionnaire de vues garde la fiche en cache, masquée,
+   et le dégradé restait sur la bibliothèque visitée ensuite. */
 /* v1.5.0 — la fiche affichée se lit sur l'en-tête legacy : itemDetails pose
    `semiTransparent` sur `.skinHeader` à l'affichage (setTransparentMenu, sauf
    téléphone) et le retire en la quittant. Plus de `:not(.hide)` dans le :has()
@@ -3901,13 +3876,10 @@ div[data-role="controlgroup"] a.ui-btn-active {
     font-family: inherit;
 }
 
-/* Tiroir de navigation de la coque moderne (téléphone uniquement : sur PC la 12
-   n'en affiche pas). Aligné sur le tiroir LEGACY du module Cinema (« Sidebar
-   Glassmorphism Enhanced », `.mainDrawer`), valeurs recopiées telles quelles :
-   mesuré sur les deux serveurs de l'utilisateur, le tiroir 10.11 était
-   rgba(10, 15, 25, 0.85) + blur(20px) saturate(1.4), le tiroir 12
-   rgba(30, 40, 54, 0.9) + blur(10px) — le thème habillait ses deux tiroirs de
-   deux façons différentes. Le repli sans flou reste `--drawerColor`, opaque. */
+/* Tiroir de navigation de la coque moderne (téléphone uniquement). Aligné sur le tiroir
+   LEGACY du module Cinema (`.mainDrawer`), valeurs recopiées : le tiroir 10.11 était
+   rgba(10, 15, 25, 0.85) + blur(20px) saturate(1.4), le 12 rgba(30, 40, 54, 0.9) +
+   blur(10px) (mesuré). Repli sans flou : `--drawerColor`, opaque. */
 .MuiDrawer-paper {
     background: var(--drawerColor);
     border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
@@ -4112,13 +4084,10 @@ div[data-role="controlgroup"] a.ui-btn-active {
     color: var(--jf-palette-primary-light) !important;   /* v1.5.7 : 5,4:1 au lieu de 3,9:1 */
 }
 
-/* …sauf quand le lien n'est qu'une enveloppe de titre de section. Jellyfin 12
-   rend certains titres (« Épisodes récemment ajoutés › ») dans un `a.MuiLink-root`,
-   et la règle ci-dessus les peignait en violet — mesuré rgb(119, 91, 244) sur un
-   serveur 12.1 réel, alors que ces mêmes titres sont blancs à 80 % en 10.11.
-   `:has()` ne pose aucun risque ici : ce lien n'existe que dans la coque moderne,
-   servie aux seuls navigateurs récents ; les moteurs sans `:has()` ignorent la
-   règle, seule dans sa déclaration. */
+/* …sauf quand le lien n'est qu'une enveloppe de titre de section : Jellyfin 12 rend
+   certains titres (« Épisodes récemment ajoutés › ») dans un `a.MuiLink-root` que la règle
+   ci-dessus peignait en violet (blancs à 80 % en 10.11). `:has()` sans risque : ce lien
+   n'existe que dans la coque moderne ; sans `:has()` la règle est ignorée. */
 .MuiLink-root:has(> .sectionTitle) {
     color: rgba(255, 255, 255, 0.8) !important;
 }
@@ -4238,14 +4207,12 @@ div[data-role="controlgroup"] a.ui-btn-active {
     display: none !important;
 }
 
-/* L'en-tête legacy remonte SOUS la barre MUI (0 au lieu de 48 px) et réserve la
-   hauteur de la barre en marge intérieure : sa rangée d'onglets reste au même
-   endroit, mais son dégradé et son flou « cinéma » couvrent désormais aussi la
-   barre, rendue transparente sur l'accueil. On retrouve le bloc unique de la
-   10.11, qui s'estompe d'un seul tenant (0 → 122 px sur PC, 0 → 120 px au
-   téléphone, mesurés), au lieu de deux dégradés superposés avec une couture.
-   Vérifié en défilant : Jellyfin pose `headroom--unpinned` sur l'en-tête mais sans
-   le déplacer — il reste en place, la barre n'est jamais laissée sans fond. */
+/* L'en-tête legacy remonte SOUS la barre MUI (0 au lieu de 48 px) et réserve la hauteur de
+   la barre en marge intérieure : sa rangée d'onglets reste en place, mais son dégradé et
+   son flou « cinéma » couvrent aussi la barre, transparente sur l'accueil. Un seul bloc qui
+   s'estompe d'un tenant (0 → 122 px PC, 0 → 120 px téléphone), comme en 10.11, au lieu de
+   deux dégradés avec couture. `headroom--unpinned` ne déplace pas l'en-tête : la barre n'est
+   jamais sans fond. */
 :root:not(.layout-tv):has(.MuiAppBar-root):has(.homePage) .skinHeader {
     top: 0 !important;
     padding-top: 48px !important;
@@ -4625,13 +4592,10 @@ div[data-role="controlgroup"] a.ui-btn-active {
     padding: 0.5em 0.9em;
 }
 
-/* v1.2.94 — compatibilité Jellyfin 12 Legacy, porté d'upstream d26a8e4.
-   En 12, le bloc des crédits (Genres, Réalisateur, Scénariste, Studios) perd la
-   classe `.content` mais conserve `.focuscontainer-x`, et ses lignes ne sont plus
-   toutes des `.detailsGroupItem`. VÉRIFIÉ dans le source 10.11 : l'élément y porte
-   `class="genres content focuscontainer-x"` — les DEUX classes — donc ajouter la
-   seconde ne change strictement rien en 10.11. Upstream a REMPLACÉ `.content` ;
-   on préfère AJOUTER, au cas où une variante 10.11 n'aurait pas `focuscontainer-x`. */
+/* Compatibilité Jellyfin 12 Legacy (upstream d26a8e4) : le bloc des crédits (Genres,
+   Réalisateur, Scénariste, Studios) perd `.content` mais garde `.focuscontainer-x`, et ses
+   lignes ne sont plus toutes des `.detailsGroupItem`. En 10.11 l'élément porte les deux
+   classes (vérifié) : AJOUTER la seconde ne change rien (upstream a remplacé `.content`). */
 .detailsGroupItem:not(:last-child),
 .itemDetailsGroup > div:not(:last-child) {
     border-bottom-color: rgba(255, 255, 255, 0.06) !important;
@@ -4748,13 +4712,10 @@ div[data-role="controlgroup"] a.ui-btn-active {
     color: #fff;
 }
 
-/* Jellyfin 12, coque moderne : le sélecteur A-Z est enveloppé dans un `Paper` MUI
-   qui lui pose un fond gris rgb(32, 32, 32), mesuré sur un serveur 12.1 réel —
-   une bande grise de 19 px de large sur toute la hauteur, à droite de la page
-   bibliothèque. Le A-Z legacy, lui, n'a aucun fond : ce sont des lettres posées
-   sur la page (voir `.alphaPickerButton` plus haut, qui ne peint que le texte).
-   La classe du conteneur est stable, contrairement aux classes `css-…` générées
-   par MUI. Sans effet en legacy : aucun `Paper` n'y est rendu. */
+/* Jellyfin 12, coque moderne : le sélecteur A-Z est enveloppé dans un `Paper` MUI au fond gris
+   rgb(32, 32, 32) (mesuré en 12.1) : bande grise de 19 px à droite de la bibliothèque. Le A-Z
+   legacy n'a aucun fond (voir `.alphaPickerButton` plus haut). Classe du conteneur stable,
+   contrairement aux `css-…` générées par MUI. Sans effet en legacy. */
 .alphaPicker-fixed-right .MuiPaper-root {
     background-color: transparent;
 }
@@ -5118,13 +5079,12 @@ textarea,
     margin-left: var(--sidePadding);
 }
 
-/* v1.2.78 : états hover/active du Skip réalignés sur le fond navy (v1.2.74) —
-   l'ancien hover blanc gardait le texte blanc de base (libellé invisible au
-   survol souris), et l'active traînait le crème translucide de l'ère #f5f5f5.
-   Les deux rejoignent la pastille blanche du focus (texte noir). L'active est
-   déclaré APRÈS le bloc hover : même spécificité, l'ordre le garde visible
-   pendant l'appui. ⚠️ La Tizen matche (hover:hover)(pointer:fine) — la
-   télécommande déclenche :hover — d'où l'override TV sans transform dessous. */
+/* États hover/active du Skip alignés sur le fond navy : l'ancien hover blanc gardait le texte
+   blanc (libellé invisible au survol), l'active traînait un crème translucide. Les deux
+   rejoignent la pastille blanche du focus (texte noir). L'active est déclaré APRÈS le hover
+   (même spécificité, l'ordre la garde visible à l'appui). ⚠️ La Tizen matche
+   (hover:hover)(pointer:fine) : la télécommande déclenche :hover, d'où l'override TV sans
+   transform dessous. */
 @media (hover: hover) and (pointer: fine) {
     /* v1.2.89 : exclu sur TV — la télécommande Tizen déclenche :hover, donc ce
        fond blanc s'appliquait aussi là-bas (avertissement écrit en v1.2.78 sans
@@ -5273,13 +5233,11 @@ textarea,
     opacity: 1;
 }
 
-/* v1.3.20 : le `padding: 0.5em !important` ci-dessus écrasait aussi la marge droite
-   que Jellyfin réserve à la flèche des listes (`[dir="ltr"] .emby-select {
-   padding-right: 1.9em }`). Le texte d'une option longue passait SOUS la flèche
-   (téléphone : pistes audio/sous-titres d'une fiche ; PC : panneau Média).
-   Mesuré : flèche = 25 px depuis le bord droit pour une police de 14,9 px, soit
-   1,7em → 2em la dégage. `text-overflow` : points de suspension là où le moteur
-   les dessine dans un <select> (Firefox), coupe nette ailleurs. */
+/* Le `padding: 0.5em !important` ci-dessus écrasait la marge droite que Jellyfin réserve à
+   la flèche des listes (`[dir="ltr"] .emby-select { padding-right: 1.9em }`) : le texte
+   d'une option longue passait SOUS la flèche (pistes audio/sous-titres sur téléphone,
+   panneau Média sur PC). Flèche mesurée à 1,7em, 2em la dégage. `text-overflow` : points
+   de suspension là où le moteur les dessine dans un <select> (Firefox), coupe nette ailleurs. */
 .emby-select-withcolor,
 .emby-select {
     padding-right: 2em !important;
@@ -5460,13 +5418,9 @@ textarea,
     max-height: 4em;
 }
 
-/* ============================================================
-   v1.2.32 — Global emby-linkbutton hover (Idée A du SDK analysis)
-   ============================================================
-   Le SDK Jellyfin 10.11.x utilise <a is="emby-linkbutton"> partout pour
-   les liens cliquables (artist, album, series, season, etc.). Aucun style
-   visuel global n'existe pour signaler ces éléments comme cliquables.
-   Ajouter cursor: pointer + léger hover améliore l'UX sur toutes les pages. */
+/* Survol global d'emby-linkbutton : le SDK 10.11 utilise `<a is="emby-linkbutton">` pour les
+   liens cliquables (artiste, album, série, saison…) sans style global ; `cursor: pointer` et
+   un léger hover les signalent sur toutes les pages. */
 [is="emby-linkbutton"] {
     cursor: pointer;
 }
@@ -6376,13 +6330,11 @@ html:lang(fr) .visualLoginForm::before {
     transform: translateY(calc(-1 * var(--appBarHeight) - var(--borderWidth)));
 }
 
-/* v1.2.80 : TV — neutralise le masquage headroom. Le header TV est in-flow
-   (position: relative depuis v1.2.29) : il défile naturellement avec la page,
-   le translateY ci-dessus n'y apportait rien… sauf matérialiser un bug natif
-   Jellyfin : le détecteur de scroll rate parfois le ré-épinglage (surtout en
-   défilement programmatique télécommande) → barre figée hors écran même
-   revenu tout en haut. Avec translateY(0), le raté devient invisible.
-   PC et mobile gardent le masquage au scroll standard. */
+/* TV : neutralise le masquage headroom. Le header TV est in-flow (`position: relative`) et
+   défile avec la page ; le translateY ci-dessus ne servait qu'à matérialiser un défaut natif
+   de Jellyfin : le détecteur de scroll rate parfois le ré-épinglage (défilement programmatique
+   à la télécommande) et la barre restait hors écran. Avec translateY(0) le raté est
+   invisible. PC et mobile gardent le masquage standard. */
 /* Mobile comme TV : sur téléphone, après une longue session, la barre du haut restait
    coincée hors écran. ⚠️ FAIT ÉTABLI : Jellyfin 10.11 ne style jamais `headroom--unpinned`
    sur l'en-tête, la règle ci-dessus est la SEULE à le traduire en « hors écran » ;
@@ -6411,14 +6363,12 @@ html:lang(fr) .visualLoginForm::before {
     font-size: 1.2em;
 }
 
-/* v1.3.16 — RETIRÉ : `.layout-tv .sectionTabs .emby-tabs.smoothScrollX { overflow:
-   visible !important }` (amont 384ce22, 2025, « pastille de focus coupée »). Sur une
-   TV dont la police de base fait 27 px, les 7 onglets de Musiques et les 6 de la TV en
-   direct dépassaient leur cadre et recouvraient le titre, la cloche et les icônes (de
-   169 à 1752 px sur 1920). Rendue à Jellyfin, la rangée reste dans son cadre et défile.
-   La pastille n'est plus coupée depuis la v1.2.48 : le focus est un fond blanc DANS le
-   bouton, sans contour ni ombre qui en sortent (mesuré : 0 px coupé, du premier au
-   dernier onglet). ⚠️ Ne pas réimporter cette règle lors d'un portage amont. */
+/* RETIRÉ : `.layout-tv .sectionTabs .emby-tabs.smoothScrollX { overflow: visible !important }`
+   (amont 384ce22, « pastille de focus coupée »). Avec une police de base de 27 px, les 7
+   onglets de Musiques et les 6 de la TV en direct dépassaient leur cadre et recouvraient
+   titre, cloche et icônes (169 à 1752 px sur 1920). Rendue à Jellyfin, la rangée reste dans
+   son cadre et défile. La pastille n'est plus coupée (focus = fond blanc DANS le bouton).
+   ⚠️ Ne pas réimporter cette règle lors d'un portage amont. */
 
 /* TV : la rangée d'onglets (centrée, 1056 px sur 1920) passait sous les icônes de droite,
    plus nombreuses (SyncPlay, Jellyfin Enhanced, NotifySync, recherche, avatar, heure :
@@ -6753,14 +6703,11 @@ html:lang(fr) .visualLoginForm::before {
     -webkit-backdrop-filter: none !important;
 }
 
-/* v1.2.50 — TV : le blur des panneaux "verre" est coupé juste au-dessus (perf).
-   Sans flou, leur fond translucide (ou absent côté Jellyfin) laisse passer la
-   vidéo/le contenu → illisible en lecture (menu réglages, carte "épisode suivant",
-   dialogue "Quitter Jellyfin ?", etc.). On restaure le contraste avec un fond NAVY
-   OPAQUE (mêmes teintes que le thème, juste sans transparence) = perf-safe, no blur.
-   ⚠️ INVARIANT (contrôle global) : tout panneau ajouté à la liste « .layout-tv … backdrop-filter:
-   none » de la section perf DOIT aussi recevoir un fond opaque ici, sinon il laisse passer
-   la vidéo/le contenu sur TV. Liste à garder synchro avec la section perf. */
+/* TV : le blur des panneaux « verre » est coupé (perf) ; sans flou leur fond translucide
+   laisse passer la vidéo (menu réglages, carte « épisode suivant », dialogue « Quitter
+   Jellyfin ? »). On restaure le contraste avec un fond NAVY OPAQUE, sans blur.
+   ⚠️ INVARIANT : tout panneau ajouté à la liste « .layout-tv … backdrop-filter: none » de
+   la section perf DOIT aussi recevoir un fond opaque ici. Garder les deux listes synchro. */
 .layout-tv .actionSheet,
 .layout-tv .actionSheetContent,
 .layout-tv .dialog:not(.dialog-fullscreen),
@@ -6920,14 +6867,10 @@ html:lang(fr) .visualLoginForm::before {
     }
 }
 
-/* v1.2.33 (Fix F): respect iOS notches and Android system gesture bars.
-   iPhone X+ have notches/Dynamic Island at top, Home Indicator at bottom.
-   Android with gesture nav has a system bar at bottom. Without safe-area
-   handling, content can be partially hidden. env() falls back to 0 on
-   devices without safe areas (iPad, older Android).
-   v1.2.41: !important required — the home header carries .skinHeader-blurred
-   whose `padding: 0` rule (higher specificity, 0,3,0) was silently killing
-   this padding-top exactly where the notch overlap happens. */
+/* Respect des encoches iOS et des barres de gestes Android : env() vaut 0 sans zone sûre
+   (iPad, vieux Android). `!important` requis : l'en-tête d'accueil porte
+   `.skinHeader-blurred`, dont `padding: 0` (0,3,0) annulait ce padding-top à l'endroit
+   de l'encoche. */
 .layout-mobile .skinHeader {
     padding-top: env(safe-area-inset-top, 0) !important;
 }

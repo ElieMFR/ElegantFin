@@ -1218,3 +1218,9 @@ Même principe : les commentaires ont été raccourcis sans toucher aux règles,
 Même principe, minifié identique. Texte complet d'origine dans le commit `793abd0` : `git show 793abd0:Theme/ElegantFin-cinema-v1.5.21.css`. Lignes de cette version : 9, 117, 499, 875, 1656, 1692, 1922, 2013, 2061, 2443, 3064, 3086, 3146, 3944, 4276, 4944, 6331, 6485, 6498, 6885, 6923, 7286, 7346, 7392, 7774.
 
 - Retiré : historique des essais intermédiaires (v1.2.22, v1.2.70/74, v1.3.26, v1.4.0…), chiffres de mesure redondants, détails de sizing de police. Gardés : invariants perf (`:has()`, `[style]`), mises en garde `⚠️` (structure Jellyfin à re-vérifier, ne pas descendre le contenu des fiches Saison TV), conditions de version (Chromium 115+/135+).
+
+### Lot 3 : vingt-deux autres commentaires raccourcis
+
+Même principe, minifié identique. Texte complet d'origine dans le commit `4ef9fc0` : `git show 4ef9fc0:Theme/ElegantFin-cinema-v1.5.21.css`. Lignes de cette version : 200, 418, 548, 738, 1929, 2746, 3524, 3550, 3802, 3874, 3904, 4115, 4241, 4628, 4751, 5121, 5276, 5463, 6379, 6414, 6756, 6923. Trois blocs d'invariants déjà raccourcis (286, 4222, 4444) laissés tels quels.
+
+- Retiré : historique des essais (v1.2.32 à v1.2.99, v1.3.13 à v1.3.20), mesures redondantes, explications de provenance upstream. Gardés : ⚠️ (ne pas réimporter la règle `overflow: visible` des onglets TV, `:not(.hide)`, `!important` de `.videoIndicator`, listes `backdrop-filter` à garder synchro).
