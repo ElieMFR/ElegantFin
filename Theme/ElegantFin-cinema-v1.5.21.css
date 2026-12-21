@@ -305,31 +305,13 @@ body {
     --clearLogoBottomSpace: 11em;
 }
 
-/* Place de la barre de lecture en bas d'écran (PC). v1.3.14 : déclenchée par la
-   barre VISIBLE et non plus par `body > audio[src]`. Un générique de série joue
-   un audio, mais Jellyfin n'affiche jamais la barre pour lui (`nowPlayingBar` :
-   masquée quand `IsFullscreen === false`, et les génériques jouent en
-   `fullscreen: false`). La fiche réservait donc 5em pour rien et sautait au
-   démarrage puis à l'arrêt du générique : logo 703 → 626 px sur une série à
-   1920 × 960 (mesuré), stable à 701 avec ce sélecteur. La barre naît avec
-   `hide nowPlayingBar-hidden` ; Jellyfin retire les deux pour l'afficher.
-   v1.4.1 — chemin EXACT de la barre (`body > .appfooter > .nowPlayingBar` :
-   appFooter.js l'ajoute à body, nowPlayingBar.js s'insère dans .appfooter). Avec
-   un descendant quelconque, le moteur réévaluait ce :has() à CHAQUE ajout/retrait
-   de `.hide` n'importe où dans la page, et comme il pose des variables sur body,
-   il recalculait tout le document — même sur TV où `.layout-desktop` ne correspond
-   pas. Mesuré sur TV Samsung : 2,1 ms de style par déplacement du focus, accueil
-   38 → 46 images/s une fois restreint. Effet sur PC identique.
-   v1.5.0 — `:not(.hide)` retiré (voir l'invariant ci-dessous) : nowPlayingBar.js
-   pose `nowPlayingBar-hidden` AVANT `hide` en la masquant et le retire APRÈS
-   `hide` en l'affichant, donc `:not(.nowPlayingBar-hidden)` seul suffit.
-   v1.5.0 — ⚠️ INVARIANT PERF : JAMAIS la classe `hide` dans l'argument d'un
-   :has(), ni en `:not(.hide)` ni en `.hide`, quelle que soit la portée de la règle.
-   Une seule règle de ce type suffit : à chaque bascule de `hide` n'importe où dans
-   la page, le moteur recalcule le style de tout le document. Mesuré sur TV Samsung
-   (2026-10-19) : 150 ms par bascule avec les 9 règles d'alors, 1 ms sans (= sans
-   thème) ; guide TV 495 → 290 ms de style pour 12 flèches. Même une règle
-   `.layout-desktop` coûte sur TV : la portée ne protège pas. */
+/* Place de la barre de lecture en bas d'écran (PC), déclenchée par la barre VISIBLE, au
+   chemin exact `body > .appfooter > .nowPlayingBar` (appFooter.js, nowPlayingBar.js) :
+   un descendant quelconque ou `body > audio[src]` (générique sans barre) fausserait tout.
+   nowPlayingBar.js pose `nowPlayingBar-hidden` avant `hide` et le retire après : il suffit.
+   ⚠️ INVARIANT PERF : JAMAIS la classe `hide` dans un :has() (`:not(.hide)` ou `.hide`),
+   même sous `.layout-desktop` : chaque bascule de `hide` recalcule le style de tout le
+   document (TV : 150 ms par bascule, 1 ms sans). */
 .layout-desktop > body:has(> .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden)) {
     --primaryItemPageNegativeSpace: calc(14vh + 5em);
     --secondaryItemPageNegativeSpace: calc(60vh + 5em);
@@ -1682,40 +1664,11 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     display: none;
 }
 
-/* v1.2.98 — TÉLÉPHONE : le bouton Accueil des fiches revient pour de bon.
-   Le besoin est réel et vient de Jellyfin, pas du thème : `libraryMenu.js` pose
-   `const enableLibraryNavDrawer = layoutManager.desktop`, puis n'ôte la classe
-   `hide` du hamburger que si `enableLibraryNavDrawer || (isHomePage && …)`. Sur
-   téléphone, les trois tirets n'existent donc QUE sur l'accueil : sur une fiche
-   il ne reste que la flèche retour, et plus aucun chemin vers l'accueil (hormis
-   le glissement depuis le bord, que personne ne devine).
-   Upstream avait écrit ce correctif — en `display: block` sans `!important` —
-   mais il ne prenait jamais effet : constaté sur un vrai téléphone, le bouton
-   restait absent, et une règle de test en `!important` le ramenait aussitôt.
-   ⚠️ CAUSE RÉELLE, établie en rejouant la cascade exacte dans un navigateur : ce
-   n'est PAS la règle de masquage trois lignes plus haut. Sans la classe `hide`,
-   la règle d'upstream calcule bien `display: block` — elle gagne, sa spécificité
-   (1,3,0) battant celle de l'autre (0,3,0). Ce qui la bat, c'est la classe `hide`
-   que Jellyfin laisse sur le bouton : `.hide { display: none !important }` est
-   déclaré EN LIGNE dans `index.html` (d'où l'échec des recherches dans
-   `src/styles`), et aucune déclaration sans `!important` ne peut le battre.
-   Trois changements : `!important` + préfixe `html` pour qu'aucune règle ne le
-   batte ; `inline-flex` et non `block`, parce que c'est ce que Jellyfin donne à
-   `.paper-icon-button-light` avec `align-items: center` (en `block`, l'icône se
-   décentre) ; portée inchangée.
-   Le `:has(#itemDetailPage:not(.hide))` est ce qui contient la règle : Jellyfin
-   garde les anciennes pages dans le DOM en leur posant `.hide`, donc hors fiche
-   elle cesse de s'appliquer. Sans lui, `!important` déborderait sur l'accueil, où
-   Jellyfin cache le bouton avec `.noHomeButtonHeader` — même spécificité, même
-   `!important` que notre règle, et le Custom CSS étant injecté en dernier, c'est
-   nous qui l'emporterions. Vérifié sur téléphone : présent sur une fiche, absent
-   sur l'accueil, absent sur les bibliothèques.
-   v1.5.0 — plus de `:has(#itemDetailPage:not(.hide))` (coût TV, invariant au début
-   du fichier). Au téléphone, aucune autre marque ne distingue une fiche d'une
-   bibliothèque (`setTransparentMenu(!layoutManager.mobile)` : rien sur mobile). Le
-   bouton s'affiche donc sur toutes les pages sauf l'accueil (`noHomeButtonHeader`,
-   home.tsx / home.js) et les pages hors connexion (`noHeaderRight`) : les
-   bibliothèques n'ont pas non plus de menu ☰ au téléphone, le bouton y sert aussi. */
+/* TÉLÉPHONE : bouton Accueil sur toutes les pages sauf l'accueil (`noHomeButtonHeader`) et
+   hors connexion (`noHeaderRight`) ; libraryMenu.js : ☰ seulement sur l'accueil.
+   ⚠️ `!important` + préfixe `html` : `hide`, laissée par Jellyfin, porte
+   `display: none !important` EN LIGNE dans index.html. `inline-flex`, pas `block` (l'icône
+   se décentre). Pas de `:has(.hide)` : invariant perf. */
 html.layout-mobile .skinHeader:not(.noHomeButtonHeader, .noHeaderRight) .headerHomeButton {
     display: inline-flex !important;
 }
@@ -4120,29 +4073,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
     border-radius: var(--smallRadius);
 }
 
-/* v1.3.17 — Jellyfin 12 : PONT DE PALETTE. La coque moderne (MUI) tire ses couleurs
-   de variables `--jf-palette-*` générées par Jellyfin : bleu #00a4dc, fonds gris
-   #101010 / #202020, texte blanc pur (mesuré sur un serveur 12.1). Le thème
-   habillait chaque composant un par un ; tout composant non ciblé (fenêtre,
-   notification, champ, futur ajout de Jellyfin) restait aux couleurs de Jellyfin.
-   La palette est redéclarée avec les variables du thème, et le thème suit d'office.
-   Idée et liste reprises du complément communautaire elegantfin-jf12 (mihaif7,
-   GPL-2.0), adaptées à ce fork : ses variables amont (--accentColor,
-   --dividerColor, --semiTransparentAccentColor…) n'existent pas ici, et importé
-   tel quel il laissait 4 des 13 couleurs relevées VIDES, dont la couleur principale.
-   Volontairement NON redéclarés : survol, focus, séparateurs et fond des champs
-   (restent neutres comme le reste du thème), succès / avertissement / info
-   (couleurs sémantiques, cf. v1.2.84 ci-dessous). Le rouge d'erreur devient celui
-   du thème, qui reste rouge. `:root[data-theme]` (0,2,0) passe devant les
-   déclarations de MUI, quel que soit le thème choisi par l'utilisateur.
-   ⚠️ La TV est CONCERNÉE : en 12.x, le thème de base de l'interface classique
-   (themes/_base/_theme.scss, 64 règles) lit aussi ces variables. Mesuré sur la TV
-   contre la v1.3.16 (8 pages + 20 éléments recréés) : passent du bleu Jellyfin au
-   violet du thème le focus du bouton « Passer », des listes déroulantes TV et le
-   compte à rebours « Épisode suivant » (voulu) ; tout le reste est identique.
-   D'où deux exclusions : `text-secondary` (sinon les onglets de date du guide
-   passaient du blanc à 70 % au gris-bleu, plus assortis aux onglets du thème) et
-   `SnackbarContent-color` (texte des notifications gardé blanc). */
+/* Jellyfin 12 : PONT DE PALETTE. Redéclare `--jf-palette-*` (coque MUI) avec les
+   variables du thème. Liste de elegantfin-jf12 (mihaif7, GPL-2.0), adaptée (ses
+   variables amont y manquent). Non redéclarés : survol, focus, champs, couleurs sémantiques.
+   ⚠️ TV CONCERNÉE (_theme.scss lit ces variables) : `text-secondary` et `SnackbarContent-color`
+   exclus. `:root[data-theme]` bat MUI. */
 :root,
 :root[data-theme] {
     --jf-palette-background-default: var(--darkerGradientPoint);
@@ -4439,48 +4374,16 @@ div[data-role="controlgroup"] a.ui-btn-active {
     color: #fff;
 }
 
-/* Onglets « Accueil / Favoris » de l'accueil, rendus VISIBLES dans la coque
-   moderne, comme en 10.11. Constaté dans le code de la 12.1 et sur un serveur
-   réel : l'accueil moderne (apps/modern/routes/home.tsx) crée toujours ces onglets
-   via `mainTabsManager.setTabs`, mais dans l'en-tête LEGACY `.skinHeader`, que la
-   coque moderne enveloppe dans un `<div style="display: none">` (AppHeader.tsx) —
-   ils existaient, invisibles. Les Favoris n'étaient plus joignables que par la
-   barre du haut sur PC et le menu ☰ au téléphone.
-   Un `!important` de feuille l'emporte sur ce style en ligne : l'enveloppe est
-   rouverte, tout le reste de l'en-tête legacy est caché (rangée de boutons
-   `.headerTop`, tiroir legacy, poignée de balayage), et la rangée d'onglets est
-   placée sous la barre MUI, dense, de 48 px mesurés en PC comme au téléphone.
-   Prototype mesuré en direct : onglets centrés, bascule Accueil ↔ Favoris
-   fonctionnelle, lien `?tab=1` qui allume le bon onglet, contenu sans chevauchement,
-   rien sur les autres pages.
-   Portée : uniquement quand la barre MUI ET la page d'accueil sont présentes.
-   La TV et la 10.11 n'ont pas de barre MUI : aucun effet. Les moteurs sans
-   `:has()` ignorent ces règles, seules dans leur déclaration.
-   ⚠️ Dépend de la structure interne de Jellyfin. Si une version supprime cet
-   en-tête, les onglets disparaissent simplement (retour à l'état de la 12.1). À
-   RE-VÉRIFIER à chaque version de Jellyfin : si `.headerTop` était renommée, la
-   rangée de boutons legacy réapparaîtrait sur l'accueil, en doublon de la barre.
-   v1.3.8 — sujet `[style]` et non plus `div`. Le moteur range une règle selon la
-   partie la plus à droite de son sélecteur : avec `div:has(...)`, le `:has()`
-   était évalué sur CHAQUE `div` de CHAQUE page, 10.11 comprise, où la règle ne
-   s'applique jamais. L'enveloppe n'a pas de classe, mais son style en ligne est
-   précisément ce qu'on annule : sans lui, la règle n'a rien à faire. Seuls les
-   éléments à style en ligne sont donc testés. Mesuré sur la 10.11 (copie hors
-   écran de la page, 15 paires) : −3,1 ms de calcul de styles sur Films (PC),
-   −5,0 sur l'accueil (PC), −1,3 sur Films (TV).
-   v1.3.15 — plus de `:root:has(...)` DEVANT `[style]`. Le moteur tient une liste
-   COMMUNE à toutes les règles :has() des éléments à revérifier quand un :has()
-   change ; avec `:root:has(...) [style]`, cette liste contenait « tout élément à
-   style en ligne ». Or les :has() de la racine sont revérifiés à chaque bascule
-   de la classe `hide`, que Jellyfin fait des centaines de fois en défilant le
-   guide TV, dont chaque case porte un style en ligne : 36 000 recalculs pour
-   12 flèches, 6,1 s de styles contre 0,5 s sans cette règle (mesuré sur une
-   Tizen 9, 2026-10-05). Les conditions passent donc DANS le sujet : l'enveloppe
-   (enfant de #reactRoot, RootAppRouter.tsx) est suivie de la mise en page
-   moderne qui contient la barre MUI et la page d'accueil.
-   ⚠️ INVARIANT PERF : derrière un :has() ancêtre (`:root:has(...) X`), X ne doit
-   jamais être un simple attribut ou une simple balise ; une classe ou un id
-   seulement. */
+/* Onglets « Accueil / Favoris » VISIBLES dans la coque moderne, comme en 10.11. home.tsx les
+   crée dans `.skinHeader` legacy, que AppHeader.tsx enveloppe dans un `<div style="display:
+   none">` : un `!important` de feuille rouvre l'enveloppe, cache le reste de l'en-tête legacy
+   (`.headerTop`…) et place la rangée sous la barre MUI (48 px). Navigateur sans :has(), TV et
+   Jellyfin 10.11 : règle ignorée. `:not(.layout-tv)` : pas de barre MUI sur TV, évite d'évaluer
+   le :has() pour rien (1.5.21).
+   ⚠️ Dépend de la structure de Jellyfin : à RE-VÉRIFIER à chaque version (si `.headerTop` est
+   renommée, les boutons legacy réapparaissent en doublon de la barre).
+   ⚠️ INVARIANT PERF : sujet `[style]`, conditions DANS le sujet, jamais `:root:has(...) X` ;
+   derrière un :has() ancêtre, X = une classe ou un id, jamais un attribut ou une balise seuls. */
 [style]:has(> .skinHeader):has(~ * .MuiAppBar-root):has(~ * .homePage) {
     display: block !important;
 }
