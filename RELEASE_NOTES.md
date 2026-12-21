@@ -15,7 +15,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 #### v1.5.21: Faster home page on Android TV
 
-- TV: opening the home page takes about 30% less style calculation time (5.9 s down to 4.1 s, average of 4 runs, measured on a Philips Android TV with the page loaded without cache). No visible change on the desktop and phone pages checked.
+- TV: opening the home page takes about 23% less style calculation time (5.3 s down to 4.1 s, average of 4 runs, measured on a Philips Android TV with the page loaded without cache). No visible change on the desktop and phone pages checked.
 
 ---
 
@@ -713,7 +713,7 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 
 #### v1.5.21 : Accueil plus rapide sur TV Android
 
-- TV : l'ouverture de l'accueil demande environ 30 % de temps de calcul de styles en moins (de 5,9 s à 4,1 s en moyenne de 4 passages, mesuré sur une TV Android Philips, page chargée sans cache). Aucun changement visible sur les pages PC et téléphone contrôlées.
+- TV : l'ouverture de l'accueil demande environ 23 % de temps de calcul de styles en moins (de 5,3 s à 4,1 s en moyenne de 4 passages, mesuré sur une TV Android Philips, page chargée sans cache). Aucun changement visible sur les pages PC et téléphone contrôlées.
 
 ---
 
