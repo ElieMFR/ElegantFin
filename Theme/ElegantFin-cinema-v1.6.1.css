@@ -593,6 +593,16 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     color: var(--uiAccentColor);
 }
 
+/* TV : anneau blanc autour du bouton rond choisi à la télécommande (le violet seul
+   ne se distinguait pas d'un bouton coché). */
+.layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles {
+    /* le trait du rond déborde de sa boîte : un écart sombre avant l'anneau. */
+    box-shadow:
+        0 0 0 0.2em var(--darkerGradientPoint),
+        0 0 0 0.36em #fff,
+        0 0 0.8em 0.36em rgba(255, 255, 255, 0.35);
+}
+
 /* Focus onglets et boutons génériques : contour blanc + lueur, fond transparent.
    ⚠️ Tout élément à fill blanc + texte sombre au focus DOIT figurer dans ce :not(...),
    sinon texte sombre sur fond transparent, illisible sur la vidéo : listItem,
@@ -936,7 +946,8 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
         rgba(255, 255, 255, 0.12) 50%,
         rgba(255, 255, 255, 0) 100%
     );
-    animation: shimmer 8s infinite;
+    /* Deux passages puis arrêt ; `forwards` laisse le reflet hors de l'affiche. */
+    animation: shimmer 8s 2 forwards;
     z-index: 1;
     pointer-events: none;
 }
@@ -5742,7 +5753,8 @@ ul.MuiList-root.MuiMenu-list.MuiList-dense > div:first-child {
 /* v1.5.0 — `noHeaderRight` (index.jsx : posé sur l'en-tête tant qu'une page
    autonome est affichée — connexion, mot de passe oublié, choix du serveur) au lieu
    de `#loginPage:not(.hide)` (invariant au début du fichier). */
-:root:has(.skinHeader.noHeaderRight) .MuiAppBar-root {
+/* `:has()` porté par le seul conteneur de l'en-tête, pas par `:root` : moins de recalculs. */
+#reactRoot > div:has(> .skinHeader.noHeaderRight) ~ .MuiBox-root > .MuiAppBar-root {
     display: none;
 }
 
@@ -6447,9 +6459,9 @@ html:lang(fr) .visualLoginForm::before {
 /* Jellyfin 12, coque moderne : ce retrait vise l'en-tête LEGACY fixe ; la barre MUI
    réserve déjà sa place (`OffsetAppBar`), d'où une bande vide de 82 px (PC) et
    152 px (téléphone). Référence 10.11 : 15 px, soit 1 em. Ciblée par la barre MUI : la
-   TV (legacy) garde le retrait d'origine, comme les moteurs sans `:has()`.
+   TV (legacy), sans barre MUI, garde le retrait d'origine. Sans `:has()` (moins de recalculs).
    ⚠️ `.homePage` EXCLUE : l'accueil est déjà collé sous la barre par un autre réglage. */
-:root:has(.MuiAppBar-root) .libraryPage:not(.noSecondaryNavPage):not(.homePage) {
+:root .MuiAppBar-root ~ main .libraryPage:not(.noSecondaryNavPage):not(.homePage) {
     padding-top: 1em !important;
 }
 

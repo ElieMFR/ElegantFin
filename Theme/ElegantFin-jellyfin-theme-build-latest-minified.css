@@ -343,6 +343,12 @@ transition: box-shadow 0.15s ease;
 background: var(--uiAccentColor);
 color: var(--uiAccentColor);
 }
+.layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles {
+box-shadow:
+0 0 0 0.2em var(--darkerGradientPoint),
+0 0 0 0.36em #fff,
+0 0 0.8em 0.36em rgba(255, 255, 255, 0.35);
+}
 .emby-button.show-focus:focus:not(.btnPlay):not(.detailButton):not(.headerButton):not(.paper-icon-button-light):not(.listItem):not(.guide-date-tab-button):not(.guide-channelHeaderCell):not(.button-link):not(.emby-tab-button):not(.raised):not(.alphaPickerButton):not(.navMenuOption):not(.skip-button) {
 background-color: transparent !important;
 color: #fff !important;
@@ -589,7 +595,7 @@ rgba(255, 255, 255, 0) 0%,
 rgba(255, 255, 255, 0.12) 50%,
 rgba(255, 255, 255, 0) 100%
 );
-animation: shimmer 8s infinite;
+animation: shimmer 8s 2 forwards;
 z-index: 1;
 pointer-events: none;
 }
@@ -3986,7 +3992,7 @@ border-color: var(--activeColor);
 .skinHeader.focuscontainer-x.skinHeader-withBackground.skinHeader-blurred.semiTransparent.noHeaderRight {
 display: none;
 }
-:root:has(.skinHeader.noHeaderRight) .MuiAppBar-root {
+#reactRoot > div:has(> .skinHeader.noHeaderRight) ~ .MuiBox-root > .MuiAppBar-root {
 display: none;
 }
 #loginPage {
@@ -4487,7 +4493,7 @@ font-weight: 600 !important;
 .libraryPage:not(.noSecondaryNavPage) {
 padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
 }
-:root:has(.MuiAppBar-root) .libraryPage:not(.noSecondaryNavPage):not(.homePage) {
+:root .MuiAppBar-root ~ main .libraryPage:not(.noSecondaryNavPage):not(.homePage) {
 padding-top: 1em !important;
 }
 #userProfilePage .readOnlyContent {
