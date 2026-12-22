@@ -13,6 +13,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.0: More of the banner image on TV
+
+- TV, Editor's Choice banner (hero style): the image stays fully visible further down; it now starts fading at 55% of its height instead of 40%.
+- TV, home page with this banner: the page's background image is no longer visible, neither through the banner nor behind the rows.
+- TV: the title of the first row ("My Media") now appears in front of the banner image.
+
+---
+
 #### v1.5.23: Easier to read, clearer selection
 
 - TV: year, duration and age rating on detail pages are now the same size as the rest of the text.
@@ -729,6 +737,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.0 : Une bannière mieux visible sur TV
+
+- TV, bannière Editor's Choice (mode héros) : l'image reste entière plus bas ; son fondu commence à 55 % de la hauteur au lieu de 40 %.
+- TV, accueil avec cette bannière : l'image de fond de la page ne se voit plus, ni à travers la bannière ni derrière les rangées.
+- TV : le titre de la première rangée (« Mes médias ») passe maintenant devant l'image de la bannière.
 
 ---
 

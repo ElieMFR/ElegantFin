@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.23 */
+/* ElegantFin Cinema Edition v1.6.0 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.23";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.0";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -6566,6 +6566,26 @@ html:lang(fr) .visualLoginForm::before {
     .layout-tv .editorsChoiceHeroMode .editorsChoiceItemBanner .editorsChoiceBackdrop {
         top: calc(120px - (var(--appBarHeight) * 2 + 0.5em)) !important;
     }
+}
+
+/* TV, bannière Editor's Choice : fondu long (l'image reste pleine jusqu'à 55 %, contre
+   40 % pour le masque du plugin). La colonne de l'accueil prend un fond uni : sans lui, l'image
+   de fond de page se voit à travers le bas de la bannière ; posé sur la seule bannière, il
+   laisse une limite nette au-dessus des rangées. ⚠️ Pas de `:has()` pour masquer cette image :
+   environ 100 ms à chaque entrée ou sortie de l'accueil (mesuré sur Freebox Pop). */
+.layout-tv .editorsChoiceHeroMode .homeSectionsContainer.editorsChoiceAdded {
+    background: var(--darkerGradientPoint) !important;
+}
+
+.layout-tv .editorsChoiceHeroMode .editorsChoiceItemBanner .editorsChoiceBackdrop {
+    -webkit-mask-image: linear-gradient(#000 55%, transparent) !important;
+    mask-image: linear-gradient(#000 55%, transparent) !important;
+}
+
+/* La bannière, positionnée, se peint par-dessus le titre de la première rangée. */
+.layout-tv .editorsChoiceHeroMode .editorsChoiceContainer ~ .verticalSection {
+    position: relative;
+    z-index: 1;
 }
 
 @media (max-width: 75em) {
