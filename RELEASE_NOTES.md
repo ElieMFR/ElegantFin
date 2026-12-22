@@ -1,4 +1,4 @@
-# ElegantFin Cinema Edition — release notes
+# ElegantFin Cinema Edition: release notes
 
 ## [English](#english) | [Francais](#francais)
 
@@ -7,7 +7,7 @@
 <a name="english"></a>
 ## English
 
-### Cinema Edition — cinematic modules on top of ElegantFin
+### Cinema Edition: cinematic modules on top of ElegantFin
 
 This release transforms the ElegantFin theme into a professional, premium streaming experience while keeping full compatibility with desktop, mobile, and TV platforms.
 
@@ -28,7 +28,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 #### v1.5.20: Faster on Android TV
 
-- TV: a forced recalculation of the home page styles is about 20 times faster (0.65 s down to 0.03 s, measured on a Philips Android TV). This measures a forced recalculation, not the opening of the page, which v1.5.21 improves. No visible change on the desktop pages checked.
+- TV: a forced style recalculation of the home page is about 20 times faster (0.65 s to 0.03 s on a Philips Android TV). No visible change on the desktop pages checked.
 
 ---
 
@@ -712,7 +712,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 <a name="francais"></a>
 ## Francais
 
-### Edition Cinema — modules cinematiques par-dessus ElegantFin
+### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
 
@@ -727,13 +727,13 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 
 #### v1.5.21 : Accueil plus rapide sur TV Android
 
-- TV : l'ouverture de l'accueil demande environ 23 % de temps de calcul de styles en moins (de 5,3 s à 4,1 s en moyenne de 4 passages, mesuré sur une TV Android Philips, page chargée sans cache). Aucun changement visible sur les pages PC et téléphone contrôlées.
+- TV : l'ouverture de l'accueil demande environ 23 % de calcul de styles en moins (5,3 s à 4,1 s sur une TV Android Philips). Aucun changement visible sur PC et téléphone.
 
 ---
 
 #### v1.5.20 : Plus fluide sur TV Android
 
-- TV : un recalcul forcé des styles de l'accueil est environ 20 fois plus rapide (de 0,65 s à 0,03 s, mesuré sur une TV Android Philips) . Cette mesure porte sur un recalcul forcé, pas sur l'ouverture de la page, améliorée en v1.5.21. Aucun changement visible sur les pages PC contrôlées.
+- TV : un recalcul forcé des styles de l'accueil est environ 20 fois plus rapide (0,65 s à 0,03 s sur une TV Android Philips). Aucun changement visible sur les pages PC.
 
 ---
 
