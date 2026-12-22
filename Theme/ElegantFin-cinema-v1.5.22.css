@@ -7369,6 +7369,11 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     font-size: 1em !important;
 }
 
+/* « Se terminera à » n'a pas de cadre : la rangée aligne par le bas, on le centre sur les étiquettes agrandies. */
+.layout-tv .itemMiscInfo .mediaInfoItem.endsAt {
+    align-self: center;
+}
+
 /* ============================================================
    v1.2.61 — PORTAGE UPSTREAM (fixes additifs)
    ============================================================ */

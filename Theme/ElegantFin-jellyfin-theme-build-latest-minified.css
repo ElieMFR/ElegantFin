@@ -5046,6 +5046,9 @@ animation: none !important;
 .layout-tv .itemMiscInfo .mediaInfoOfficialRating {
 font-size: 1em !important;
 }
+.layout-tv .itemMiscInfo .mediaInfoItem.endsAt {
+align-self: center;
+}
 .userPreferencesPage .button-submit {
 position: sticky !important;
 bottom: 1em;

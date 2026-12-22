@@ -9,22 +9,22 @@ sinon on en corrige une pendant qu'une autre, ailleurs, continue de gagner.
 C'est exactement ce qui a produit la régression v1.2.88 sur le bouton skip,
 dont les huit règles s'étalaient sur 3 700 lignes.
 
-Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
+Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7870 lignes.
 
 | Composant | Règles | Zones | Lignes |
 |---|---:|---:|---|
 | `card` | 38 | 15 | 387–475, 703, 813, 1477–1497, 2027–2060, 2087–2091, 2328–2346, 2382, 6672, 6702–6712, 6848, 6924–6943, 7021–7040, 7079–7086, 7243 |
-| `cardScalable` | 31 | 15 | 387, 417, 463–475, 763–803, 829–868, 2346, 3413, 3535, 3609, 5757, 6686–6712, 6785, 6924, 7048–7086, 7657 |
+| `cardScalable` | 31 | 15 | 387, 417, 463–475, 763–803, 829–868, 2346, 3413, 3535, 3609, 5757, 6686–6712, 6785, 6924, 7048–7086, 7662 |
 | `cardImageContainer` | 21 | 13 | 398, 458, 781, 809–838, 868, 926–950, 5906–5910, 5990, 6678, 6785, 6822, 6924–6943, 7070 |
 | `material-icons` | 17 | 12 | 324–343, 1654, 1747, 1800, 3370, 3609–3615, 3738, 3886, 4371, 4913, 4943–4962, 5581 |
 | `js` | 12 | 11 | 285–297, 1597, 1663, 2179, 2741, 3174, 3518, 5581, 6547, 6867, 7096 |
-| `skinHeader` | 20 | 10 | 260, 1597, 3868–3882, 4213–4251, 5765–5769, 6231–6239, 6305–6337, 6769, 6899, 7597 |
-| `itemDetailPage` | 22 | 9 | 1530, 1663–1685, 1909–1983, 2012–2016, 2108, 2395, 4496, 4787, 7486–7537 |
+| `skinHeader` | 20 | 10 | 260, 1597, 3868–3882, 4213–4251, 5765–5769, 6231–6239, 6305–6337, 6769, 6899, 7602 |
+| `itemDetailPage` | 22 | 9 | 1530, 1663–1685, 1909–1983, 2012–2016, 2108, 2395, 4496, 4787, 7491–7542 |
 | `emby-button` | 13 | 9 | 579–628, 3142–3149, 3557, 3590, 3696, 3763, 4397, 5096, 5148 |
-| `nameContainer` | 29 | 8 | 640, 2115–2138, 2179, 2218–2265, 2302, 2333–2337, 5341–5394, 7486–7537 |
-| `subtitle` | 19 | 8 | 1909–1919, 2012–2016, 2120, 2179, 2274–2284, 2395, 5402–5435, 7486–7537 |
+| `nameContainer` | 29 | 8 | 640, 2115–2138, 2179, 2218–2265, 2302, 2333–2337, 5341–5394, 7491–7542 |
+| `subtitle` | 19 | 8 | 1909–1919, 2012–2016, 2120, 2179, 2274–2284, 2395, 5402–5435, 7491–7542 |
 | `backdropCard` | 12 | 8 | 913–919, 1044, 1909–1919, 2039, 2108, 2337–2346, 2373, 2680 |
-| `parentName` | 25 | 7 | 640, 2120–2138, 2179, 2218–2265, 5347–5394, 5463, 7486–7537 |
+| `parentName` | 25 | 7 | 640, 2120–2138, 2179, 2218–2265, 5347–5394, 5463, 7491–7542 |
 | `card-hoverable` | 22 | 7 | 475, 829–919, 5910, 6696, 6822–6857, 6924, 7304 |
 | `loginPage` | 21 | 7 | 3689–3706, 5769–5795, 5832–5851, 5885–5910, 6719, 6765, 7059–7086 |
 | `detailPageWrapperContainer` | 17 | 7 | 640, 1508–1518, 1947, 2096–2138, 2179, 2218–2265, 2333 |
@@ -33,10 +33,10 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `nowPlayingBar` | 7 | 7 | 285, 2941, 6042, 6735, 6816, 6885, 7248 |
 | `detailLogo` | 20 | 6 | 640, 1936–2016, 2108–2138, 2179, 2218–2265, 2333 |
 | `listItem` | 18 | 6 | 269, 596, 2350, 4291–4317, 4348–4388, 7281–7298 |
-| `emby-tab-button` | 11 | 6 | 596, 650–659, 1030, 6378–6389, 6439–6456, 7609 |
+| `emby-tab-button` | 11 | 6 | 596, 650–659, 1030, 6378–6389, 6439–6456, 7614 |
 | `paper-icon-button-light` | 11 | 6 | 543–596, 1654, 1747, 3310–3330, 5096, 5232 |
 | `sectionTabs` | 10 | 6 | 1030, 1716, 4251, 6211–6216, 6395, 6439–6461 |
-| `person` | 8 | 6 | 1909–1932, 2108, 2337, 2382–2391, 3832, 7481 |
+| `person` | 8 | 6 | 1909–1932, 2108, 2337, 2382–2391, 3832, 7486 |
 | `mainDrawer` | 7 | 6 | 2906, 3896, 4226, 6719–6735, 6953, 6992 |
 | `sectionTitle` | 7 | 6 | 1658, 1726–1733, 4109, 4864, 4891, 5827 |
 | `btnPlay` | 18 | 5 | 484–504, 543–596, 3619–3668, 3715–3738, 5096 |
@@ -47,27 +47,27 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `headerTop` | 8 | 5 | 2016, 4213–4226, 6206, 6297–6314, 6348–6352 |
 | `semiTransparent` | 7 | 5 | 1593, 3868–3882, 5765, 6199–6220, 6256 |
 | `portraitCard` | 6 | 5 | 1044, 1128, 1838–1843, 2087, 2680 |
-| `raised` | 6 | 5 | 596, 669–680, 3557, 3590, 7827 |
+| `raised` | 6 | 5 | 596, 669–680, 3557, 3590, 7832 |
 | `skinHeader-withBackground` | 5 | 5 | 1593, 3868, 5765, 6183, 6220 |
 | `detailImageContainer` | 20 | 4 | 1909–1932, 2027–2108, 2324–2346, 2373–2391 |
 | `detailButton` | 14 | 4 | 543–596, 3600–3668, 3738, 5096 |
 | `backdropImage` | 10 | 4 | 2465–2493, 2520–2524, 6665, 6785–6793 |
 | `sectionTitleTextButton` | 10 | 4 | 409, 4847–4855, 4901–4913, 4943–4962 |
-| `button-link` | 9 | 4 | 596–628, 2892–2901, 2961–2971, 7449 |
-| `button-submit` | 9 | 4 | 3689–3706, 3793, 5885–5899, 7372–7387 |
+| `button-link` | 9 | 4 | 596–628, 2892–2901, 2961–2971, 7454 |
+| `button-submit` | 9 | 4 | 3689–3706, 3793, 5885–5899, 7377–7392 |
 | `emby-scroller` | 9 | 4 | 1663, 1696–1702, 6996–7040, 7231–7243 |
 | `skip-button` | 9 | 4 | 596, 3669, 5072–5106, 5132–5150 |
-| `cardText-first` | 8 | 4 | 873, 3376–3402, 5971, 7542–7561 |
-| `detailRibbon` | 8 | 4 | 1555–1579, 1753, 1838–1850, 7481 |
-| `mediaInfoItem` | 7 | 4 | 1757–1800, 4380, 6867, 7367 |
+| `cardText-first` | 8 | 4 | 873, 3376–3402, 5971, 7547–7566 |
+| `detailRibbon` | 8 | 4 | 1555–1579, 1753, 1838–1850, 7486 |
+| `mediaInfoItem` | 8 | 4 | 1757–1800, 4380, 6867, 7367–7373 |
 | `visualCardBox` | 7 | 4 | 387, 790–803, 829–834, 955 |
 | `cardText-secondary` | 6 | 4 | 269, 873, 3402–3406, 6840–6848 |
 | `skinHeader-blurred` | 6 | 4 | 5765, 6199–6206, 6899, 7248–7267 |
 | `squareCard` | 6 | 4 | 813, 2337, 2373–2391, 5856–5860 |
-| `cardText` | 5 | 4 | 873–883, 3402, 7075, 7542 |
+| `cardText` | 5 | 4 | 873–883, 3402, 7075, 7547 |
 | `emby-scroller-container` | 5 | 4 | 1658–1663, 1696, 2553, 6778 |
+| `endsAt` | 5 | 4 | 1778, 4380, 6867, 7367–7373 |
 | `appfooter` | 4 | 4 | 285, 2623, 6805, 7248 |
-| `endsAt` | 4 | 4 | 1778, 4380, 6867, 7367 |
 | `itemsContainer` | 4 | 4 | 703, 1685, 1720, 4787 |
 | `mediaInfoOfficialRating` | 4 | 4 | 1778, 4380, 6867, 7367 |
 | `itemName` | 10 | 3 | 640, 5347–5394, 5481–5498 |
@@ -85,7 +85,7 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `scrollX` | 6 | 3 | 369, 1663, 1696–1716 |
 | `actionSheetMenuItem` | 5 | 3 | 4291–4302, 4348, 6750 |
 | `detailPagePrimaryContent` | 5 | 3 | 1568–1584, 2289, 6907 |
-| `editorsChoiceHeroMode` | 5 | 3 | 6547, 7657–7673, 7702 |
+| `editorsChoiceHeroMode` | 5 | 3 | 6547, 7662–7678, 7707 |
 | `emby-tab-button-active` | 5 | 3 | 1030, 3774, 6447–6461 |
 | `noHomeButtonHeader` | 5 | 3 | 1597, 6231, 6378–6389 |
 | `overflowBackdropCard` | 5 | 3 | 913–919, 3380, 5966–5971 |
@@ -111,7 +111,7 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `readOnlyContent` | 3 | 3 | 3840, 5845, 6487 |
 | `sectionTitle-cards` | 3 | 3 | 1658, 4864, 4950 |
 | `sectionTitleContainer` | 3 | 3 | 1685, 1743, 4710 |
-| `splide` | 3 | 3 | 6547, 7617, 7657 |
+| `splide` | 3 | 3 | 6547, 7622, 7662 |
 | `tsx` | 3 | 3 | 1044, 4213, 4255 |
 | `itemExternalLinks` | 13 | 2 | 2954–3029, 3174 |
 | `checkboxOutline` | 12 | 2 | 3347–3388, 3419–3472 |
@@ -141,7 +141,7 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `visualLoginForm` | 5 | 2 | 5827–5871, 5916 |
 | `withSectionTabs` | 5 | 2 | 2507–2524, 6206 |
 | `alphaPickerButton` | 4 | 2 | 596, 4725–4737 |
-| `editorsChoiceHeight-500` | 4 | 2 | 7657–7673, 7702 |
+| `editorsChoiceHeight-500` | 4 | 2 | 7662–7678, 7707 |
 | `emby-input` | 4 | 2 | 5246–5256, 5282–5300 |
 | `guideProgramName` | 4 | 2 | 5522–5533, 5576–5581 |
 | `mediaSourceIndicator` | 4 | 2 | 722–742, 7315 |
@@ -153,12 +153,13 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `castCollapsible` | 3 | 2 | 781, 3388–3397 |
 | `chevron_right` | 3 | 2 | 4913, 4943–4962 |
 | `detailPageSecondaryContainer` | 3 | 2 | 1563–1588, 1675 |
-| `emby-scrollbuttons` | 3 | 2 | 1738–1743, 7634 |
-| `emby-scrollbuttons-button` | 3 | 2 | 1747, 7641–7648 |
+| `emby-scrollbuttons` | 3 | 2 | 1738–1743, 7639 |
+| `emby-scrollbuttons-button` | 3 | 2 | 1747, 7646–7653 |
 | `guestCastContent` | 3 | 2 | 781, 3388–3397 |
 | `guide-channelHeaderCell` | 3 | 2 | 596, 5547–5563 |
 | `guide-date-tab-button` | 3 | 2 | 596, 3774–3782 |
 | `headerUserButton` | 3 | 2 | 518–531, 4799 |
+| `itemMiscInfo` | 3 | 2 | 3184, 7367–7373 |
 | `listItemIcon` | 3 | 2 | 3828–3832, 4487 |
 | `noHeaderRight` | 3 | 2 | 1597, 5765–5769 |
 | `overview` | 3 | 2 | 3162–3166, 4588 |
@@ -171,16 +172,15 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `collapseContent` | 2 | 2 | 3299, 3798 |
 | `collectionItemsContainer` | 2 | 2 | 1685, 4714 |
 | `content-primary` | 2 | 2 | 4781, 4830 |
-| `editorsChoiceContainer` | 2 | 2 | 6547, 7568 |
+| `editorsChoiceContainer` | 2 | 2 | 6547, 7573 |
 | `editorsChoiceItemBanner` | 2 | 2 | 6547, 7267 |
-| `editorsChoiceItemLogo` | 2 | 2 | 7586, 7673 |
-| `editorsChoiceItemOverview` | 2 | 2 | 7568, 7652 |
+| `editorsChoiceItemLogo` | 2 | 2 | 7591, 7678 |
+| `editorsChoiceItemOverview` | 2 | 2 | 7573, 7657 |
 | `formDialogFooter-clear` | 2 | 2 | 3294, 3799 |
 | `guide-programNameCaret` | 2 | 2 | 269, 5529 |
 | `headroom` | 2 | 2 | 6194, 6231 |
 | `indicator` | 2 | 2 | 749, 3495 |
-| `itemMiscInfo` | 2 | 2 | 3184, 7367 |
-| `jellyseerr-card` | 2 | 2 | 7048, 7542 |
+| `jellyseerr-card` | 2 | 2 | 7048, 7547 |
 | `mc-row` | 2 | 2 | 398, 7166 |
 | `navMenuOption-selected` | 2 | 2 | 4492, 6977 |
 | `nowPlayingInfoContainer` | 2 | 2 | 2945, 6016 |
@@ -196,18 +196,18 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `sidebarHeader` | 2 | 2 | 3915, 6983 |
 | `tagline` | 2 | 2 | 2448, 4588 |
 | `upNextDialog-title` | 2 | 2 | 5002, 5036 |
-| `vertical-list` | 2 | 2 | 1720, 7476 |
+| `vertical-list` | 2 | 2 | 1720, 7481 |
 | `vertical-wrap` | 2 | 2 | 718, 1685 |
 | `videoOsdBottom` | 2 | 2 | 2937, 6174 |
 | `videoOsdBottom-maincontrols` | 2 | 2 | 2937, 6174 |
-| `userPreferencesPage` | 12 | 1 | 7372–7456 |
-| `xfusionEpisodes` | 10 | 1 | 7802–7855 |
+| `userPreferencesPage` | 12 | 1 | 7377–7461 |
+| `xfusionEpisodes` | 10 | 1 | 7807–7860 |
 | `cardOverlayButton-br` | 8 | 1 | 967–1055 |
 | `checkboxContainer` | 7 | 1 | 3376–3413 |
 | `streaming-lookup-container` | 6 | 1 | 3036–3078 |
 | `trackSelectionFieldContainer` | 6 | 1 | 4551–4574 |
-| `xfSeason` | 6 | 1 | 7802–7827 |
-| `editorsChoiceScrollButtonsContainer` | 5 | 1 | 7617–7648 |
+| `xfSeason` | 6 | 1 | 7807–7832 |
+| `editorsChoiceScrollButtonsContainer` | 5 | 1 | 7622–7653 |
 | `emby-select-withcolor` | 5 | 1 | 5246–5308 |
 | `innerCardFooter` | 5 | 1 | 3189–3218 |
 | `itemProgressBar` | 5 | 1 | 2657–2680 |
@@ -215,7 +215,7 @@ Source indexée : `ElegantFin-cinema-v1.5.22.css` — 7865 lignes.
 | `endTimeText` | 4 | 1 | 5928–5956 |
 | `overview-controls` | 4 | 1 | 3162–3174 |
 | `startTimeText` | 4 | 1 | 5928–5950 |
-| `xfEp` | 4 | 1 | 7836–7855 |
+| `xfEp` | 4 | 1 | 7841–7860 |
 | `backgroundProgress` | 3 | 1 | 2668–2680 |
 | `button-flat` | 3 | 1 | 2918–2928 |
 | `cardIndicators` | 3 | 1 | 3480–3490 |
