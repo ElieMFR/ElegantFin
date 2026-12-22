@@ -4799,17 +4799,6 @@ transition: opacity 0.2s ease;
 .layout-desktop .card:has(.playedIndicator):hover .cardImageContainer::after {
 opacity: 0.15;
 }
-.listItem[data-type="Episode"] .listItemImage:has(.playedIndicator)::after {
-content: "";
-position: absolute;
-top: 0;
-right: 0;
-bottom: 0;
-left: 0;
-background: rgba(0, 0, 0, 0.35);
-border-radius: inherit;
-pointer-events: none;
-}
 html:lang(fr) .unairedIndicator,
 html:lang(fr) .missingIndicator {
 font-size: 0 !important;

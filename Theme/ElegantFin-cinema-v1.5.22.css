@@ -6944,19 +6944,6 @@ html:lang(fr) .visualLoginForm::before {
     opacity: 0.15;
 }
 
-/* Liste d'épisodes : vus voilés comme les affiches. */
-.listItem[data-type="Episode"] .listItemImage:has(.playedIndicator)::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background: rgba(0, 0, 0, 0.35);
-    border-radius: inherit;
-    pointer-events: none;
-}
-
 /* Jellyfin écrit « Unaired » et « Missing » en anglais en dur : traduits en français ; « À venir » en gris, pas en rouge. */
 html:lang(fr) .unairedIndicator,
 html:lang(fr) .missingIndicator {
