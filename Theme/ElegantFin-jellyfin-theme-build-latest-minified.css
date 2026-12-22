@@ -4799,6 +4799,45 @@ transition: opacity 0.2s ease;
 .layout-desktop .card:has(.playedIndicator):hover .cardImageContainer::after {
 opacity: 0.15;
 }
+.listItem[data-type="Episode"] .listItemImage:has(.playedIndicator)::after {
+content: "";
+position: absolute;
+top: 0;
+right: 0;
+bottom: 0;
+left: 0;
+background: rgba(0, 0, 0, 0.35);
+border-radius: inherit;
+pointer-events: none;
+}
+.listItem[data-type="Episode"][data-positionticks]:not(:focus) {
+background-color: rgba(119, 91, 244, 0.16);
+box-shadow: inset 4px 0 0 var(--activeColor);
+}
+html:lang(fr) .unairedIndicator,
+html:lang(fr) .missingIndicator {
+font-size: 0 !important;
+padding: 0 !important;
+}
+html:lang(fr) .unairedIndicator::after,
+html:lang(fr) .missingIndicator::after {
+display: inline-block;
+padding: 0.25em 0.6em;
+font-size: 0.75rem;
+}
+html:lang(fr) .unairedIndicator::after {
+content: "À venir";
+}
+html:lang(fr) .missingIndicator::after {
+content: "Manquant";
+}
+.unairedIndicator {
+background: #4b5563 !important;
+}
+.osdPositionText,
+.osdDurationText {
+font-variant-numeric: tabular-nums;
+}
 .playedIndicator {
 z-index: 2;
 }
@@ -5048,6 +5087,26 @@ font-size: 1em !important;
 }
 .layout-tv .itemMiscInfo .mediaInfoItem.endsAt {
 align-self: center;
+}
+.layout-tv .mainDetailButtons .detailButton:not(.btnPlay) {
+position: relative;
+overflow: visible !important;
+}
+.layout-tv .mainDetailButtons .detailButton:not(.btnPlay):focus::after {
+content: attr(title);
+position: absolute;
+top: calc(100% + 0.3em);
+left: 50%;
+transform: translateX(-50%);
+z-index: 20;
+white-space: nowrap;
+font-size: 0.85em;
+font-weight: 600;
+padding: 0.2em 0.7em;
+border-radius: 0.4em;
+background: #111827;
+border: 1px solid #374151;
+color: #fff;
 }
 .userPreferencesPage .button-submit {
 position: sticky !important;
