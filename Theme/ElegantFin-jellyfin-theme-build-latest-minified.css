@@ -1781,6 +1781,11 @@ transition: none !important;
 transform-origin: bottom center;
 animation: detailBackdropIn 0.7s var(--ease-smooth) forwards !important;
 }
+@media (prefers-reduced-motion: reduce) {
+.backdropImageFadeIn {
+animation: none !important;
+}
+}
 @keyframes detailBackdropIn {
 from {
 transform: scale(1.03) translateY(-1%);
@@ -2165,10 +2170,11 @@ margin-top: 0.25em;
 margin-bottom: 0.25em;
 }
 .layout-desktop .detail-clamp-text {
--webkit-line-clamp: 2;
-line-clamp: 2;
+-webkit-line-clamp: 4;
+line-clamp: 4;
 font-size: 0.95em;
-color: var(--dimTextColor);
+font-weight: 425;
+color: var(--textColor);
 }
 .layout-mobile .detail-clamp-text {
 -webkit-line-clamp: 4;
@@ -2590,6 +2596,12 @@ outline-offset: 3px !important;
 box-shadow: none !important;
 color: #fff !important;
 }
+.layout-tv #loginPage .button-submit:focus {
+outline: 4px solid #fff !important;
+outline-offset: 3px !important;
+box-shadow: none !important;
+color: #fff !important;
+}
 .btnPlay:not(.formDialogFooterItem):after {
 content: attr(title);
 padding: 0 1ch;
@@ -2779,6 +2791,9 @@ border-radius: var(--smallRadius);
 background-color: var(--activeColor) !important;
 color: #fff !important;
 border-radius: var(--largeRadius);
+}
+.MuiAppBar-root > .MuiToolbar-root:not(:first-child) .MuiButton-textPrimary {
+color: var(--jf-palette-primary-light) !important;
 }
 .MuiButtonGroup-groupedContainedPrimary:not(:last-of-type) {
 border-color: rgba(17, 24, 39, 0.2) !important;
@@ -3410,6 +3425,11 @@ transform: translateX(0);
 .sectionTitleTextButton > .material-icons.chevron_right {
 transition: none !important;
 }
+}
+.layout-mobile .sectionTitleTextButton > .material-icons.chevron_right {
+max-width: 1.5em;
+opacity: 1;
+transform: none;
 }
 .layout-mobile :not(.sectionTitleContainer-cards) > .sectionTitle-cards {
 margin: 0.75em 0 -0.75em 0;
@@ -5021,6 +5041,10 @@ background-color: rgb(69, 69, 69) !important;
 }
 .layout-tv .backdropImageFadeIn {
 animation: none !important;
+}
+.layout-tv .itemMiscInfo .mediaInfoItem:not(.endsAt),
+.layout-tv .itemMiscInfo .mediaInfoOfficialRating {
+font-size: 1em !important;
 }
 .userPreferencesPage .button-submit {
 position: sticky !important;

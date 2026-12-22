@@ -2602,6 +2602,13 @@ html,
     animation: detailBackdropIn 0.7s var(--ease-smooth) forwards !important;
 }
 
+/* Mouvement réduit : à redire APRÈS la règle ci-dessus, qui écrase le `none` du bloc précédent. */
+@media (prefers-reduced-motion: reduce) {
+    .backdropImageFadeIn {
+        animation: none !important;
+    }
+}
+
 @keyframes detailBackdropIn {
     from {
         transform: scale(1.03) translateY(-1%);
@@ -3114,10 +3121,11 @@ progress + span {
 }
 
 .layout-desktop .detail-clamp-text {
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
     font-size: 0.95em;
-    color: var(--dimTextColor);
+    font-weight: 425;
+    color: var(--textColor);
 }
 
 .layout-mobile .detail-clamp-text {
@@ -3695,6 +3703,15 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
     color: #fff !important;
 }
 
+/* Tizen avant Chromium 86 rejette `:focus-visible` : même contour avec `:focus`. Règle SÉPARÉE,
+   ne pas grouper avec la précédente (le sélecteur inconnu annulerait les deux). */
+.layout-tv #loginPage .button-submit:focus {
+    outline: 4px solid #fff !important;
+    outline-offset: 3px !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
 .btnPlay:not(.formDialogFooterItem):after {
     content: attr(title);
     padding: 0 1ch;
@@ -3970,6 +3987,11 @@ div[data-role="controlgroup"] a.ui-btn-active {
     background-color: var(--activeColor) !important;
     color: #fff !important;
     border-radius: var(--largeRadius);
+}
+
+/* « Réinitialiser les filtres » (2e rangée) : violet éclairci, l'accent plein ne fait que 3,7:1 sur la barre. */
+.MuiAppBar-root > .MuiToolbar-root:not(:first-child) .MuiButton-textPrimary {
+    color: var(--jf-palette-primary-light) !important;
 }
 
 /* Séparateur entre « Tout lire » et « Lecture aléatoire » : MUI le peint avec le
@@ -4915,6 +4937,13 @@ div[data-role="controlgroup"] a.ui-btn-active {
     .sectionTitleTextButton > .material-icons.chevron_right {
         transition: none !important;
     }
+}
+
+/* Téléphone : pas de survol, la flèche « voir tout » reste visible. */
+.layout-mobile .sectionTitleTextButton > .material-icons.chevron_right {
+    max-width: 1.5em;
+    opacity: 1;
+    transform: none;
 }
 
 /* this is needed for alignment of non-clickable section headings on phones */
@@ -7332,6 +7361,12 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
    Aucune conséquence de mise en page : seul le fondu disparaît. */
 .layout-tv .backdropImageFadeIn {
     animation: none !important;
+}
+
+/* TV, fiche : année, durée, classification à la taille du texte (20 px), lisibles à 3 m. */
+.layout-tv .itemMiscInfo .mediaInfoItem:not(.endsAt),
+.layout-tv .itemMiscInfo .mediaInfoOfficialRating {
+    font-size: 1em !important;
 }
 
 /* ============================================================
