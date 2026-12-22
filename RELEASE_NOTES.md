@@ -15,7 +15,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 #### v1.6.1: The background image is back, softly
 
-- TV, home page with the Editor's Choice banner (hero style): the page's background image shows again behind the rows, strongly darkened; it still does not show through the banner.
+- TV, home page with the Editor's Choice banner (hero style): the page's background image shows again behind the rows, strongly darkened. It still does not show through the banner.
 
 ---
 
@@ -748,7 +748,7 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 
 #### v1.6.1 : L'image de fond revient, en sourdine
 
-- TV, accueil avec la bannière Editor's Choice (mode héros) : l'image de fond de la page réapparaît derrière les rangées, très assombrie ; elle ne se voit toujours pas à travers la bannière.
+- TV, accueil avec la bannière Editor's Choice (mode héros) : l'image de fond de la page réapparaît derrière les rangées, très assombrie. Elle ne se voit toujours pas à travers la bannière.
 
 ---
 
