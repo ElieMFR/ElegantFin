@@ -593,16 +593,6 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
     color: var(--uiAccentColor);
 }
 
-/* TV : anneau blanc autour du bouton rond choisi à la télécommande (le violet seul
-   ne se distinguait pas d'un bouton coché). */
-.layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles {
-    /* le trait du rond déborde de sa boîte : un écart sombre avant l'anneau. */
-    box-shadow:
-        0 0 0 0.2em var(--darkerGradientPoint),
-        0 0 0 0.36em #fff,
-        0 0 0.8em 0.36em rgba(255, 255, 255, 0.35);
-}
-
 /* Focus onglets et boutons génériques : contour blanc + lueur, fond transparent.
    ⚠️ Tout élément à fill blanc + texte sombre au focus DOIT figurer dans ce :not(...),
    sinon texte sombre sur fond transparent, illisible sur la vidéo : listItem,
@@ -946,8 +936,7 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
         rgba(255, 255, 255, 0.12) 50%,
         rgba(255, 255, 255, 0) 100%
     );
-    /* Deux passages puis arrêt ; `forwards` laisse le reflet hors de l'affiche. */
-    animation: shimmer 8s 2 forwards;
+    animation: shimmer 8s infinite;
     z-index: 1;
     pointer-events: none;
 }
