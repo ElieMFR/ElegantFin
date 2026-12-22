@@ -6944,7 +6944,7 @@ html:lang(fr) .visualLoginForm::before {
     opacity: 0.15;
 }
 
-/* Liste d'épisodes : vus voilés comme les affiches, épisode commencé teinté (le focus reste prioritaire). */
+/* Liste d'épisodes : vus voilés comme les affiches, barre de progression violette sur l'épisode commencé. */
 .listItem[data-type="Episode"] .listItemImage:has(.playedIndicator)::after {
     content: "";
     position: absolute;
@@ -6957,9 +6957,8 @@ html:lang(fr) .visualLoginForm::before {
     pointer-events: none;
 }
 
-.listItem[data-type="Episode"][data-positionticks]:not(:focus) {
-    background-color: rgba(119, 91, 244, 0.16);
-    box-shadow: inset 4px 0 0 var(--activeColor);
+.listItem[data-type="Episode"] .itemProgressBarForeground {
+    background: var(--activeColor) !important;
 }
 
 /* Jellyfin écrit « Unaired » et « Missing » en anglais en dur : traduits en français ; « À venir » en gris, pas en rouge. */
