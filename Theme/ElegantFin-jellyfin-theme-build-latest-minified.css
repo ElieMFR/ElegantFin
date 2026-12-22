@@ -2575,9 +2575,6 @@ outline: 2px solid rgba(255, 255, 255, 0.95) !important;
 outline-offset: 3px;
 box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
-.btnPlay.detailButton:focus-visible {
-box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
-}
 :root:not(.layout-tv) .skip-button:focus-visible {
 outline: none !important;
 background-color: #fff !important;
@@ -2639,15 +2636,6 @@ padding: 0 1.25em;
 font-size: unset;
 margin: 0;
 }
-}
-.localnav > .emby-button {
-background: var(--lighterGradientPoint) !important;
-color: #fff;
-padding: 0.8em 0.8em;
-}
-div[data-role="controlgroup"] a.ui-btn-active {
-background: var(--selectorBackgroundColor) !important;
-color: #fff !important;
 }
 .guide-date-tab-button.emby-tab-button-active {
 background-color: var(--activeColor) !important;
@@ -3348,9 +3336,6 @@ width: 1.5em;
 height: 1.5em;
 border: var(--defaultBorder);
 }
-.dashboardDocument .content-primary {
-padding-top: 4.25rem;
-}
 .editorNode {
 display: flex;
 align-items: center;
@@ -3927,12 +3912,6 @@ border: var(--defaultBorder);
 background: var(--tableBodyColor);
 border-collapse: separate;
 overflow: hidden;
-}
-.detailTableBodyRow-shaded:nth-child(odd) {
-background: var(--darkerGradientPointAlpha) !important;
-}
-.detailTableBodyRow-shaded:nth-child(even) {
-background: var(--lighterGradientPointAlpha) !important;
 }
 .MuiPopover-paper,
 .MuiMenu-paper {

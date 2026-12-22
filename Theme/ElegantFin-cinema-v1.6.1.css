@@ -3661,10 +3661,6 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
     box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
 
-.btnPlay.detailButton:focus-visible {
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
-}
-
 /* v1.5.7 : RETIRÉ ici `.detailButton:not(.btnPlay):focus-visible { background: rgba(255,255,255,.1)
    !important }` : même spécificité que la règle du focus clavier plus haut (fond blanc, icône
    noire) et placée après elle, elle l'annulait (mesuré : fond à 10 % de blanc sous une
@@ -3758,17 +3754,6 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
         font-size: unset;
         margin: 0;
     }
-}
-
-.localnav > .emby-button {
-    background: var(--lighterGradientPoint) !important;
-    color: #fff;
-    padding: 0.8em 0.8em;
-}
-
-div[data-role="controlgroup"] a.ui-btn-active {
-    background: var(--selectorBackgroundColor) !important;
-    color: #fff !important;
 }
 
 /* v1.2.48 : onglets date du Guide — actif = violet (accent), focus = blanc plein
@@ -4827,10 +4812,6 @@ div[data-role="controlgroup"] a.ui-btn-active {
     border: var(--defaultBorder);
 }
 
-.dashboardDocument .content-primary {
-    padding-top: 4.25rem;
-}
-
 .editorNode {
     display: flex;
     align-items: center;
@@ -5634,18 +5615,6 @@ table:not(.MuiTable-root.MuiTable-stickyHeader) {
     background: var(--tableBodyColor);
     border-collapse: separate;
     overflow: hidden;
-}
-
-/* v1.2.87 : les sélecteurs #serverActivityPage (journal d'activité) ont été
-   retirés d'ici — c'est une page du TABLEAU DE BORD, où Jellyfin n'injecte pas
-   le Custom CSS (vérifié en 10.11 et en 12.0) : ils n'ont jamais rien stylé.
-   Les sélecteurs .detailTableBodyRow-shaded, eux, sont bien actifs et restent. */
-.detailTableBodyRow-shaded:nth-child(odd) {
-    background: var(--darkerGradientPointAlpha) !important;
-}
-
-.detailTableBodyRow-shaded:nth-child(even) {
-    background: var(--lighterGradientPointAlpha) !important;
 }
 
 /* Menus déroulants de la coque moderne : le navy passe de la LISTE à la SURFACE. Le
