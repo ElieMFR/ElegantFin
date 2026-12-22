@@ -13,6 +13,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.2: Housekeeping
+
+- Internal cleanup: rules with no effect removed and two others simplified. No visible change.
+
+---
+
 #### v1.6.1: The background image is back, softly
 
 - TV, home page with the Editor's Choice banner (hero style): the page's background image shows again behind the rows, strongly darkened. It still does not show through the banner.
@@ -743,6 +749,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.2 : Ménage interne
+
+- Nettoyage du thème : des règles sans effet retirées et deux autres simplifiées. Aucun changement visible.
 
 ---
 
