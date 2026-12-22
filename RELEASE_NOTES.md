@@ -13,6 +13,20 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.23: Easier to read, clearer selection
+
+- TV: year, duration and age rating on detail pages are now the same size as the rest of the text.
+- TV: the name of the selected round button (trailer, watched, favorite…) shows below it.
+- TV, Samsung before 2023: the selected "Sign In" button now has a white outline (checked in a simulation only).
+- Desktop: the summary on detail pages shows up to four lines instead of two, in the normal text color.
+- Desktop and phone: "Reset filters" in libraries is easier to read.
+- Phone: the "view all" arrow next to a row title is always visible.
+- The "Unaired" badge is now gray; in French, "Unaired" and "Missing" read "À venir" and "Manquant".
+- Player: the playback time no longer changes width every second.
+- With reduced motion enabled, the background image of a detail page no longer animates.
+
+---
+
 #### v1.5.22: Faster up and down moves on Android TV
 
 - TV: the other cards of a row now dim at once, without the delayed fade.
@@ -715,6 +729,20 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.23 : Plus lisible, sélection plus claire
+
+- TV : année, durée et classification des fiches ont maintenant la taille du reste du texte.
+- TV : le nom du bouton rond choisi (bande-annonce, vu, favori…) s’affiche dessous.
+- TV Samsung d’avant 2023 : le bouton « Se connecter » choisi a un contour blanc (vérifié en simulation seulement).
+- PC : le résumé des fiches occupe jusqu’à quatre lignes au lieu de deux, dans la couleur normale du texte.
+- PC et téléphone : « Réinitialiser les filtres » est plus lisible dans les bibliothèques.
+- Téléphone : la flèche « voir tout » à côté d’un titre de rangée reste visible.
+- La pastille « Unaired » est maintenant grise ; en français, « Unaired » et « Missing » deviennent « À venir » et « Manquant ».
+- Lecteur : le temps de lecture ne change plus de largeur à chaque seconde.
+- Avec la réduction des animations, l’image de fond d’une fiche ne s’anime plus.
 
 ---
 
