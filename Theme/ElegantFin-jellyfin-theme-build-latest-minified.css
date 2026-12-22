@@ -4810,9 +4810,6 @@ background: rgba(0, 0, 0, 0.35);
 border-radius: inherit;
 pointer-events: none;
 }
-.listItem[data-type="Episode"] .itemProgressBarForeground {
-background: var(--activeColor) !important;
-}
 html:lang(fr) .unairedIndicator,
 html:lang(fr) .missingIndicator {
 font-size: 0 !important;
