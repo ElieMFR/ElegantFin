@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.5.21 */
+/* ElegantFin Cinema Edition v1.5.22 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.21";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.5.22";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -6995,17 +6995,10 @@ html:lang(fr) .visualLoginForm::before {
    (coûteux GPU, banni sur TV par la section perf). Scopé à .emby-scroller → les grilles
    de bibliothèque ne sont PAS touchées. :has() n'existe que sur TV récentes → dégradé
    propre (aucun effet, rien ne casse) sur les anciennes. Aucune couleur ajoutée. */
-/* v1.2.58 — SPOTLIGHT TV RÉACTIVÉ, version différée. Deux différences avec la
-   v1.2.49 qui saccadait : (1) :focus-within (pseudo natif, optimisé) remplace le
-   :has() qui était réévalué à chaque appui ; (2) l'estompage est porté par une
-   transition à délai (350ms) → en défilement rapide les cibles changent avant le
-   délai, rien ne s'anime ; à l'arrêt la rangée s'estompe autour de la carte ciblée.
-   La carte focus reprend son opacité INSTANTANÉMENT (transition: none) — le curseur
-   ne traîne jamais. Scopé .emby-scroller : les grilles de bibliothèque sont intactes. */
-.layout-tv .emby-scroller .card {
-    transition: opacity 0.25s ease 0.35s !important;
-}
-
+/* Spotlight TV : la rangée s'estompe autour de la carte ciblée, par :focus-within (pas
+   :has()). Grisage INSTANTANÉ, sans transition : le fondu retardé coûtait ~33 ms par
+   appui haut/bas sur TV Android (Philips, 118 → 85 ms). Ne pas remettre de transition
+   d'opacité ici. Scopé .emby-scroller : les grilles de bibliothèque sont intactes. */
 .layout-tv .emby-scroller:focus-within .card:focus {
     opacity: 1;
     transition: none !important;

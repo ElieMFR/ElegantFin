@@ -13,6 +13,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.5.22: Faster up and down moves on Android TV
+
+- TV: the other cards of a row now dim at once, without the delayed fade.
+- TV: an up or down press on the home page went from 118 ms to 85 ms on a Philips Android TV (test build). Smaller gain on a Freebox Pop, unclear on a Samsung TV.
+
+---
+
 #### v1.5.21: Faster home page on Android TV
 
 - TV: opening the home page takes about 23% less style calculation time (5.3 s down to 4.1 s, average of 4 runs, measured on a Philips Android TV with the page loaded without cache). No visible change on the desktop and phone pages checked.
@@ -708,6 +715,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema — modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.5.22 : Haut et bas plus rapides sur TV Android
+
+- TV : les autres cartes d’une rangée se grisent maintenant tout de suite, sans le fondu retardé.
+- TV : un appui haut ou bas sur l’accueil passe de 118 ms à 85 ms sur une TV Android Philips (version d’essai). Gain faible sur Freebox Pop, incertain sur Samsung.
 
 ---
 
