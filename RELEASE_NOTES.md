@@ -13,6 +13,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.4: Play button on screen
+
+- Desktop: on film, series, episode and album pages, the Play button is now visible without scrolling.
+- Desktop: on films and series, the title logo now sits on the backdrop image; episode and album pages no longer show the large logo.
+- Desktop and phone: the stray commas between the external link logos are gone.
+
+---
+
 #### v1.6.3: Brighter text, clearer selection
 
 - TV and phone: the summary on detail pages is now brighter.
@@ -762,6 +770,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.4 : Le bouton Lire à l'écran
+
+- Ordinateur : sur les fiches de film, série, épisode et album, le bouton Lire est maintenant visible sans faire défiler.
+- Ordinateur : sur les films et séries, le logo du titre est posé sur l'image de fond ; les fiches d'épisode et d'album n'affichent plus le grand logo.
+- Ordinateur et téléphone : les virgules isolées entre les logos des liens externes ont disparu.
 
 ---
 

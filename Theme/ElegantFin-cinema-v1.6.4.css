@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.3 */
+/* ElegantFin Cinema Edition v1.6.4 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.3";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.4";
 
     /* Base theme colors */
     color-scheme: dark;
