@@ -2114,10 +2114,12 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
 /* PC : « Lire » dans l'écran à l'ouverture. La grande image puis le logo en flux le
    poussaient sous le bas de la fenêtre (mesuré : 942 px sur 768, 1204 sur 1080).
    - épisode (vignette) : pas de logo, le nom de la série est écrit sous la vignette ;
+   - album : pas de logo non plus, l'artiste est écrit sous le titre ;
    - film et série : le logo (12em) remonte sur le bas de l'image.
-   Saison (.subtitle), album, personne : inchangés. Sans image de fond : inchangé aussi,
+   Saison (.subtitle), personne : inchangés. Sans image de fond : inchangé aussi,
    le logo passerait sous l'en-tête. */
-html.layout-desktop #itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo:not(.hide) {
+html.layout-desktop #itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo:not(.hide),
+html.layout-desktop #itemDetailPage:has(.detailImageContainer .album) .detailLogo:not(.hide) {
     display: none !important;
 }
 
@@ -2969,8 +2971,10 @@ progress + span {
 /* v1.2.61 (portage upstream) : sélecteurs relâchés — Jellyfin Enhanced ajoute des
    liens externes (Radarr/Sonarr, Letterboxd) SANS la classe .focuscontainer-x ;
    avec l'ancien sélecteur strict, ces liens restaient bruts/invisibles. */
-.itemExternalLinks {
-    color: transparent;
+/* Virgules entre les liens : une autre règle les repeignait en noir (rgba 0,0,0,0.667),
+   visibles sur le fond bleu nuit. */
+.itemDetailPage .itemExternalLinks {
+    color: transparent !important;
 }
 
 .itemExternalLinks >.button-link {

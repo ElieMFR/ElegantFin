@@ -1437,7 +1437,8 @@ z-index: 1;
 #itemDetailPage:has(.detailImageContainer .person) .detailLogo {
 display: none;
 }
-html.layout-desktop #itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo:not(.hide) {
+html.layout-desktop #itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo:not(.hide),
+html.layout-desktop #itemDetailPage:has(.detailImageContainer .album) .detailLogo:not(.hide) {
 display: none !important;
 }
 html.layout-desktop:has(.backgroundContainer.withBackdrop) #itemDetailPage:not(:has(.subtitle, .musicParentName, .detailImageContainer .backdropCard, .detailImageContainer .album, .detailImageContainer .person)) .detailLogo:not(.hide) {
@@ -2054,8 +2055,8 @@ font-size: 3em;
 display: flex;
 flex-direction: column-reverse;
 }
-.itemExternalLinks {
-color: transparent;
+.itemDetailPage .itemExternalLinks {
+color: transparent !important;
 }
 .itemExternalLinks >.button-link {
 color: var(--textColor);
