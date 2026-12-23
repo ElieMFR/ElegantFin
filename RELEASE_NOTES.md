@@ -13,6 +13,19 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.3: Brighter text, clearer selection
+
+- TV and phone: the summary on detail pages is now brighter.
+- TV: film and series titles on detail pages are less thin.
+- Guide, all screens: programmes on air stand out more.
+- TV: the selected channel or framed card and the selected choice in the sort window stand out more.
+- Desktop, keyboard: the selected A-Z letter and the current library stay visible when they have focus.
+- Phone, music lists: the heart and menu buttons sit side by side and are larger.
+- After Stop, the music bar now slides off the screen instead of freezing and then vanishing.
+- Internal cleanup.
+
+---
+
 #### v1.6.2: Housekeeping
 
 - Internal cleanup: rules with no effect removed and two others simplified. No visible change.
@@ -749,6 +762,19 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.3 : Textes plus clairs, choix plus visible
+
+- TV et téléphone : le résumé des fiches est maintenant plus clair.
+- TV : les titres des fiches de film et de série sont moins fins.
+- Guide, tous les écrans : les émissions en cours ressortent mieux.
+- TV : la chaîne ou la carte encadrée choisie et le choix sélectionné dans la fenêtre de tri ressortent mieux.
+- Ordinateur, clavier : la lettre A-Z choisie et la bibliothèque active restent visibles quand elles ont le focus.
+- Téléphone, listes de musique : les boutons cœur et menu sont côte à côte et plus grands.
+- Après Stop, la barre de musique glisse hors de l'écran au lieu de se figer puis de disparaître.
+- Ménage interne.
 
 ---
 
