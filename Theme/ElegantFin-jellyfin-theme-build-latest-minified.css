@@ -1770,11 +1770,9 @@ transform: none !important;
 }
 .layout-tv .card:focus-visible .cardBox {
 transform: none !important;
-transition: none !important;
 }
 .layout-tv .card:focus .cardBox {
 transform: none !important;
-transition: none !important;
 }
 }
 .backdropImageFadeIn {
@@ -2663,18 +2661,6 @@ backdrop-filter: var(--blurDefault);
 .paperList {
 padding: 0.4em;
 }
-.serverInfo {
-padding: 1em;
-}
-.serverInfo > :nth-child(1n) {
--webkit-flex: 1 0 30%;
-flex: 1 0 30%;
-}
-.serverInfo > :nth-child(2n) {
--webkit-flex: 1 0 50%;
-flex: 1 0 50%;
-text-align: end;
-}
 .listItemIcon:not(.listItemIcon-transparent) {
 background-color: var(--lighterGradientPoint) !important;
 }
@@ -3340,12 +3326,6 @@ border: var(--defaultBorder);
 display: flex;
 align-items: center;
 }
-.metadataSidebarIcon {
-color: #6c7bab;
-}
-.jstree-default .jstree-wholerow-clicked {
-background: var(--selectorBackgroundColor) !important;
-}
 .sectionTitleTextButton {
 padding: 0 0.5em;
 }
@@ -3654,7 +3634,6 @@ outline: none !important;
 .emby-select-withcolor:focus,
 .emby-input:focus,
 .emby-textarea:focus {
-border-color: rgba(255, 255, 255, 0.95) !important;
 outline: thin solid rgba(255, 255, 255, 0.95) !important;
 }
 }
@@ -4747,7 +4726,7 @@ transition: border-color 0.2s ease;
 .nowPlayingBar {
 border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
-transition: background-color 0.3s ease;
+transition: transform 0.2s ease-out, background-color 0.3s ease !important;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
 .nowPlayingBar {
@@ -5363,4 +5342,46 @@ html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
 background-color: #fff !important;
 color: #000 !important;
 outline: none !important;
+}
+.layout-tv .detail-clamp-text,
+.layout-mobile .detail-clamp-text {
+color: var(--textColor);
+font-weight: 425;
+}
+.programCell-active .guideProgramName {
+background-color: rgba(255, 255, 255, 0.28);
+}
+.layout-tv .card:focus .cardBox.visualCardBox {
+outline: 3px solid #fff !important;
+outline-offset: -1px;
+}
+.MuiToggleButtonGroup-root .MuiToggleButtonGroup-grouped.Mui-selected.Mui-focusVisible,
+.MuiAppBar-root > .MuiToolbar-root .MuiButton-textPrimary.Mui-focusVisible {
+background-color: #fff !important;
+color: #000 !important;
+}
+.layout-tv .nameContainer > h1.itemName,
+.layout-tv .nameContainer > h1.itemName a {
+font-weight: 300 !important;
+}
+.layout-mobile .listItem[data-type="Audio"] .listViewUserDataButtons {
+flex-direction: row !important;
+align-items: center;
+font-size: small !important;
+}
+.layout-mobile .listItem[data-type="Audio"] .listViewUserDataButtons > .listItemButton {
+width: 44px;
+height: 44px;
+margin: 0 !important;
+}
+.layout-tv .mdl-radio__button:focus + .mdl-radio__circles {
+outline: 3px solid #fff !important;
+outline-offset: 3px !important;
+}
+.layout-tv .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__outer-circle,
+.layout-tv .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__inner-circle {
+color: #fff !important;
+}
+.layout-tv .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__focus-circle {
+opacity: 0 !important;
 }
