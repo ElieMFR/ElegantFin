@@ -2111,6 +2111,23 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     display: none;   /* v1.2.97 : `z-index` retiré — sans objet à côté d'un display:none */
 }
 
+/* PC : « Lire » dans l'écran à l'ouverture. La grande image puis le logo en flux le
+   poussaient sous le bas de la fenêtre (mesuré : 942 px sur 768, 1204 sur 1080).
+   - épisode (vignette) : pas de logo, le nom de la série est écrit sous la vignette ;
+   - film et série : le logo (12em) remonte sur le bas de l'image.
+   Saison (.subtitle), album, personne : inchangés. Sans image de fond : inchangé aussi,
+   le logo passerait sous l'en-tête. */
+html.layout-desktop #itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo:not(.hide) {
+    display: none !important;
+}
+
+html.layout-desktop:has(.backgroundContainer.withBackdrop) #itemDetailPage:not(:has(.subtitle, .musicParentName, .detailImageContainer .backdropCard, .detailImageContainer .album, .detailImageContainer .person)) .detailLogo:not(.hide) {
+    position: relative !important;
+    z-index: 2;
+    margin-top: -13.5em !important;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+}
+
 /* this hides the main media title when the clear logo is available*/
 .detailLogo:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1 {
     z-index: 2;

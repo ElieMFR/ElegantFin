@@ -1437,6 +1437,15 @@ z-index: 1;
 #itemDetailPage:has(.detailImageContainer .person) .detailLogo {
 display: none;
 }
+html.layout-desktop #itemDetailPage:has(.detailImageContainer .backdropCard) .detailLogo:not(.hide) {
+display: none !important;
+}
+html.layout-desktop:has(.backgroundContainer.withBackdrop) #itemDetailPage:not(:has(.subtitle, .musicParentName, .detailImageContainer .backdropCard, .detailImageContainer .album, .detailImageContainer .person)) .detailLogo:not(.hide) {
+position: relative !important;
+z-index: 2;
+margin-top: -13.5em !important;
+filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+}
 .detailLogo:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1 {
 z-index: 2;
 display: var(--itemTitleVisibility);
