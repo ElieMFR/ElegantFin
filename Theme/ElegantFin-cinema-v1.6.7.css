@@ -6012,6 +6012,66 @@ html:lang(fr) .visualLoginForm::before {
     aspect-ratio: 1 / 1;
 }
 
+/* TV, lecture d'un morceau : grande pochette, grands textes, boutons sur une seule ligne.
+   Limité à l'audio (:has) pour ne pas toucher la télécommande d'une vidéo. */
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) {
+    align-items: center !important;
+    min-height: 64vh;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingPageImageContainer {
+    width: 30vw !important;
+    max-width: 30vw !important;
+    flex: 0 0 30vw !important;
+    margin-right: 3vw !important;
+}
+
+.layout-tv .nowPlayingInfoContainer .nowPlayingPageImage.nowPlayingPageImageAudio {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingSongName {
+    font-size: 2.4em !important;
+    margin-bottom: 0.4em !important;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingAlbum,
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingArtist {
+    font-size: 1.4em !important;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingInfoContainerMedia {
+    max-width: 100%;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingInfoContainerMedia,
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingInfoControls {
+    min-width: 0;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingButtonsContainer,
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingInfoButtons,
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingSecondaryButtons,
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .volumecontrol {
+    flex-wrap: nowrap !important;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingSecondaryButtons {
+    flex: 0 0 auto !important;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingButtonsContainer .paper-icon-button-light {
+    padding: 0.35em !important;
+    margin: 0 !important;
+}
+
+.layout-tv .nowPlayingInfoContainer:has(.nowPlayingPageImageAudio) .nowPlayingVolumeSliderContainer {
+    width: 6vw !important;
+    min-width: 0 !important;
+}
+
 .nowPlayingBar .nowPlayingImage {
     background-size: cover;
     border-radius: var(--smallerRadius);
