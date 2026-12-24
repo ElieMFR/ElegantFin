@@ -13,6 +13,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.7: Screen no longer stays dimmed after a menu on TV
+
+- TV: closing the ⋮ menu no longer leaves the screen dimmed until the app is restarted.
+
+---
+
 #### v1.6.6: Series name no longer hidden on TV episode pages
 
 - TV: on episode pages, a long title no longer pushes the series name behind the top icons. The series and episode titles are a bit smaller.
@@ -782,6 +788,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.7 : Sur TV, l'écran ne reste plus assombri après un menu
+
+- TV : la fermeture du menu ⋮ ne laisse plus l'écran assombri jusqu'à la relance de l'appli.
 
 ---
 
