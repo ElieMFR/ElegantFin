@@ -457,6 +457,9 @@ transition: transform 0.3s var(--ease-smooth),
 box-shadow 0.3s var(--ease-smooth),
 border-color 0.3s var(--ease-smooth) !important;
 }
+.card.show-focus:not(.show-animation) {
+--jf-card-borderRadius: 0.2em;
+}
 @supports (aspect-ratio: 1 / 1) {
 #castCollapsible .cardScalable,
 #guestCastContent .cardScalable {

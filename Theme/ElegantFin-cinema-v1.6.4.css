@@ -775,6 +775,13 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
                 border-color 0.3s var(--ease-smooth) !important;
 }
 
+/* Sans zoom de focus (`.show-focus` sans `.show-animation`, vu sur Tizen 9), Jellyfin
+   ajoute 0.5em à `--jf-card-borderRadius` sur toutes les cartes : on lui laisse sa
+   valeur d'origine, sinon le `--largeRadius` de `:root` les arrondirait à 1.5em. */
+.card.show-focus:not(.show-animation) {
+    --jf-card-borderRadius: 0.2em;
+}
+
 @supports (aspect-ratio: 1 / 1) {
     #castCollapsible .cardScalable,
     #guestCastContent .cardScalable {
