@@ -35,7 +35,47 @@ html:not(.layout-tv) .skinHeader:not(.osdHeader)::before,
         radial-gradient(circle at 84px 11px, #ffd36b 0 3px, rgba(255, 211, 107, 0.35) 4px, transparent 8px) 0 0 / 96px 14px repeat-x;
 }
 
-/* Neige : accueil seulement, jamais sur TV (fluidité). */
+/* TV : ampoules et flocons plus gros, lisibles de loin. En vw : même taille à l'écran en
+   1920 comme en 960 pixels de large. */
+.layout-tv .skinHeader:not(.osdHeader) .headerTop::before {
+    height: 2.92vw;
+    background:
+        radial-gradient(circle at 1.3vw 1.25vw, #ffd36b 0 0.47vw, rgba(255, 211, 107, 0.4) 0.57vw, transparent 1.15vw) 0 0 / 10.42vw 2.92vw repeat-x,
+        radial-gradient(circle at 3.9vw 1.77vw, #ff4d5a 0 0.47vw, rgba(255, 77, 90, 0.4) 0.57vw, transparent 1.15vw) 0 0 / 10.42vw 2.92vw repeat-x,
+        radial-gradient(circle at 6.5vw 1.25vw, #4fe08a 0 0.47vw, rgba(79, 224, 138, 0.4) 0.57vw, transparent 1.15vw) 0 0 / 10.42vw 2.92vw repeat-x,
+        radial-gradient(circle at 9.11vw 1.77vw, #5fb8ff 0 0.47vw, rgba(95, 184, 255, 0.4) 0.57vw, transparent 1.15vw) 0 0 / 10.42vw 2.92vw repeat-x,
+        radial-gradient(6.25vw 1.56vw at 50% 0, transparent 1.35vw, rgba(46, 110, 70, 0.95) 1.41vw 1.61vw, transparent 1.67vw) 0 0 / 5.21vw 2.92vw repeat-x;
+}
+
+.layout-tv #indexPage::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: -33.33vw;
+    bottom: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 3.13vw 4.69vw, rgba(255, 255, 255, 0.75) 0 0.26vw, transparent 0.36vw),
+        radial-gradient(circle at 15.63vw 13.54vw, rgba(255, 255, 255, 0.55) 0 0.16vw, transparent 0.26vw),
+        radial-gradient(circle at 27.08vw 3.13vw, rgba(255, 255, 255, 0.65) 0 0.21vw, transparent 0.31vw),
+        radial-gradient(circle at 9.38vw 21.88vw, rgba(255, 255, 255, 0.5) 0 0.16vw, transparent 0.26vw),
+        radial-gradient(circle at 22.4vw 17.71vw, rgba(255, 255, 255, 0.55) 0 0.31vw, transparent 0.42vw),
+        radial-gradient(circle at 31.25vw 26.04vw, rgba(255, 255, 255, 0.6) 0 0.16vw, transparent 0.26vw),
+        radial-gradient(circle at 18.23vw 29.17vw, rgba(255, 255, 255, 0.45) 0 0.21vw, transparent 0.31vw);
+    background-size: 33.33vw 33.33vw;
+    will-change: transform;
+    animation: elegantfin-neige-tv 18s linear infinite;
+}
+
+@keyframes elegantfin-neige-tv {
+    to {
+        transform: translateY(33.33vw);
+    }
+}
+
+/* Neige sur ordinateur et téléphone : accueil seulement. */
 html:not(.layout-tv) #indexPage::before,
 html:not(.layout-tv) #indexPage::after {
     content: "";
@@ -71,6 +111,7 @@ html:not(.layout-tv) #indexPage::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .layout-tv #indexPage::before,
     html:not(.layout-tv) #indexPage::before,
     html:not(.layout-tv) #indexPage::after {
         display: none;
