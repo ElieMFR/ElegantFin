@@ -6072,6 +6072,84 @@ html:lang(fr) .visualLoginForm::before {
     min-width: 0 !important;
 }
 
+/* Résumés venus des métadonnées avec leur propre style (bande blanche derrière le texte). */
+.overview [style] {
+    background: transparent !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+}
+
+/* TV, dossiers de chaînes (XFusion) : images souvent identiques, le nom doit se lire. */
+.layout-tv .card[data-type="ChannelFolderItem"][data-isfolder="true"] .cardText-first {
+    font-size: 1.35em !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+    height: 2.6em;
+    overflow: hidden;
+}
+
+/* PC, page d'un album : pochette à gauche, informations à droite, les titres remontent.
+   L'icône "album" de la carte exclut les listes de lecture (même carte carrée). */
+@media (min-width: 62.5em) {
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) {
+        display: grid !important;
+        grid-template-columns: 260px 1fr;
+        column-gap: 2em;
+        align-items: center;
+        padding: 0 3.3% !important;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailImageContainer {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0 !important;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailImageContainer .card {
+        width: 260px !important;
+        margin: 0 !important;
+        position: static !important;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailRibbon {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start !important;
+        justify-content: center;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-width: 0;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailRibbon .infoWrapper {
+        justify-items: start !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailRibbon .infoWrapper * {
+        text-align: left !important;
+        justify-content: flex-start !important;
+        margin-left: 0 !important;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailRibbon .mainDetailButtons {
+        justify-content: flex-start !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .layout-desktop .detailPagePrimaryContainer:has(.detailImageContainer .squareCard .cardImageIcon.album) > .detailPagePrimaryContent {
+        grid-column: 1 / -1;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
 .nowPlayingBar .nowPlayingImage {
     background-size: cover;
     border-radius: var(--smallerRadius);
