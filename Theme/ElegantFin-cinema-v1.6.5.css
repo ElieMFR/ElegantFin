@@ -7587,6 +7587,15 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     margin: -0.15em -0.25em !important;
 }
 
+/* TV, fiches Épisode : Jellyfin centre « Lire » à l'ouverture, et avec un titre sur
+   deux lignes le nom de la série passait sous les icônes de l'en-tête (mesuré sur
+   Philips : haut à 25 px pour un en-tête de 135 px, puis 109 px avec cette règle).
+   Titres plus petits, rien n'est coupé. */
+.layout-tv #itemDetailPage:has(.detailImageContainer .backdropCard) .nameContainer > h1.parentName,
+.layout-tv #itemDetailPage:has(.detailImageContainer .backdropCard) .nameContainer > h3.subtitle {
+    font-size: 1.45em !important;
+}
+
 /* Texte noir sur la pastille blanche : l'ombre du titre y faisait un halo gris. */
 .layout-tv #itemDetailPage .nameContainer h1.parentName a:focus,
 .layout-tv #itemDetailPage .nameContainer h3.subtitle a:focus {

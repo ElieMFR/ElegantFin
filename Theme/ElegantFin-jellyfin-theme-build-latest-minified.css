@@ -5184,6 +5184,10 @@ overflow: visible !important;
 padding: 0.15em 0.25em !important;
 margin: -0.15em -0.25em !important;
 }
+.layout-tv #itemDetailPage:has(.detailImageContainer .backdropCard) .nameContainer > h1.parentName,
+.layout-tv #itemDetailPage:has(.detailImageContainer .backdropCard) .nameContainer > h3.subtitle {
+font-size: 1.45em !important;
+}
 .layout-tv #itemDetailPage .nameContainer h1.parentName a:focus,
 .layout-tv #itemDetailPage .nameContainer h3.subtitle a:focus {
 text-shadow: none !important;
