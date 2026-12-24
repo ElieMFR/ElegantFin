@@ -13,6 +13,17 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.8: Larger music screen on TV, new album page on desktop
+
+- TV: the screen shown while a song plays has a larger cover and larger text, with all the buttons on one line. TVs with an older browser engine keep the previous layout.
+- Desktop: on album pages the cover now sits on the left, so the track list starts higher.
+- All screens: descriptions that come with their own formatting no longer show a white band behind the text.
+- TV: the names of channel folders are larger.
+
+The music screen was checked on a Samsung Tizen 9. The other changes were checked in a browser, not on a TV.
+
+---
+
 #### v1.6.7: Screen no longer stays dimmed after a menu on TV
 
 - TV: closing the ⋮ menu no longer leaves the screen dimmed until the app is restarted.
@@ -788,6 +799,17 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.8 : Écran de musique agrandi à la télé, nouvelle fiche d'album sur ordinateur
+
+- TV : l'écran affiché pendant un morceau a une pochette et des textes plus grands, avec tous les boutons sur une seule ligne. Les TV au moteur web plus ancien gardent l'affichage précédent.
+- Ordinateur : sur les fiches d'album, la pochette est à gauche et la liste des titres commence plus haut.
+- Tous les écrans : les résumés qui arrivent avec leur propre mise en forme n'affichent plus de bande blanche derrière le texte.
+- TV : les noms des dossiers de chaînes sont plus grands.
+
+L'écran de musique a été vérifié sur une Samsung Tizen 9. Les autres changements ont été vérifiés dans un navigateur, pas sur une TV.
 
 ---
 
