@@ -1,0 +1,78 @@
+/* ElegantFin Cinema Edition : Noël / Christmas (option).
+   À importer sous la ligne du thème. Import below the theme line. */
+
+:root {
+    --uiAccentColor: #c62f3b !important;
+    --activeColor: #c62f3b !important;
+    --activeColorAlpha: rgba(198, 47, 59, 0.9) !important;
+    --btnSubmitColor: #a3232e !important;
+    --checkboxCheckedBgColor: #c62f3b !important;
+}
+
+.sectionTitle {
+    color: #ffd98a !important;
+}
+
+/* Guirlande fixe. ::after de l'en-tête porte déjà le flou du thème ; sur TV, ::before
+   porte son voile, d'où .headerTop (vide et invisible hors TV sur Jellyfin 12). */
+.layout-tv .skinHeader:not(.osdHeader) .headerTop {
+    position: relative;
+}
+
+html:not(.layout-tv) .skinHeader:not(.osdHeader)::before,
+.layout-tv .skinHeader:not(.osdHeader) .headerTop::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 14px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12px 8px, #ffd36b 0 3px, rgba(255, 211, 107, 0.35) 4px, transparent 8px) 0 0 / 96px 14px repeat-x,
+        radial-gradient(circle at 36px 11px, #ff5a66 0 3px, rgba(255, 90, 102, 0.35) 4px, transparent 8px) 0 0 / 96px 14px repeat-x,
+        radial-gradient(circle at 60px 8px, #63d98b 0 3px, rgba(99, 217, 139, 0.35) 4px, transparent 8px) 0 0 / 96px 14px repeat-x,
+        radial-gradient(circle at 84px 11px, #ffd36b 0 3px, rgba(255, 211, 107, 0.35) 4px, transparent 8px) 0 0 / 96px 14px repeat-x;
+}
+
+/* Neige : accueil seulement, jamais sur TV (fluidité). */
+html:not(.layout-tv) #indexPage::before,
+html:not(.layout-tv) #indexPage::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: -400px;
+    bottom: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 30px 40px, rgba(255, 255, 255, 0.8) 0 2px, transparent 3px),
+        radial-gradient(circle at 150px 110px, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 260px 30px, rgba(255, 255, 255, 0.7) 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 90px 230px, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 210px 300px, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px),
+        radial-gradient(circle at 330px 180px, rgba(255, 255, 255, 0.5) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 370px 350px, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px);
+    background-size: 400px 400px;
+    animation: elegantfin-neige 14s linear infinite;
+}
+
+html:not(.layout-tv) #indexPage::after {
+    background-position: 200px 90px;
+    opacity: 0.5;
+    animation-duration: 23s;
+}
+
+@keyframes elegantfin-neige {
+    to {
+        transform: translateY(400px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:not(.layout-tv) #indexPage::before,
+    html:not(.layout-tv) #indexPage::after {
+        display: none;
+    }
+}
