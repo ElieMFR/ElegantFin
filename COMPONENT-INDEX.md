@@ -1,4 +1,4 @@
-# Index des composants — ElegantFin Cinema Edition v1.6.4
+# Index des composants — ElegantFin Cinema Edition v1.6.5
 
 Généré par `python scripts/component-index.py`. **Ne pas éditer à la main.**
 
@@ -9,237 +9,238 @@ sinon on en corrige une pendant qu'une autre, ailleurs, continue de gagner.
 C'est exactement ce qui a produit la régression v1.2.88 sur le bouton skip,
 dont les huit règles s'étalaient sur 3 700 lignes.
 
-Source indexée : `ElegantFin-cinema-v1.6.4.css` — 7986 lignes.
+Source indexée : `ElegantFin-cinema-v1.6.5.css` — 7982 lignes.
 
 | Composant | Règles | Zones | Lignes |
 |---|---:|---:|---|
-| `card` | 40 | 17 | 392–480, 708, 778, 825, 1489–1509, 2039–2072, 2099–2103, 2359–2377, 2413, 6669, 6699–6709, 6845, 6922–6941, 7051–7070, 7109–7116, 7273, 7941 |
-| `cardScalable` | 31 | 16 | 392, 422, 468–480, 768, 798–815, 841–880, 2377, 3444, 3566, 3640, 5733, 6683–6709, 6782, 6922, 7078–7116, 7715 |
-| `cardImageContainer` | 21 | 13 | 403, 463, 793, 821–850, 880, 938–962, 5883–5887, 5967, 6675, 6782, 6819, 6922–6941, 7100 |
-| `material-icons` | 17 | 12 | 329–348, 1666, 1759, 1812, 3401, 3640–3646, 3765, 3887, 4372, 4902, 4932–4951, 5569 |
-| `js` | 12 | 11 | 290–302, 1609, 1675, 2210, 2770, 3205, 3549, 5569, 6524, 6864, 7126 |
-| `itemDetailPage` | 25 | 10 | 1542, 1675–1697, 1921–1995, 2024–2028, 2120–2138, 2426, 2983, 4497, 4788, 7544–7595 |
-| `skinHeader` | 20 | 10 | 265, 1609, 3869–3883, 4214–4252, 5741–5745, 6208–6216, 6282–6314, 6766, 6897, 7655 |
-| `nameContainer` | 30 | 9 | 645, 2146–2169, 2210, 2249–2296, 2333, 2364–2368, 5329–5382, 7544–7595, 7954 |
-| `subtitle` | 21 | 8 | 1921–1931, 2024–2028, 2126–2151, 2210, 2305–2315, 2426, 5390–5423, 7544–7595 |
-| `detailPageWrapperContainer` | 17 | 8 | 645, 1520–1530, 1959, 2108, 2146–2169, 2210, 2249–2296, 2364 |
-| `backdropCard` | 14 | 8 | 925–931, 1056, 1921–1931, 2051, 2120–2138, 2368–2377, 2404, 2709 |
-| `cardBox` | 13 | 8 | 392–469, 708, 863, 967, 6669, 6922, 7334, 7941 |
-| `emby-button` | 12 | 8 | 584–633, 3173–3180, 3588, 3621, 3723, 4398, 5085, 5137 |
-| `parentName` | 25 | 7 | 645, 2151–2169, 2210, 2249–2296, 5335–5382, 5451, 7544–7595 |
-| `card-hoverable` | 22 | 7 | 480, 841–931, 5887, 6693, 6819–6854, 6922, 7334 |
-| `loginPage` | 21 | 7 | 3716–3733, 5745–5772, 5809–5828, 5862–5887, 6716, 6762, 7089–7116 |
-| `listItem` | 20 | 7 | 274, 601, 2381, 4292–4318, 4349–4389, 7311–7328, 7960–7966 |
-| `navMenuOption` | 12 | 7 | 601, 693–703, 3929, 4359, 4389, 4479–4484, 6996–7007 |
-| `nowPlayingBar` | 7 | 7 | 290, 2970, 6019, 6732, 6813, 6882, 7278 |
-| `detailLogo` | 22 | 6 | 645, 1948–2028, 2120–2169, 2210, 2249–2296, 2364 |
-| `btnPlay` | 19 | 6 | 489–509, 548–601, 3650–3695, 3742–3765, 5085, 7408–7413 |
-| `emby-tab-button` | 11 | 6 | 601, 655–664, 1042, 6355–6366, 6416–6433, 7667 |
-| `paper-icon-button-light` | 11 | 6 | 548–601, 1666, 1759, 3341–3361, 5085, 5221 |
-| `verticalSection` | 11 | 6 | 1670, 2596–2601, 4788, 6563, 6775, 7126 |
-| `sectionTabs` | 10 | 6 | 1042, 1728, 4252, 6188–6193, 6372, 6416–6438 |
-| `person` | 9 | 6 | 1921–1944, 2120–2138, 2368, 2413–2422, 3833, 7539 |
-| `mainDrawer` | 7 | 6 | 2935, 3897, 4227, 6716–6732, 6983, 7022 |
-| `sectionTitle` | 7 | 6 | 1670, 1738–1745, 4110, 4853, 4880, 5804 |
-| `detailButton` | 15 | 5 | 548–601, 3631–3695, 3765, 5085, 7408–7413 |
-| `osdHeader` | 14 | 5 | 1643–1657, 6160–6216, 6282–6314, 6766, 7278 |
-| `cardOverlayContainer` | 12 | 5 | 899–931, 971–991, 1074, 7278, 7311 |
-| `cardImageIcon` | 8 | 5 | 384–388, 2368–2377, 2436, 3428, 5967 |
-| `headerTop` | 8 | 5 | 2028, 4214–4227, 6183, 6274–6291, 6325–6329 |
-| `visualCardBox` | 8 | 5 | 392, 802–815, 841–846, 967, 7941 |
-| `semiTransparent` | 7 | 5 | 1605, 3869–3883, 5741, 6176–6197, 6233 |
-| `portraitCard` | 6 | 5 | 1056, 1140, 1850–1855, 2099, 2709 |
-| `raised` | 6 | 5 | 601, 674–685, 3588, 3621, 7885 |
-| `skinHeader-withBackground` | 5 | 5 | 1605, 3869, 5741, 6160, 6197 |
-| `detailImageContainer` | 22 | 4 | 1921–1944, 2039–2138, 2355–2377, 2404–2422 |
-| `itemName` | 11 | 4 | 645, 5335–5382, 5469–5486, 7954 |
-| `backdropImage` | 10 | 4 | 2496–2524, 2551–2555, 6662, 6782–6790 |
-| `sectionTitleTextButton` | 10 | 4 | 414, 4836–4844, 4890–4902, 4932–4951 |
-| `button-link` | 9 | 4 | 601–633, 2921–2930, 2992–3002, 7507 |
-| `button-submit` | 9 | 4 | 3716–3733, 3809, 5862–5876, 7430–7445 |
-| `emby-scroller` | 9 | 4 | 1675, 1708–1714, 7026–7070, 7261–7273 |
-| `skip-button` | 9 | 4 | 601, 3696, 5061–5095, 5121–5139 |
-| `backgroundContainer` | 8 | 4 | 1999, 2138, 2488, 2529–2547 |
-| `cardText-first` | 8 | 4 | 885, 3407–3433, 5948, 7600–7619 |
-| `detailRibbon` | 8 | 4 | 1567–1591, 1765, 1850–1862, 7539 |
-| `mediaInfoItem` | 8 | 4 | 1769–1812, 4381, 6864, 7397–7403 |
-| `playedIndicator` | 7 | 4 | 736–747, 3531, 6922–6941, 6978 |
-| `cardText-secondary` | 6 | 4 | 274, 885, 3433–3437, 6837–6845 |
-| `skinHeader-blurred` | 6 | 4 | 5741, 6176–6183, 6897, 7278–7297 |
-| `squareCard` | 6 | 4 | 825, 2368, 2404–2422, 5833–5837 |
-| `cardText` | 5 | 4 | 885–895, 3433, 7105, 7600 |
-| `emby-scroller-container` | 5 | 4 | 1670–1675, 1708, 2584, 6775 |
-| `endsAt` | 5 | 4 | 1790, 4381, 6864, 7397–7403 |
-| `musicParentName` | 5 | 4 | 1921, 2138, 2426, 5451–5460 |
-| `appfooter` | 4 | 4 | 290, 2652, 6802, 7278 |
-| `itemsContainer` | 4 | 4 | 708, 1697, 1732, 4788 |
-| `mediaInfoOfficialRating` | 4 | 4 | 1790, 4381, 6864, 7397 |
-| `upNextContainer` | 10 | 3 | 4968–4986, 5012–5038, 6716–6755 |
-| `itemSelectionPanel` | 9 | 3 | 854–858, 3373, 3401–3444 |
-| `detail-clamp-text` | 8 | 3 | 3140–3167, 3193–3197, 7924 |
-| `editorsChoiceHeroMode` | 8 | 3 | 6524–6563, 7715–7731, 7760 |
-| `emby-checkbox` | 8 | 3 | 3378, 3415–3419, 3468–3503 |
-| `multiSelectCheckboxOutline` | 8 | 3 | 3415–3419, 3449–3468, 3498 |
-| `pageTitle` | 8 | 3 | 1618–1657, 6208, 6314 |
-| `sliderContainer` | 8 | 3 | 2770, 2796–2834, 2871–2878 |
-| `headerButton` | 7 | 3 | 523–601, 5085, 6307 |
-| `withBackdrop` | 7 | 3 | 2138, 2488, 2529–2547 |
-| `album` | 6 | 3 | 2120–2138, 2373–2377, 2413 |
-| `detailSectionContent` | 6 | 3 | 3205, 4579–4589, 4665–4675 |
-| `listItemBodyText` | 6 | 3 | 4313–4332, 4372, 7328 |
-| `scrollX` | 6 | 3 | 374, 1675, 1708–1728 |
-| `actionSheetMenuItem` | 5 | 3 | 4292–4303, 4349, 6747 |
-| `detailPagePrimaryContent` | 5 | 3 | 1580–1596, 2320, 6905 |
-| `emby-tab-button-active` | 5 | 3 | 1042, 3790, 6424–6438 |
-| `guideProgramName` | 5 | 3 | 5510–5521, 5564–5569, 7936 |
-| `noHomeButtonHeader` | 5 | 3 | 1609, 6208, 6355–6366 |
-| `overflowBackdropCard` | 5 | 3 | 925–931, 3411, 5943–5948 |
-| `playlistIndexIndicatorImage` | 5 | 3 | 4313–4318, 6056–6062, 6648 |
-| `secondary` | 5 | 3 | 274, 4322–4332, 4372 |
-| `cardPadder` | 4 | 3 | 388, 967, 3424–3428 |
-| `folder` | 4 | 3 | 1850–1855, 3549, 3604 |
-| `formDialogFooter` | 4 | 3 | 3325, 3815, 7345–7369 |
-| `infoWrapper` | 4 | 3 | 2078–2083, 2320, 2348 |
-| `listItemImage` | 4 | 3 | 2686–2691, 4286, 7328 |
-| `programGuideSection` | 4 | 3 | 2381–2396, 4675, 4702 |
-| `cardFooter` | 3 | 3 | 3444, 6819, 6854 |
-| `collectionItems` | 3 | 3 | 1697, 4675, 4711 |
-| `defaultCardBackground` | 3 | 3 | 3566, 5963, 6062 |
-| `editorsChoiceContainer` | 3 | 3 | 6524, 6563, 7626 |
-| `editorsChoiceItemBanner` | 3 | 3 | 6524, 6557, 7297 |
-| `formDialogFooterItem` | 3 | 3 | 3325, 3599, 3742 |
-| `formDialogHeader` | 3 | 3 | 3815, 7278, 7345 |
-| `iconOsd` | 3 | 3 | 5719, 7278, 7345 |
-| `live_tv` | 3 | 3 | 1921, 2413, 3833 |
-| `myPreferencesMenuPage` | 3 | 3 | 357, 4488, 4796 |
-| `playerStats` | 3 | 3 | 5719, 7345, 7381 |
-| `readOnlyContent` | 3 | 3 | 3841, 5822, 6464 |
-| `sectionTitle-cards` | 3 | 3 | 1670, 4853, 4939 |
-| `sectionTitleContainer` | 3 | 3 | 1697, 1755, 4711 |
-| `splide` | 3 | 3 | 6524, 7675, 7715 |
-| `tsx` | 3 | 3 | 1056, 4214, 4256 |
-| `itemExternalLinks` | 13 | 2 | 2983–3060, 3205 |
-| `checkboxOutline` | 12 | 2 | 3378–3419, 3450–3503 |
-| `mdl-slider` | 11 | 2 | 2766, 2819–2894 |
-| `itemBackdrop` | 9 | 2 | 1892–1944, 2108 |
-| `divUsers` | 7 | 2 | 5833–5837, 7089–7116 |
-| `homePage` | 7 | 2 | 4214–4252, 6455 |
-| `countIndicator` | 6 | 2 | 727–754, 7345–7369 |
-| `detailPagePrimaryContainer` | 6 | 2 | 1554–1596, 2320 |
-| `detailsGroupItem` | 6 | 2 | 4541, 4612–4646 |
-| `headerLeft` | 6 | 2 | 1624–1657, 6579 |
-| `itemDetailsGroup` | 6 | 2 | 4596–4630, 4670–4675 |
-| `selectionCommandsPanel` | 6 | 2 | 3335–3369, 7278 |
-| `trackSelections` | 6 | 2 | 4510–4541, 4670–4675 |
-| `actionSheetContent` | 5 | 2 | 4426–4430, 6716–6755 |
-| `detailSection` | 5 | 2 | 4497–4506, 4655–4675 |
-| `dialog` | 5 | 2 | 3257–3267, 6716–6755 |
-| `dialog-fullscreen` | 5 | 2 | 3267, 6716–6755 |
-| `emby-textarea` | 5 | 2 | 5226–5245, 5271–5288 |
-| `fullSyncIndicator` | 5 | 2 | 727–747, 7345–7369 |
-| `mainDetailButtons` | 5 | 2 | 3765–3778, 7408–7413 |
-| `mainDrawer-scrollContainer` | 5 | 2 | 2943, 6996–7013 |
-| `manualLoginForm` | 5 | 2 | 5804–5848, 5893 |
-| `overview-expand` | 5 | 2 | 3173–3197, 4579 |
-| `videoIndicator` | 5 | 2 | 3538–3562, 7345 |
-| `visualLoginForm` | 5 | 2 | 5804–5848, 5893 |
-| `withSectionTabs` | 5 | 2 | 2538–2555, 6183 |
-| `alphaPickerButton` | 4 | 2 | 601, 4726–4738 |
-| `editorsChoiceHeight-500` | 4 | 2 | 7715–7731, 7760 |
-| `emby-input` | 4 | 2 | 5235–5245, 5271–5288 |
-| `listViewUserDataButtons` | 4 | 2 | 1078–1082, 7960–7966 |
-| `mdl-radio__button` | 4 | 2 | 594, 7973–7983 |
-| `mdl-radio__circles` | 4 | 2 | 594, 7973–7983 |
-| `mediaSourceIndicator` | 4 | 2 | 727–747, 7345 |
-| `play_arrow` | 4 | 2 | 3571–3584, 3765 |
-| `programCell` | 4 | 2 | 5501, 5560–5569 |
-| `sectionTitleContainer-cards` | 4 | 2 | 4848–4875, 4939 |
-| `toast` | 4 | 2 | 4961, 6716–6755 |
-| `cardOverlayButtonIcon` | 3 | 2 | 979–991, 1067 |
-| `castCollapsible` | 3 | 2 | 793, 3419–3428 |
-| `chevron_right` | 3 | 2 | 4902, 4932–4951 |
-| `detailPageSecondaryContainer` | 3 | 2 | 1575–1600, 1687 |
-| `emby-scrollbuttons` | 3 | 2 | 1750–1755, 7692 |
-| `emby-scrollbuttons-button` | 3 | 2 | 1759, 7699–7706 |
-| `guestCastContent` | 3 | 2 | 793, 3419–3428 |
-| `guide-channelHeaderCell` | 3 | 2 | 601, 5535–5551 |
-| `guide-date-tab-button` | 3 | 2 | 601, 3790–3798 |
-| `headerUserButton` | 3 | 2 | 523–536, 4800 |
-| `itemMiscInfo` | 3 | 2 | 3215, 7397–7403 |
-| `listItemIcon` | 3 | 2 | 3829–3833, 4488 |
-| `noHeaderRight` | 3 | 2 | 1609, 5741–5745 |
-| `overview` | 3 | 2 | 3193–3197, 4589 |
-| `show-animation` | 3 | 2 | 778, 6656–6669 |
-| `backdropImageFadeIn` | 2 | 2 | 2629, 7385 |
-| `book` | 2 | 2 | 1921, 2413 |
-| `btnDeleteImage` | 2 | 2 | 3588, 3804 |
-| `cardContent` | 2 | 2 | 793, 825 |
-| `cardOverlayButton-hover` | 2 | 2 | 880, 1001 |
-| `check` | 2 | 2 | 3401, 3640 |
-| `collapseContent` | 2 | 2 | 3330, 3814 |
-| `collectionItemsContainer` | 2 | 2 | 1697, 4715 |
-| `editorsChoiceItemLogo` | 2 | 2 | 7644, 7731 |
-| `editorsChoiceItemOverview` | 2 | 2 | 7626, 7710 |
-| `formDialogFooter-clear` | 2 | 2 | 3325, 3815 |
-| `guide-programNameCaret` | 2 | 2 | 274, 5517 |
-| `headroom` | 2 | 2 | 6171, 6208 |
-| `indicator` | 2 | 2 | 754, 3526 |
-| `jellyseerr-card` | 2 | 2 | 7078, 7600 |
-| `listItemButton` | 2 | 2 | 1001, 7966 |
-| `mc-row` | 2 | 2 | 403, 7196 |
-| `mdl-radio__focus-circle` | 2 | 2 | 594, 7983 |
-| `mdl-radio__inner-circle` | 2 | 2 | 594, 7978 |
-| `mdl-radio__outer-circle` | 2 | 2 | 594, 7978 |
-| `navMenuOption-selected` | 2 | 2 | 4493, 7007 |
-| `nowPlayingInfoContainer` | 2 | 2 | 2974, 5993 |
-| `org` | 2 | 2 | 3012, 3042 |
-| `page` | 2 | 2 | 2571, 6775 |
-| `paperList` | 2 | 2 | 802, 3825 |
-| `playlist` | 2 | 2 | 4308, 5971 |
-| `programCell-active` | 2 | 2 | 5521, 7936 |
-| `programSecondaryTitle` | 2 | 2 | 274, 5569 |
-| `queue` | 2 | 2 | 1921, 2413 |
-| `reactRoot` | 2 | 2 | 5745, 6585 |
-| `recordingFields` | 2 | 2 | 4533, 4670 |
-| `runtime` | 2 | 2 | 5905, 5933 |
-| `scss` | 2 | 2 | 3450, 3935 |
-| `sidebarHeader` | 2 | 2 | 3916, 7013 |
-| `tagline` | 2 | 2 | 2479, 4589 |
-| `upNextDialog-title` | 2 | 2 | 4991, 5025 |
-| `vertical-list` | 2 | 2 | 1732, 7534 |
-| `vertical-wrap` | 2 | 2 | 723, 1697 |
-| `videoOsdBottom` | 2 | 2 | 2966, 6151 |
-| `videoOsdBottom-maincontrols` | 2 | 2 | 2966, 6151 |
-| `userPreferencesPage` | 12 | 1 | 7430–7514 |
-| `xfusionEpisodes` | 10 | 1 | 7860–7913 |
-| `cardOverlayButton-br` | 8 | 1 | 979–1067 |
-| `checkboxContainer` | 7 | 1 | 3407–3444 |
-| `streaming-lookup-container` | 6 | 1 | 3067–3109 |
-| `trackSelectionFieldContainer` | 6 | 1 | 4552–4575 |
-| `xfSeason` | 6 | 1 | 7860–7885 |
-| `editorsChoiceScrollButtonsContainer` | 5 | 1 | 7675–7706 |
-| `emby-select-withcolor` | 5 | 1 | 5235–5296 |
-| `innerCardFooter` | 5 | 1 | 3220–3249 |
-| `itemProgressBar` | 5 | 1 | 2686–2709 |
-| `chapterCardImageContainer` | 4 | 1 | 3220–3249 |
-| `endTimeText` | 4 | 1 | 5905–5933 |
-| `overview-controls` | 4 | 1 | 3193–3205 |
-| `startTimeText` | 4 | 1 | 5905–5927 |
-| `unairedIndicator` | 4 | 1 | 6946–6967 |
-| `xfEp` | 4 | 1 | 7894–7913 |
-| `backgroundProgress` | 3 | 1 | 2697–2709 |
-| `button-flat` | 3 | 1 | 2947–2957 |
-| `cardIndicators` | 3 | 1 | 3511–3521 |
-| `cardOverlayFab-primary` | 3 | 1 | 971–991 |
-| `com` | 3 | 1 | 3018–3036 |
-| `content` | 3 | 1 | 4618–4646 |
-| `emby-select` | 3 | 1 | 5235–5255 |
-| `fab` | 3 | 1 | 3608–3621 |
-| `listChildrenCollapsible` | 3 | 1 | 4660–4675 |
-| `mdl-slider-background-flex` | 3 | 1 | 2788–2801 |
-| `mediaInfoCriticRating` | 3 | 1 | 1831–1840 |
-| `missingIndicator` | 3 | 1 | 6946–6963 |
-| `nextUpSection` | 3 | 1 | 4655–4675 |
-| `nowPlayingPageImageContainerNoAlbum` | 3 | 1 | 5957–5967 |
-| `playbackProgress` | 3 | 1 | 2697–2709 |
-| `transcodingProgress` | 3 | 1 | 2697–2709 |
+| `card` | 40 | 17 | 387–475, 703, 773, 821, 1485–1505, 2035–2068, 2095–2099, 2355–2373, 2409, 6665, 6695–6705, 6841, 6918–6937, 7047–7066, 7105–7112, 7269, 7937 |
+| `cardScalable` | 32 | 15 | 387, 417, 463–475, 763–811, 837–876, 2373, 3440, 3562, 3636, 5729, 6679–6705, 6778, 6918, 7074–7112, 7711 |
+| `cardImageContainer` | 21 | 13 | 398, 458, 789, 817–846, 876, 934–958, 5879–5883, 5963, 6671, 6778, 6815, 6918–6937, 7096 |
+| `material-icons` | 17 | 12 | 324–343, 1662, 1755, 1808, 3397, 3636–3642, 3761, 3883, 4368, 4898, 4928–4947, 5565 |
+| `js` | 12 | 11 | 285–297, 1605, 1671, 2206, 2766, 3201, 3545, 5565, 6520, 6860, 7122 |
+| `itemDetailPage` | 25 | 10 | 1538, 1671–1693, 1917–1991, 2020–2024, 2116–2134, 2422, 2979, 4493, 4784, 7540–7591 |
+| `skinHeader` | 20 | 10 | 260, 1605, 3865–3879, 4210–4248, 5737–5741, 6204–6212, 6278–6310, 6762, 6893, 7651 |
+| `nameContainer` | 30 | 9 | 640, 2142–2165, 2206, 2245–2292, 2329, 2360–2364, 5325–5378, 7540–7591, 7950 |
+| `cardBox` | 14 | 9 | 387–464, 703, 773, 859, 963, 6665, 6918, 7330, 7937 |
+| `subtitle` | 21 | 8 | 1917–1927, 2020–2024, 2122–2147, 2206, 2301–2311, 2422, 5386–5419, 7540–7591 |
+| `detailPageWrapperContainer` | 17 | 8 | 640, 1516–1526, 1955, 2104, 2142–2165, 2206, 2245–2292, 2360 |
+| `backdropCard` | 14 | 8 | 921–927, 1052, 1917–1927, 2047, 2116–2134, 2364–2373, 2400, 2705 |
+| `emby-button` | 12 | 8 | 579–628, 3169–3176, 3584, 3617, 3719, 4394, 5081, 5133 |
+| `parentName` | 25 | 7 | 640, 2147–2165, 2206, 2245–2292, 5331–5378, 5447, 7540–7591 |
+| `card-hoverable` | 22 | 7 | 475, 837–927, 5883, 6689, 6815–6850, 6918, 7330 |
+| `loginPage` | 21 | 7 | 3712–3729, 5741–5768, 5805–5824, 5858–5883, 6712, 6758, 7085–7112 |
+| `listItem` | 20 | 7 | 269, 596, 2377, 4288–4314, 4345–4385, 7307–7324, 7956–7962 |
+| `navMenuOption` | 12 | 7 | 596, 688–698, 3925, 4355, 4385, 4475–4480, 6992–7003 |
+| `nowPlayingBar` | 7 | 7 | 285, 2966, 6015, 6728, 6809, 6878, 7274 |
+| `detailLogo` | 22 | 6 | 640, 1944–2024, 2116–2165, 2206, 2245–2292, 2360 |
+| `btnPlay` | 19 | 6 | 484–504, 543–596, 3646–3691, 3738–3761, 5081, 7404–7409 |
+| `emby-tab-button` | 11 | 6 | 596, 650–659, 1038, 6351–6362, 6412–6429, 7663 |
+| `paper-icon-button-light` | 11 | 6 | 543–596, 1662, 1755, 3337–3357, 5081, 5217 |
+| `verticalSection` | 11 | 6 | 1666, 2592–2597, 4784, 6559, 6771, 7122 |
+| `sectionTabs` | 10 | 6 | 1038, 1724, 4248, 6184–6189, 6368, 6412–6434 |
+| `person` | 9 | 6 | 1917–1940, 2116–2134, 2364, 2409–2418, 3829, 7535 |
+| `mainDrawer` | 7 | 6 | 2931, 3893, 4223, 6712–6728, 6979, 7018 |
+| `sectionTitle` | 7 | 6 | 1666, 1734–1741, 4106, 4849, 4876, 5800 |
+| `detailButton` | 15 | 5 | 543–596, 3627–3691, 3761, 5081, 7404–7409 |
+| `osdHeader` | 14 | 5 | 1639–1653, 6156–6212, 6278–6310, 6762, 7274 |
+| `cardOverlayContainer` | 12 | 5 | 895–927, 967–987, 1070, 7274, 7307 |
+| `visualCardBox` | 9 | 5 | 387, 773–811, 837–842, 963, 7937 |
+| `cardImageIcon` | 8 | 5 | 379–383, 2364–2373, 2432, 3424, 5963 |
+| `headerTop` | 8 | 5 | 2024, 4210–4223, 6179, 6270–6287, 6321–6325 |
+| `semiTransparent` | 7 | 5 | 1601, 3865–3879, 5737, 6172–6193, 6229 |
+| `portraitCard` | 6 | 5 | 1052, 1136, 1846–1851, 2095, 2705 |
+| `raised` | 6 | 5 | 596, 669–680, 3584, 3617, 7881 |
+| `skinHeader-withBackground` | 5 | 5 | 1601, 3865, 5737, 6156, 6193 |
+| `detailImageContainer` | 22 | 4 | 1917–1940, 2035–2134, 2351–2373, 2400–2418 |
+| `itemName` | 11 | 4 | 640, 5331–5378, 5465–5482, 7950 |
+| `backdropImage` | 10 | 4 | 2492–2520, 2547–2551, 6658, 6778–6786 |
+| `sectionTitleTextButton` | 10 | 4 | 409, 4832–4840, 4886–4898, 4928–4947 |
+| `button-link` | 9 | 4 | 596–628, 2917–2926, 2988–2998, 7503 |
+| `button-submit` | 9 | 4 | 3712–3729, 3805, 5858–5872, 7426–7441 |
+| `emby-scroller` | 9 | 4 | 1671, 1704–1710, 7022–7066, 7257–7269 |
+| `skip-button` | 9 | 4 | 596, 3692, 5057–5091, 5117–5135 |
+| `backgroundContainer` | 8 | 4 | 1995, 2134, 2484, 2525–2543 |
+| `cardText-first` | 8 | 4 | 881, 3403–3429, 5944, 7596–7615 |
+| `detailRibbon` | 8 | 4 | 1563–1587, 1761, 1846–1858, 7535 |
+| `mediaInfoItem` | 8 | 4 | 1765–1808, 4377, 6860, 7393–7399 |
+| `playedIndicator` | 7 | 4 | 731–742, 3527, 6918–6937, 6974 |
+| `cardText-secondary` | 6 | 4 | 269, 881, 3429–3433, 6833–6841 |
+| `skinHeader-blurred` | 6 | 4 | 5737, 6172–6179, 6893, 7274–7293 |
+| `squareCard` | 6 | 4 | 821, 2364, 2400–2418, 5829–5833 |
+| `cardText` | 5 | 4 | 881–891, 3429, 7101, 7596 |
+| `emby-scroller-container` | 5 | 4 | 1666–1671, 1704, 2580, 6771 |
+| `endsAt` | 5 | 4 | 1786, 4377, 6860, 7393–7399 |
+| `musicParentName` | 5 | 4 | 1917, 2134, 2422, 5447–5456 |
+| `appfooter` | 4 | 4 | 285, 2648, 6798, 7274 |
+| `itemsContainer` | 4 | 4 | 703, 1693, 1728, 4784 |
+| `mediaInfoOfficialRating` | 4 | 4 | 1786, 4377, 6860, 7393 |
+| `upNextContainer` | 10 | 3 | 4964–4982, 5008–5034, 6712–6751 |
+| `itemSelectionPanel` | 9 | 3 | 850–854, 3369, 3397–3440 |
+| `detail-clamp-text` | 8 | 3 | 3136–3163, 3189–3193, 7920 |
+| `editorsChoiceHeroMode` | 8 | 3 | 6520–6559, 7711–7727, 7756 |
+| `emby-checkbox` | 8 | 3 | 3374, 3411–3415, 3464–3499 |
+| `multiSelectCheckboxOutline` | 8 | 3 | 3411–3415, 3445–3464, 3494 |
+| `pageTitle` | 8 | 3 | 1614–1653, 6204, 6310 |
+| `sliderContainer` | 8 | 3 | 2766, 2792–2830, 2867–2874 |
+| `headerButton` | 7 | 3 | 518–596, 5081, 6303 |
+| `withBackdrop` | 7 | 3 | 2134, 2484, 2525–2543 |
+| `album` | 6 | 3 | 2116–2134, 2369–2373, 2409 |
+| `detailSectionContent` | 6 | 3 | 3201, 4575–4585, 4661–4671 |
+| `listItemBodyText` | 6 | 3 | 4309–4328, 4368, 7324 |
+| `scrollX` | 6 | 3 | 369, 1671, 1704–1724 |
+| `actionSheetMenuItem` | 5 | 3 | 4288–4299, 4345, 6743 |
+| `detailPagePrimaryContent` | 5 | 3 | 1576–1592, 2316, 6901 |
+| `emby-tab-button-active` | 5 | 3 | 1038, 3786, 6420–6434 |
+| `guideProgramName` | 5 | 3 | 5506–5517, 5560–5565, 7932 |
+| `noHomeButtonHeader` | 5 | 3 | 1605, 6204, 6351–6362 |
+| `overflowBackdropCard` | 5 | 3 | 921–927, 3407, 5939–5944 |
+| `playlistIndexIndicatorImage` | 5 | 3 | 4309–4314, 6052–6058, 6644 |
+| `secondary` | 5 | 3 | 269, 4318–4328, 4368 |
+| `cardPadder` | 4 | 3 | 383, 963, 3420–3424 |
+| `folder` | 4 | 3 | 1846–1851, 3545, 3600 |
+| `formDialogFooter` | 4 | 3 | 3321, 3811, 7341–7365 |
+| `infoWrapper` | 4 | 3 | 2074–2079, 2316, 2344 |
+| `listItemImage` | 4 | 3 | 2682–2687, 4282, 7324 |
+| `programGuideSection` | 4 | 3 | 2377–2392, 4671, 4698 |
+| `cardFooter` | 3 | 3 | 3440, 6815, 6850 |
+| `collectionItems` | 3 | 3 | 1693, 4671, 4707 |
+| `defaultCardBackground` | 3 | 3 | 3562, 5959, 6058 |
+| `editorsChoiceContainer` | 3 | 3 | 6520, 6559, 7622 |
+| `editorsChoiceItemBanner` | 3 | 3 | 6520, 6553, 7293 |
+| `formDialogFooterItem` | 3 | 3 | 3321, 3595, 3738 |
+| `formDialogHeader` | 3 | 3 | 3811, 7274, 7341 |
+| `iconOsd` | 3 | 3 | 5715, 7274, 7341 |
+| `live_tv` | 3 | 3 | 1917, 2409, 3829 |
+| `myPreferencesMenuPage` | 3 | 3 | 352, 4484, 4792 |
+| `playerStats` | 3 | 3 | 5715, 7341, 7377 |
+| `readOnlyContent` | 3 | 3 | 3837, 5818, 6460 |
+| `sectionTitle-cards` | 3 | 3 | 1666, 4849, 4935 |
+| `sectionTitleContainer` | 3 | 3 | 1693, 1751, 4707 |
+| `splide` | 3 | 3 | 6520, 7671, 7711 |
+| `tsx` | 3 | 3 | 1052, 4210, 4252 |
+| `itemExternalLinks` | 13 | 2 | 2979–3056, 3201 |
+| `checkboxOutline` | 12 | 2 | 3374–3415, 3446–3499 |
+| `mdl-slider` | 11 | 2 | 2762, 2815–2890 |
+| `itemBackdrop` | 9 | 2 | 1888–1940, 2104 |
+| `divUsers` | 7 | 2 | 5829–5833, 7085–7112 |
+| `homePage` | 7 | 2 | 4210–4248, 6451 |
+| `countIndicator` | 6 | 2 | 722–749, 7341–7365 |
+| `detailPagePrimaryContainer` | 6 | 2 | 1550–1592, 2316 |
+| `detailsGroupItem` | 6 | 2 | 4537, 4608–4642 |
+| `headerLeft` | 6 | 2 | 1620–1653, 6575 |
+| `itemDetailsGroup` | 6 | 2 | 4592–4626, 4666–4671 |
+| `selectionCommandsPanel` | 6 | 2 | 3331–3365, 7274 |
+| `trackSelections` | 6 | 2 | 4506–4537, 4666–4671 |
+| `actionSheetContent` | 5 | 2 | 4422–4426, 6712–6751 |
+| `detailSection` | 5 | 2 | 4493–4502, 4651–4671 |
+| `dialog` | 5 | 2 | 3253–3263, 6712–6751 |
+| `dialog-fullscreen` | 5 | 2 | 3263, 6712–6751 |
+| `emby-textarea` | 5 | 2 | 5222–5241, 5267–5284 |
+| `fullSyncIndicator` | 5 | 2 | 722–742, 7341–7365 |
+| `mainDetailButtons` | 5 | 2 | 3761–3774, 7404–7409 |
+| `mainDrawer-scrollContainer` | 5 | 2 | 2939, 6992–7009 |
+| `manualLoginForm` | 5 | 2 | 5800–5844, 5889 |
+| `overview-expand` | 5 | 2 | 3169–3193, 4575 |
+| `videoIndicator` | 5 | 2 | 3534–3558, 7341 |
+| `visualLoginForm` | 5 | 2 | 5800–5844, 5889 |
+| `withSectionTabs` | 5 | 2 | 2534–2551, 6179 |
+| `alphaPickerButton` | 4 | 2 | 596, 4722–4734 |
+| `editorsChoiceHeight-500` | 4 | 2 | 7711–7727, 7756 |
+| `emby-input` | 4 | 2 | 5231–5241, 5267–5284 |
+| `listViewUserDataButtons` | 4 | 2 | 1074–1078, 7956–7962 |
+| `mdl-radio__button` | 4 | 2 | 589, 7969–7979 |
+| `mdl-radio__circles` | 4 | 2 | 589, 7969–7979 |
+| `mediaSourceIndicator` | 4 | 2 | 722–742, 7341 |
+| `play_arrow` | 4 | 2 | 3567–3580, 3761 |
+| `programCell` | 4 | 2 | 5497, 5556–5565 |
+| `sectionTitleContainer-cards` | 4 | 2 | 4844–4871, 4935 |
+| `toast` | 4 | 2 | 4957, 6712–6751 |
+| `cardOverlayButtonIcon` | 3 | 2 | 975–987, 1063 |
+| `castCollapsible` | 3 | 2 | 789, 3415–3424 |
+| `chevron_right` | 3 | 2 | 4898, 4928–4947 |
+| `detailPageSecondaryContainer` | 3 | 2 | 1571–1596, 1683 |
+| `emby-scrollbuttons` | 3 | 2 | 1746–1751, 7688 |
+| `emby-scrollbuttons-button` | 3 | 2 | 1755, 7695–7702 |
+| `guestCastContent` | 3 | 2 | 789, 3415–3424 |
+| `guide-channelHeaderCell` | 3 | 2 | 596, 5531–5547 |
+| `guide-date-tab-button` | 3 | 2 | 596, 3786–3794 |
+| `headerUserButton` | 3 | 2 | 518–531, 4796 |
+| `itemMiscInfo` | 3 | 2 | 3211, 7393–7399 |
+| `listItemIcon` | 3 | 2 | 3825–3829, 4484 |
+| `noHeaderRight` | 3 | 2 | 1605, 5737–5741 |
+| `overview` | 3 | 2 | 3189–3193, 4585 |
+| `show-animation` | 3 | 2 | 773, 6652–6665 |
+| `backdropImageFadeIn` | 2 | 2 | 2625, 7381 |
+| `book` | 2 | 2 | 1917, 2409 |
+| `btnDeleteImage` | 2 | 2 | 3584, 3800 |
+| `cardContent` | 2 | 2 | 789, 821 |
+| `cardOverlayButton-hover` | 2 | 2 | 876, 997 |
+| `check` | 2 | 2 | 3397, 3636 |
+| `collapseContent` | 2 | 2 | 3326, 3810 |
+| `collectionItemsContainer` | 2 | 2 | 1693, 4711 |
+| `css` | 2 | 2 | 773, 3044 |
+| `editorsChoiceItemLogo` | 2 | 2 | 7640, 7727 |
+| `editorsChoiceItemOverview` | 2 | 2 | 7622, 7706 |
+| `formDialogFooter-clear` | 2 | 2 | 3321, 3811 |
+| `guide-programNameCaret` | 2 | 2 | 269, 5513 |
+| `headroom` | 2 | 2 | 6167, 6204 |
+| `indicator` | 2 | 2 | 749, 3522 |
+| `jellyseerr-card` | 2 | 2 | 7074, 7596 |
+| `listItemButton` | 2 | 2 | 997, 7962 |
+| `mc-row` | 2 | 2 | 398, 7192 |
+| `mdl-radio__focus-circle` | 2 | 2 | 589, 7979 |
+| `mdl-radio__inner-circle` | 2 | 2 | 589, 7974 |
+| `mdl-radio__outer-circle` | 2 | 2 | 589, 7974 |
+| `navMenuOption-selected` | 2 | 2 | 4489, 7003 |
+| `nowPlayingInfoContainer` | 2 | 2 | 2970, 5989 |
+| `org` | 2 | 2 | 3008, 3038 |
+| `page` | 2 | 2 | 2567, 6771 |
+| `paperList` | 2 | 2 | 798, 3821 |
+| `playlist` | 2 | 2 | 4304, 5967 |
+| `programCell-active` | 2 | 2 | 5517, 7932 |
+| `programSecondaryTitle` | 2 | 2 | 269, 5565 |
+| `queue` | 2 | 2 | 1917, 2409 |
+| `reactRoot` | 2 | 2 | 5741, 6581 |
+| `recordingFields` | 2 | 2 | 4529, 4666 |
+| `runtime` | 2 | 2 | 5901, 5929 |
+| `scss` | 2 | 2 | 3446, 3931 |
+| `sidebarHeader` | 2 | 2 | 3912, 7009 |
+| `tagline` | 2 | 2 | 2475, 4585 |
+| `upNextDialog-title` | 2 | 2 | 4987, 5021 |
+| `vertical-list` | 2 | 2 | 1728, 7530 |
+| `vertical-wrap` | 2 | 2 | 718, 1693 |
+| `videoOsdBottom` | 2 | 2 | 2962, 6147 |
+| `videoOsdBottom-maincontrols` | 2 | 2 | 2962, 6147 |
+| `userPreferencesPage` | 12 | 1 | 7426–7510 |
+| `xfusionEpisodes` | 10 | 1 | 7856–7909 |
+| `cardOverlayButton-br` | 8 | 1 | 975–1063 |
+| `checkboxContainer` | 7 | 1 | 3403–3440 |
+| `streaming-lookup-container` | 6 | 1 | 3063–3105 |
+| `trackSelectionFieldContainer` | 6 | 1 | 4548–4571 |
+| `xfSeason` | 6 | 1 | 7856–7881 |
+| `editorsChoiceScrollButtonsContainer` | 5 | 1 | 7671–7702 |
+| `emby-select-withcolor` | 5 | 1 | 5231–5292 |
+| `innerCardFooter` | 5 | 1 | 3216–3245 |
+| `itemProgressBar` | 5 | 1 | 2682–2705 |
+| `chapterCardImageContainer` | 4 | 1 | 3216–3245 |
+| `endTimeText` | 4 | 1 | 5901–5929 |
+| `overview-controls` | 4 | 1 | 3189–3201 |
+| `startTimeText` | 4 | 1 | 5901–5923 |
+| `unairedIndicator` | 4 | 1 | 6942–6963 |
+| `xfEp` | 4 | 1 | 7890–7909 |
+| `backgroundProgress` | 3 | 1 | 2693–2705 |
+| `button-flat` | 3 | 1 | 2943–2953 |
+| `cardIndicators` | 3 | 1 | 3507–3517 |
+| `cardOverlayFab-primary` | 3 | 1 | 967–987 |
+| `com` | 3 | 1 | 3014–3032 |
+| `content` | 3 | 1 | 4614–4642 |
+| `emby-select` | 3 | 1 | 5231–5251 |
+| `fab` | 3 | 1 | 3604–3617 |
+| `listChildrenCollapsible` | 3 | 1 | 4656–4671 |
+| `mdl-slider-background-flex` | 3 | 1 | 2784–2797 |
+| `mediaInfoCriticRating` | 3 | 1 | 1827–1836 |
+| `missingIndicator` | 3 | 1 | 6942–6959 |
+| `nextUpSection` | 3 | 1 | 4651–4671 |
+| `nowPlayingPageImageContainerNoAlbum` | 3 | 1 | 5953–5963 |
+| `playbackProgress` | 3 | 1 | 2693–2705 |
+| `transcodingProgress` | 3 | 1 | 2693–2705 |

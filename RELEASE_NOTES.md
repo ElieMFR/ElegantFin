@@ -13,6 +13,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.5: Rounded corners on the selected card
+
+- TV: the selected card keeps its rounded corners instead of turning almost square.
+
+---
+
 #### v1.6.4: Play button on screen
 
 - Desktop: on film, series, episode and album pages, the Play button is now visible without scrolling.
@@ -770,6 +776,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.5 : Coins arrondis sur la carte choisie
+
+- TV : la carte choisie garde ses coins arrondis au lieu de devenir presque carrée.
 
 ---
 

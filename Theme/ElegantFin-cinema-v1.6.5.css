@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.4 */
+/* ElegantFin Cinema Edition v1.6.5 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.4";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.5";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -141,11 +141,6 @@
     /* standard component sizes */
     --largerRadius: 1.25em;
     --largeRadius: 1em;
-    /* Jellyfin (themes/dark/theme.css) pose `border-radius: var(--jf-card-borderRadius,.2em)`
-       sur la carte au focus, avec plus de spécificité que `.cardScalable` : sans cette
-       variable, le contour de la carte choisie devient carré (vu sur TV). `!important` :
-       Jellyfin déclare aussi la variable sur `:root`, chargée après (mesuré sur `local`). */
-    --jf-card-borderRadius: var(--largeRadius) !important;
     --smallRadius: 0.5em;
     --smallerRadius: 0.375em;
     --borderWidth: 0.06em;
@@ -775,11 +770,12 @@ body::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 4px; height: 4px; 
                 border-color 0.3s var(--ease-smooth) !important;
 }
 
-/* Sans zoom de focus (`.show-focus` sans `.show-animation`, vu sur Tizen 9), Jellyfin
-   ajoute 0.5em à `--jf-card-borderRadius` sur toutes les cartes : on lui laisse sa
-   valeur d'origine, sinon le `--largeRadius` de `:root` les arrondirait à 1.5em. */
-.card.show-focus:not(.show-animation) {
-    --jf-card-borderRadius: 0.2em;
+/* TV avec zoom de focus Jellyfin (`.show-animation`) : sa règle `themes/dark/theme.css`
+   pose `border-radius: var(--jf-card-borderRadius,.2em)` sur la carte choisie, donc un
+   cadre presque carré. Variable posée sur cette seule carte : PC, téléphone, cartes non
+   choisies et TV sans zoom Jellyfin (Tizen 9) ne changent pas ; les ronds restent ronds. */
+.layout-tv .card.show-animation:focus .cardBox:not(.visualCardBox) .cardScalable {
+    --jf-card-borderRadius: var(--largeRadius);
 }
 
 @supports (aspect-ratio: 1 / 1) {
