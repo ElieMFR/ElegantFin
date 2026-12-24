@@ -4616,7 +4616,7 @@ background-repeat: no-repeat !important;
 .emby-select-focusscale:focus {
 transform: none !important;
 }
-.layout-tv .focuscontainer,
+.layout-tv .focuscontainer:not(.dialog),
 .layout-tv .backdropImage {
 animation-duration: 0s !important;
 }

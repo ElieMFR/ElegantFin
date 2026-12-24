@@ -6655,7 +6655,9 @@ html:lang(fr) .visualLoginForm::before {
     transform: none !important;
 }
 
-.layout-tv .focuscontainer,
+/* Fenêtres (.dialog) exclues : à 0 s, la fermeture du menu ⋮ n'était pas suivie de son
+   retrait et l'écran restait assombri jusqu'à la relance (relevé sur Philips). */
+.layout-tv .focuscontainer:not(.dialog),
 .layout-tv .backdropImage {
     /* v1.2.97 : `backdrop-filter: none` retiré — vérifié, ni ce fichier ni
        Jellyfin n'en posent sur ces deux éléments : la règle n'annulait rien. */
