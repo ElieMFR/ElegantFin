@@ -141,6 +141,11 @@
     /* standard component sizes */
     --largerRadius: 1.25em;
     --largeRadius: 1em;
+    /* Jellyfin (themes/dark/theme.css) pose `border-radius: var(--jf-card-borderRadius,.2em)`
+       sur la carte au focus, avec plus de spécificité que `.cardScalable` : sans cette
+       variable, le contour de la carte choisie devient carré (vu sur TV). `!important` :
+       Jellyfin déclare aussi la variable sur `:root`, chargée après (mesuré sur `local`). */
+    --jf-card-borderRadius: var(--largeRadius) !important;
     --smallRadius: 0.5em;
     --smallerRadius: 0.375em;
     --borderWidth: 0.06em;

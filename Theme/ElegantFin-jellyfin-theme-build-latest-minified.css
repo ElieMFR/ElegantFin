@@ -89,6 +89,7 @@ transparent
 --itemBackdropMask: linear-gradient(180deg, rgba(0, 0, 0, 0.8), 75%, transparent);
 --largerRadius: 1.25em;
 --largeRadius: 1em;
+--jf-card-borderRadius: var(--largeRadius) !important;
 --smallRadius: 0.5em;
 --smallerRadius: 0.375em;
 --borderWidth: 0.06em;
