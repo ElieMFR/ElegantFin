@@ -13,6 +13,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.6: Series name no longer hidden on TV episode pages
+
+- TV: on episode pages, a long title no longer pushes the series name behind the top icons. The series and episode titles are a bit smaller.
+
+---
+
 #### v1.6.5: Rounded corners on the selected card
 
 - TV: the selected card keeps its rounded corners instead of turning almost square.
@@ -776,6 +782,12 @@ This release transforms the ElegantFin theme into a professional, premium stream
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.6 : Sur TV, le nom de la série n'est plus caché
+
+- TV : sur les fiches d'épisode, un titre long ne pousse plus le nom de la série derrière les icônes du haut. Les titres de la série et de l'épisode sont un peu plus petits.
 
 ---
 
