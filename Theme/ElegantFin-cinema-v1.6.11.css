@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.10 */
+/* ElegantFin Cinema Edition v1.6.11 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.10";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.11";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -7346,10 +7346,80 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     padding-bottom: 2.5rem;
 }
 
-/* v1.6.10 — Flèches des rangées Media Carousel (PC). Une affiche survolée (z-index 3)
-   passait devant la flèche gauche : la flèche est au-dessus. Sur les rangées d'affiches,
-   barre arrondie à leur hauteur (1,5 × --mc-poster-width, fournie par le plugin) ; la zone
-   cliquable va jusqu'au bord et jusqu'en bas. Vignettes larges : forme d'origine. */
+/* v1.6.11 — Même flèche sur toutes les rangées (PC) : barre arrondie à la hauteur des
+   vignettes, violette sous la souris. Ancrage CSS : un navigateur qui ne le connaît pas
+   garde les bandes d'origine. */
+@supports (anchor-scope: --ef-carte) {
+    .layout-desktop .verticalSection:has(> .emby-scrollbuttons) {
+        anchor-scope: --ef-carte;
+        position: relative;
+    }
+
+    .layout-desktop .verticalSection:has(> .emby-scrollbuttons) .cardScalable {
+        anchor-name: --ef-carte;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons {
+        display: contents !important;
+    }
+
+    /* Jellyfin pose parfois deux jeux de flèches l'un sur l'autre : un seul affiché. */
+    .layout-desktop .verticalSection > .emby-scrollbuttons:has(~ .emby-scrollbuttons) {
+        display: none !important;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button {
+        position: absolute !important;
+        position-anchor: --ef-carte;
+        top: anchor(top) !important;
+        bottom: auto !important;
+        height: anchor-size(height) !important;
+        width: 60px !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        border: solid transparent !important;
+        border-width: 0 4px !important;
+        border-radius: 14px !important;
+        background: rgba(0, 0, 0, 0.65) padding-box !important;
+        opacity: 0 !important;
+        z-index: 10 !important;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="left"] {
+        left: 0 !important;
+        right: auto !important;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="right"] {
+        right: 0 !important;
+        left: auto !important;
+    }
+
+    .layout-desktop .verticalSection:hover > .emby-scrollbuttons .emby-scrollbuttons-button:not(:disabled),
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button:focus-visible {
+        opacity: 1 !important;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button:disabled {
+        pointer-events: none !important;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button:hover {
+        background-color: var(--activeColor) !important;
+    }
+
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button .material-icons {
+        font-size: 3.4em !important;
+        color: #fff !important;
+    }
+}
+
+/* Rangées Media Carousel : même barre. Une affiche survolée (z-index 3) passait devant la
+   flèche gauche. Vignettes larges : forme d'origine. */
 .layout-desktop .mc-row .mc-strip-wrap .mc-arrow {
     z-index: 10 !important;
 }
@@ -7398,8 +7468,11 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     right: 4px;
 }
 
-/* Début d'une rangée classée : la flèche gauche masquée ne laisse pas passer le clic.
-   Ailleurs elle chevaucherait une affiche. */
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow:hover::before {
+    background: var(--activeColor);
+}
+
+/* Début d'une rangée classée : la flèche gauche masquée ne laisse pas passer le clic. */
 .layout-desktop .mc-row .mc-strip-wrap:has(.mc-rank-row) .mc-arrow-prev:disabled {
     opacity: 0 !important;
     pointer-events: auto !important;

@@ -13,6 +13,17 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.11: New row arrows on home and detail pages on desktop
+
+- On desktop, the scroll arrows of the home rows and of the rows on detail pages are now rounded bars the height of the artwork, with a larger chevron, like the poster rows of the Media Carousel plugin.
+- The arrow under the mouse takes the theme colour.
+- Media Carousel rows with wide thumbnails keep their previous arrows.
+- Older browsers keep the previous full-height arrows on the standard Jellyfin rows.
+
+Checked in a desktop Chromium browser at two window widths.
+
+---
+
 #### v1.6.10: Media Carousel row arrows easier to click on desktop
 
 For the rows added by the Media Carousel plugin, on desktop:
@@ -819,6 +830,17 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.11 : Nouvelles flèches sur les rangées de l'accueil et des fiches, sur ordinateur
+
+- Sur ordinateur, les flèches de défilement des rangées de l'accueil et des fiches sont maintenant des barres arrondies à la hauteur des vignettes, avec un chevron plus grand, comme sur les rangées d'affiches du plugin Media Carousel.
+- La flèche sous la souris prend la couleur du thème.
+- Les rangées Media Carousel à vignettes larges gardent leurs flèches d'avant.
+- Les navigateurs anciens gardent les flèches pleine hauteur d'avant sur les rangées normales de Jellyfin.
+
+Vérifié dans un navigateur Chromium sur ordinateur, à deux largeurs de fenêtre.
 
 ---
 

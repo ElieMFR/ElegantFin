@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.10 */
+/* ElegantFin Cinema Edition v1.6.11 */
 @font-face {
 font-family: "Inter";
 src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -32,7 +32,7 @@ font-display: swap;
 unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
---elegantFinFooterText: "ElegantFin Cinema Edition v1.6.10";
+--elegantFinFooterText: "ElegantFin Cinema Edition v1.6.11";
 color-scheme: dark;
 --darkerGradientPoint: #111827;
 --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -5066,6 +5066,63 @@ font-size: 1.8em;
 .mc-row .mc-strip-wrap .mc-arrow {
 padding-bottom: 2.5rem;
 }
+@supports (anchor-scope: --ef-carte) {
+.layout-desktop .verticalSection:has(> .emby-scrollbuttons) {
+anchor-scope: --ef-carte;
+position: relative;
+}
+.layout-desktop .verticalSection:has(> .emby-scrollbuttons) .cardScalable {
+anchor-name: --ef-carte;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons {
+display: contents !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons:has(~ .emby-scrollbuttons) {
+display: none !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button {
+position: absolute !important;
+position-anchor: --ef-carte;
+top: anchor(top) !important;
+bottom: auto !important;
+height: anchor-size(height) !important;
+width: 60px !important;
+min-width: 0 !important;
+margin: 0 !important;
+padding: 0 !important;
+justify-content: center !important;
+align-items: center !important;
+box-sizing: border-box !important;
+border: solid transparent !important;
+border-width: 0 4px !important;
+border-radius: 14px !important;
+background: rgba(0, 0, 0, 0.65) padding-box !important;
+opacity: 0 !important;
+z-index: 10 !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="left"] {
+left: 0 !important;
+right: auto !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="right"] {
+right: 0 !important;
+left: auto !important;
+}
+.layout-desktop .verticalSection:hover > .emby-scrollbuttons .emby-scrollbuttons-button:not(:disabled),
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button:focus-visible {
+opacity: 1 !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button:disabled {
+pointer-events: none !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button:hover {
+background-color: var(--activeColor) !important;
+}
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button .material-icons {
+font-size: 3.4em !important;
+color: #fff !important;
+}
+}
 .layout-desktop .mc-row .mc-strip-wrap .mc-arrow {
 z-index: 10 !important;
 }
@@ -5106,6 +5163,9 @@ left: 4px;
 }
 .layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-next::before {
 right: 4px;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow:hover::before {
+background: var(--activeColor);
 }
 .layout-desktop .mc-row .mc-strip-wrap:has(.mc-rank-row) .mc-arrow-prev:disabled {
 opacity: 0 !important;
