@@ -13,6 +13,16 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.12: Same button for the tab and calendar arrows on desktop
+
+- The arrows of the home tabs, shown in narrow windows, are now rounded buttons instead of a fading strip.
+- The previous and next buttons of the Calendar tab are larger and match them.
+- The arrow under the mouse takes the theme colour.
+
+Checked in a desktop Chromium browser in a narrow window.
+
+---
+
 #### v1.6.11: New row arrows on home and detail pages on desktop
 
 - On desktop, the scroll arrows of the home rows and of the rows on detail pages are now rounded bars the height of the artwork, with a larger chevron, like the poster rows of the Media Carousel plugin.
@@ -830,6 +840,16 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.12 : Le même bouton pour les flèches des onglets et du calendrier sur ordinateur
+
+- Les flèches des onglets de l'accueil, visibles en fenêtre étroite, sont maintenant des boutons arrondis à la place d'une bande en dégradé.
+- Les boutons précédent et suivant de l'onglet Calendrier sont plus grands et assortis.
+- La flèche sous la souris prend la couleur du thème.
+
+Vérifié dans un navigateur Chromium sur ordinateur, en fenêtre étroite.
 
 ---
 

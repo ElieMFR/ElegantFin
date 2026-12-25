@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.11 */
+/* ElegantFin Cinema Edition v1.6.12 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.11";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.12";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -7496,9 +7496,14 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*) {
         position: absolute;
-        top: 0;
-        height: 3rem;
+        /* v1.6.12 : même bouton que les rangées (pastille arrondie, violette sous la souris). */
+        top: 0.25rem;
+        height: 2.5rem;
         width: 2.6rem;
+        margin: 0 4px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.85);
+        justify-content: center;
         z-index: 2;
         display: flex;
         align-items: center;
@@ -7507,7 +7512,7 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
         font-family: "Material Icons Round", "Material Icons";
         font-size: 1.8rem;
         line-height: 1;
-        color: rgba(255, 255, 255, 0.7);
+        color: #fff;
         cursor: pointer;
         transition: opacity 0.15s ease;
     }
@@ -7515,25 +7520,42 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(right) {
         content: "chevron_right" / "Onglets suivants";
         right: 0;
-        justify-content: flex-end;
-        background: linear-gradient(270deg, rgba(17, 24, 39, 0.8) 30%, rgba(17, 24, 39, 0));
     }
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(left) {
         content: "chevron_left" / "Onglets précédents";
         left: 0;
-        justify-content: flex-start;
-        background: linear-gradient(90deg, rgba(17, 24, 39, 0.8) 30%, rgba(17, 24, 39, 0));
     }
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*):hover {
-        color: #fff;
+        background: var(--activeColor);
     }
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*):disabled {
         opacity: 0;
         pointer-events: none;
     }
+}
+
+/* v1.6.12 — Précédent et suivant du calendrier : même bouton. Fond clair au repos,
+   un fond noir ne se verrait pas sur la page noire. */
+.layout-desktop .je-calendar-nav-btn:not(.je-calendar-nav-today) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.6rem !important;
+    height: 2.5rem !important;
+    padding: 0 0 0.2rem !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+    font-size: 1.8rem !important;
+    line-height: 1 !important;
+}
+
+.layout-desktop .je-calendar-nav-btn:not(.je-calendar-nav-today):hover {
+    background: var(--activeColor) !important;
 }
 
 /* --- C. Aimantation du défilement des rangées (PC + mobile) : la rangée relâche alignée sur

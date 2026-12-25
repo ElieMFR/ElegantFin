@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.11 */
+/* ElegantFin Cinema Edition v1.6.12 */
 @font-face {
 font-family: "Inter";
 src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -32,7 +32,7 @@ font-display: swap;
 unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
---elegantFinFooterText: "ElegantFin Cinema Edition v1.6.11";
+--elegantFinFooterText: "ElegantFin Cinema Edition v1.6.12";
 color-scheme: dark;
 --darkerGradientPoint: #111827;
 --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -5181,9 +5181,13 @@ scrollbar-width: none;
 }
 .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*) {
 position: absolute;
-top: 0;
-height: 3rem;
+top: 0.25rem;
+height: 2.5rem;
 width: 2.6rem;
+margin: 0 4px;
+border-radius: 10px;
+background: rgba(0, 0, 0, 0.85);
+justify-content: center;
 z-index: 2;
 display: flex;
 align-items: center;
@@ -5192,29 +5196,42 @@ border: 0;
 font-family: "Material Icons Round", "Material Icons";
 font-size: 1.8rem;
 line-height: 1;
-color: rgba(255, 255, 255, 0.7);
+color: #fff;
 cursor: pointer;
 transition: opacity 0.15s ease;
 }
 .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(right) {
 content: "chevron_right" / "Onglets suivants";
 right: 0;
-justify-content: flex-end;
-background: linear-gradient(270deg, rgba(17, 24, 39, 0.8) 30%, rgba(17, 24, 39, 0));
 }
 .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(left) {
 content: "chevron_left" / "Onglets précédents";
 left: 0;
-justify-content: flex-start;
-background: linear-gradient(90deg, rgba(17, 24, 39, 0.8) 30%, rgba(17, 24, 39, 0));
 }
 .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*):hover {
-color: #fff;
+background: var(--activeColor);
 }
 .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*):disabled {
 opacity: 0;
 pointer-events: none;
 }
+}
+.layout-desktop .je-calendar-nav-btn:not(.je-calendar-nav-today) {
+display: inline-flex !important;
+align-items: center !important;
+justify-content: center !important;
+width: 2.6rem !important;
+height: 2.5rem !important;
+padding: 0 0 0.2rem !important;
+border: 0 !important;
+border-radius: 10px !important;
+background: rgba(255, 255, 255, 0.12) !important;
+color: #fff !important;
+font-size: 1.8rem !important;
+line-height: 1 !important;
+}
+.layout-desktop .je-calendar-nav-btn:not(.je-calendar-nav-today):hover {
+background: var(--activeColor) !important;
 }
 .layout-desktop .emby-scroller,
 .layout-mobile .emby-scroller {
