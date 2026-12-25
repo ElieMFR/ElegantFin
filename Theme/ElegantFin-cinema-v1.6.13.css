@@ -1,4 +1,6 @@
-/* ElegantFin Cinema Edition v1.6.12 */
+/* ElegantFin Cinema Edition v1.6.13
+   GPL-2.0. Basé sur ElegantFin de lscambo13 (github.com/lscambo13/ElegantFin) ;
+   styles adaptés d'elegantfin-jf12 de mihaif7 (github.com/mihaif7/elegantfin-jf12). */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +55,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.12";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.13";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -6690,11 +6692,12 @@ html:lang(fr) .visualLoginForm::before {
 
 /* TV, bannière Editor's Choice : fondu long (l'image reste pleine jusqu'à 55 %, contre
    40 % pour le masque du plugin). La colonne de l'accueil prend un fond : uni sous la bannière,
-   sinon l'image de fond de page se voit à travers son bas, puis à 75 % sous les rangées, où
-   cette image revient en sourdine. Posé sur la seule bannière, il laisse une limite nette. ⚠️ Pas de `:has()` pour masquer cette image :
+   sinon l'image de fond de page se voit à travers son bas, puis fondu vers rien sous les rangées :
+   un voile y changeait peu le rendu et s'arrêtait avant le bas de l'écran (bande plus claire). Posé
+   sur la seule bannière, il laisse une limite nette. ⚠️ Pas de `:has()` pour masquer cette image :
    environ 100 ms à chaque entrée ou sortie de l'accueil (mesuré sur Freebox Pop). */
 .layout-tv .editorsChoiceHeroMode .homeSectionsContainer.editorsChoiceAdded {
-    background: linear-gradient(var(--darkerGradientPoint) 25em, rgba(17, 24, 39, 0.75) 38em) !important;
+    background: linear-gradient(var(--darkerGradientPoint) 25em, rgba(17, 24, 39, 0) 38em) !important;
 }
 
 .layout-tv .editorsChoiceHeroMode .editorsChoiceItemBanner .editorsChoiceBackdrop {

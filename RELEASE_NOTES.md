@@ -13,6 +13,15 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.13: Home page background filled to the bottom on TV
+
+- TV, home page with the Editor's Choice banner (hero style): the dark veil behind the rows, which stopped before the bottom of the screen and left a lighter band, is gone. It no longer darkens the page's background image.
+- The theme file now credits, in its header, lscambo13 (ElegantFin) and mihaif7 (elegantfin-jf12).
+
+Checked on a Freebox Pop (Android TV) and a Samsung Tizen 9.
+
+---
+
 #### v1.6.12: Same button for the tab and calendar arrows on desktop
 
 - The arrows of the home tabs, shown in narrow windows, are now rounded buttons instead of a fading strip.
@@ -840,6 +849,15 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.13 : Fond de l'accueil rempli jusqu'en bas à la télé
+
+- TV, accueil avec la bannière Editor's Choice (mode héros) : le voile sombre derrière les rangées, qui s'arrêtait avant le bas de l'écran et laissait une bande plus claire, est retiré. Il n'assombrit plus l'image de fond de la page.
+- L'en-tête du fichier du thème cite maintenant lscambo13 (ElegantFin) et mihaif7 (elegantfin-jf12).
+
+Vérifié sur une Freebox Pop (Android TV) et une Samsung Tizen 9.
 
 ---
 
