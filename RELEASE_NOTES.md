@@ -15,7 +15,7 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 #### v1.6.9: Selected progress bar easier to see on TV
 
-- TV: when the progress bar is selected, its handle is now a large white dot with a ring in the theme colour, instead of a thin line.
+- TV: when the progress bar is selected, its handle is now a large white dot with a ring in the theme colour, instead of a thin line. This does not apply to video playback in Android TV apps that use their own player.
 
 Checked in a browser with the TV layout, not on a TV.
 
@@ -812,7 +812,7 @@ Cette version transforme le theme ElegantFin en une experience de streaming prof
 
 #### v1.6.9 : Barre de progression sélectionnée plus visible à la télé
 
-- TV : quand la barre de progression est sélectionnée, son curseur est maintenant un gros rond blanc cerclé de la couleur du thème, au lieu d'un trait fin.
+- TV : quand la barre de progression est sélectionnée, son curseur est maintenant un gros rond blanc cerclé de la couleur du thème, au lieu d'un trait fin. Cela ne concerne pas la lecture vidéo dans les applications Android TV qui utilisent leur propre lecteur.
 
 Vérifié dans un navigateur en affichage TV, pas sur une TV.
 
