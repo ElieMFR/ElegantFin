@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.9 */
+/* ElegantFin Cinema Edition v1.6.10 */
 @font-face {
 font-family: "Inter";
 src: url("./fonts/Inter-latin.woff2") format("woff2");
@@ -32,7 +32,7 @@ font-display: swap;
 unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
---elegantFinFooterText: "ElegantFin Cinema Edition v1.6.9";
+--elegantFinFooterText: "ElegantFin Cinema Edition v1.6.10";
 color-scheme: dark;
 --darkerGradientPoint: #111827;
 --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -5065,6 +5065,52 @@ font-size: 1.8em;
 }
 .mc-row .mc-strip-wrap .mc-arrow {
 padding-bottom: 2.5rem;
+}
+.layout-desktop .mc-row .mc-strip-wrap .mc-arrow {
+z-index: 10 !important;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow {
+display: flex !important;
+align-items: flex-start !important;
+justify-content: center !important;
+box-sizing: border-box !important;
+top: 1rem !important;
+bottom: 0 !important;
+width: 72px !important;
+min-width: 0 !important;
+max-width: none !important;
+background: none !important;
+font-size: 2.6em !important;
+line-height: 1 !important;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-prev {
+left: 0 !important;
+padding: calc(var(--mc-poster-width, 150px) * 0.75 - 0.5em) 12px 0 0 !important;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-next {
+right: 0 !important;
+padding: calc(var(--mc-poster-width, 150px) * 0.75 - 0.5em) 0 0 12px !important;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow::before {
+content: "";
+position: absolute;
+top: 0;
+height: calc(var(--mc-poster-width, 150px) * 1.5);
+width: 52px;
+border-radius: 10px;
+background: rgba(0, 0, 0, 0.65);
+z-index: -1;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-prev::before {
+left: 4px;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-next::before {
+right: 4px;
+}
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-rank-row) .mc-arrow-prev:disabled {
+opacity: 0 !important;
+pointer-events: auto !important;
+cursor: default !important;
 }
 @supports selector(::scroll-button(*)) {
 .layout-desktop .headerTabs {

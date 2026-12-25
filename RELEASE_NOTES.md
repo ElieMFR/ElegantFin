@@ -13,6 +13,18 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.10: Media Carousel row arrows easier to click on desktop
+
+For the rows added by the Media Carousel plugin, on desktop:
+
+- A hovered poster no longer covers the left arrow, so clicking it scrolls the row instead of opening the title.
+- In poster rows, the arrows are now rounded bars the height of the poster, with a larger chevron. Their clickable area is wider than the bar and goes down to the bottom of the row.
+- At the start of a ranked row, clicking where the hidden left arrow sits no longer opens a title.
+
+Checked in a desktop browser at two window widths.
+
+---
+
 #### v1.6.9: Selected progress bar easier to see on TV
 
 - TV: when the progress bar is selected, its handle is now a large white dot with a ring in the theme colour, instead of a thin line. This does not apply to video playback in Android TV apps that use their own player.
@@ -807,6 +819,18 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.10 : Flèches des rangées Media Carousel plus faciles à cliquer sur ordinateur
+
+Pour les rangées ajoutées par le plugin Media Carousel, sur ordinateur :
+
+- Une affiche survolée ne recouvre plus la flèche gauche : le clic fait défiler la rangée au lieu d'ouvrir la fiche.
+- Sur les rangées d'affiches, les flèches sont maintenant des barres arrondies à la hauteur de l'affiche, avec un chevron plus grand. Leur zone cliquable est plus large que la barre et descend jusqu'au bas de la rangée.
+- Au début d'une rangée classée, un clic à l'emplacement de la flèche gauche masquée n'ouvre plus de fiche.
+
+Vérifié dans un navigateur sur ordinateur, à deux largeurs de fenêtre.
 
 ---
 

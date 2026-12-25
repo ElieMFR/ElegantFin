@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.9 */
+/* ElegantFin Cinema Edition v1.6.10 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.9";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.10";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -7344,6 +7344,66 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
    Sélecteur plus spécifique que celui du plugin (`.mc-row .mc-arrow`). */
 .mc-row .mc-strip-wrap .mc-arrow {
     padding-bottom: 2.5rem;
+}
+
+/* v1.6.10 — Flèches des rangées Media Carousel (PC). Une affiche survolée (z-index 3)
+   passait devant la flèche gauche : la flèche est au-dessus. Sur les rangées d'affiches,
+   barre arrondie à leur hauteur (1,5 × --mc-poster-width, fournie par le plugin) ; la zone
+   cliquable va jusqu'au bord et jusqu'en bas. Vignettes larges : forme d'origine. */
+.layout-desktop .mc-row .mc-strip-wrap .mc-arrow {
+    z-index: 10 !important;
+}
+
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    top: 1rem !important;
+    bottom: 0 !important;
+    width: 72px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    background: none !important;
+    font-size: 2.6em !important;
+    line-height: 1 !important;
+}
+
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-prev {
+    left: 0 !important;
+    padding: calc(var(--mc-poster-width, 150px) * 0.75 - 0.5em) 12px 0 0 !important;
+}
+
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-next {
+    right: 0 !important;
+    padding: calc(var(--mc-poster-width, 150px) * 0.75 - 0.5em) 0 0 12px !important;
+}
+
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: calc(var(--mc-poster-width, 150px) * 1.5);
+    width: 52px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-prev::before {
+    left: 4px;
+}
+
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-strip .overflowPortraitCard) .mc-arrow-next::before {
+    right: 4px;
+}
+
+/* Début d'une rangée classée : la flèche gauche masquée ne laisse pas passer le clic.
+   Ailleurs elle chevaucherait une affiche. */
+.layout-desktop .mc-row .mc-strip-wrap:has(.mc-rank-row) .mc-arrow-prev:disabled {
+    opacity: 0 !important;
+    pointer-events: auto !important;
+    cursor: default !important;
 }
 
 /* Onglets de l'accueil (Accueil, Favoris + ceux de Jellyfin Enhanced) en fenêtre PC étroite :
