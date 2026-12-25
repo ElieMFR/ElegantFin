@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.8 */
+/* ElegantFin Cinema Edition v1.6.9 */
 /* Cinematic modules for a premium streaming experience */
 
 /* SOMMAIRE (chercher les bannières « ==== ») : polices · variables · focus TV (cartes,
@@ -53,7 +53,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.8";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.9";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -2850,6 +2850,15 @@ progress + span {
     height: 0.8em !important;
     border-radius: 0.2em;
     transform: scale(1) scaleY(1.25);
+}
+
+/* v1.6.9 : sur TV le curseur sélectionné n'était qu'un trait fin, peu visible de loin. */
+.layout-tv .mdl-slider.show-focus:focus::-webkit-slider-thumb {
+    width: 1.3em !important;
+    height: 1.3em !important;
+    border-radius: 50% !important;
+    transform: none !important;
+    box-shadow: 0 0 0 0.35em var(--activeColor) !important;
 }
 
 /* v1.2.61 (portage upstream) : parité Firefox — mêmes états hover/active/focus que

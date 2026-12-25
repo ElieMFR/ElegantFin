@@ -13,6 +13,14 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.9: Selected progress bar easier to see on TV
+
+- TV: when the progress bar is selected, its handle is now a large white dot with a ring in the theme colour, instead of a thin line.
+
+Checked in a browser with the TV layout, not on a TV.
+
+---
+
 #### v1.6.8: Larger music screen on TV, new album page on desktop
 
 - TV: the screen shown while a song plays has a larger cover and larger text, with all the buttons on one line. TVs with an older browser engine keep the previous layout.
@@ -799,6 +807,14 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.9 : Barre de progression sélectionnée plus visible à la télé
+
+- TV : quand la barre de progression est sélectionnée, son curseur est maintenant un gros rond blanc cerclé de la couleur du thème, au lieu d'un trait fin.
+
+Vérifié dans un navigateur en affichage TV, pas sur une TV.
 
 ---
 
