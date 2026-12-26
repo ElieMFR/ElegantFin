@@ -157,6 +157,7 @@ Other plugins keep their own look.
 | [**NotifySync**](https://github.com/ElieMFR/NotifySync) | A notification bell with the latest movies, series and music added |
 | [**Media Carousel**](https://github.com/peterdu1109/MediaCarousel) | Ranked rows on the home page, such as a Top 10 of what your users watch |
 | [**OpEdSync**](https://github.com/ElieMFR/OpEdSync) | The opening of your favorite anime, as soon as you open its page |
+| [**Méduse TV**](https://github.com/ElieMFR/MeduseTV) | Your Jellyfin on Android TV, with your theme and plugins, driven with the remote |
 
 ## 👥 Authors & Credits
 
@@ -303,6 +304,7 @@ Les autres plugins gardent leur propre apparence.
 | [**NotifySync**](https://github.com/ElieMFR/NotifySync) | Une cloche de notifications avec les derniers films, séries et musiques ajoutés |
 | [**Media Carousel**](https://github.com/peterdu1109/MediaCarousel) | Des rangées classées sur l'accueil, comme un Top 10 de ce que regardent vos utilisateurs |
 | [**OpEdSync**](https://github.com/ElieMFR/OpEdSync) | Le générique de vos animés préférés, dès que vous ouvrez leur page |
+| [**Méduse TV**](https://github.com/ElieMFR/MeduseTV) | Votre Jellyfin sur Android TV, avec votre thème et vos plugins, à la télécommande |
 
 ## 👥 Auteurs & Crédits
 
