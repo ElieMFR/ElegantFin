@@ -8312,3 +8312,15 @@ html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
 .layout-tv .mc-row .card.mc-ranked .cardBox {
     transform-origin: 50% 0 !important;
 }
+
+/* Avis « nouvelle version » sous les Réglages : image vide tant que cette version est la dernière,
+   remplie ensuite sur @main (scripts/notice.py, à lancer à chaque publication). */
+#myPreferencesMenuPage::after {
+    content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-en.svg");
+    display: block;
+    text-align: center;
+}
+
+#myPreferencesMenuPage:lang(fr)::after {
+    content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-fr.svg");
+}

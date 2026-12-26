@@ -5654,3 +5654,11 @@ opacity: 0 !important;
 .layout-tv .mc-row .card.mc-ranked .cardBox {
 transform-origin: 50% 0 !important;
 }
+#myPreferencesMenuPage::after {
+content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-en.svg");
+display: block;
+text-align: center;
+}
+#myPreferencesMenuPage:lang(fr)::after {
+content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-fr.svg");
+}

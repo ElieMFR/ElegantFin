@@ -9,7 +9,7 @@ sinon on en corrige une pendant qu'une autre, ailleurs, continue de gagner.
 C'est exactement ce qui a produit la régression v1.2.88 sur le bouton skip,
 dont les huit règles s'étalaient sur 3 700 lignes.
 
-Source indexée : `ElegantFin-cinema-v1.6.14.css` — 8315 lignes.
+Source indexée : `ElegantFin-cinema-v1.6.14.css` — 8327 lignes.
 
 | Composant | Règles | Zones | Lignes |
 |---|---:|---:|---|
@@ -72,6 +72,7 @@ Source indexée : `ElegantFin-cinema-v1.6.14.css` — 8315 lignes.
 | `emby-scroller-container` | 5 | 4 | 1668–1673, 1706, 2585, 6926 |
 | `endsAt` | 5 | 4 | 1788, 4391, 7015, 7711–7717 |
 | `musicParentName` | 5 | 4 | 1919, 2139, 2427, 5461–5470 |
+| `myPreferencesMenuPage` | 5 | 4 | 354, 4498, 4806, 8316–8324 |
 | `appfooter` | 4 | 4 | 287, 2653, 6953, 7592 |
 | `itemsContainer` | 4 | 4 | 705, 1695, 1730, 4798 |
 | `mediaInfoOfficialRating` | 4 | 4 | 1788, 4391, 7015, 7711 |
@@ -115,7 +116,6 @@ Source indexée : `ElegantFin-cinema-v1.6.14.css` — 8315 lignes.
 | `formDialogHeader` | 3 | 3 | 3825, 7592, 7659 |
 | `iconOsd` | 3 | 3 | 5729, 7592, 7659 |
 | `live_tv` | 3 | 3 | 1919, 2414, 3843 |
-| `myPreferencesMenuPage` | 3 | 3 | 354, 4498, 4806 |
 | `playerStats` | 3 | 3 | 5729, 7659, 7695 |
 | `readOnlyContent` | 3 | 3 | 3851, 5832, 6612 |
 | `sectionTitle-cards` | 3 | 3 | 1668, 4863, 4949 |
@@ -207,6 +207,7 @@ Source indexée : `ElegantFin-cinema-v1.6.14.css` — 8315 lignes.
 | `playlist` | 2 | 2 | 4318, 5981 |
 | `programCell-active` | 2 | 2 | 5531, 8259 |
 | `programSecondaryTitle` | 2 | 2 | 271, 5579 |
+| `py` | 2 | 2 | 1, 8316 |
 | `queue` | 2 | 2 | 1919, 2414 |
 | `reactRoot` | 2 | 2 | 5755, 6734 |
 | `recordingFields` | 2 | 2 | 4543, 4680 |
