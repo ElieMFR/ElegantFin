@@ -2010,9 +2010,12 @@ html.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
     }
 }
 
+/* 13vh et non 20vh : Jellyfin centre le bouton Lire au chargement et fait défiler la fiche
+   (139 px mesurés sur TV Samsung), un logo haut passait alors sous les icônes de l'en-tête.
+   Le bas du logo ne bouge pas. */
 .layout-tv .detailLogo {
     display: var(--clearLogoVisibility);
-    height: 20vh;
+    height: 13vh;
     top: 39vh;
     left: 30vw;
     width: 60vw;
@@ -8302,4 +8305,10 @@ html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
 
 .layout-tv .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__focus-circle {
     opacity: 0 !important;
+}
+
+/* TV, rangées classées (Top 10) de Media Carousel : la carte choisie grossit vers le bas, sinon
+   son haut mord sur le titre de la rangée. */
+.layout-tv .mc-row .card.mc-ranked .cardBox {
+    transform-origin: 50% 0 !important;
 }

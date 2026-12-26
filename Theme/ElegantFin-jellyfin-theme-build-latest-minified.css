@@ -1363,7 +1363,7 @@ margin-top: 0.8em !important;
 }
 .layout-tv .detailLogo {
 display: var(--clearLogoVisibility);
-height: 20vh;
+height: 13vh;
 top: 39vh;
 left: 30vw;
 width: 60vw;
@@ -5650,4 +5650,7 @@ color: #fff !important;
 }
 .layout-tv .mdl-radio__button:focus + .mdl-radio__circles .mdl-radio__focus-circle {
 opacity: 0 !important;
+}
+.layout-tv .mc-row .card.mc-ranked .cardBox {
+transform-origin: 50% 0 !important;
 }
