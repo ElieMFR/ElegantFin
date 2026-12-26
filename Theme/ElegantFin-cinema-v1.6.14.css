@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.13
+/* ElegantFin Cinema Edition v1.6.14
    GPL-2.0. Basé sur ElegantFin de lscambo13 (github.com/lscambo13/ElegantFin) ;
    styles adaptés d'elegantfin-jf12 de mihaif7 (github.com/mihaif7/elegantfin-jf12). */
 /* Cinematic modules for a premium streaming experience */
@@ -55,7 +55,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.13";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.14";
 
     /* Base theme colors */
     color-scheme: dark;

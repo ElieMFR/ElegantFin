@@ -13,6 +13,16 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.14: Title logo and Top 10 on TV
+
+- TV: on detail pages, the title logo is smaller, so it no longer goes behind the top icons when the page scrolls on opening.
+- TV: in the ranked rows of the Media Carousel plugin, the selected poster now grows downwards and no longer covers the row title.
+- Desktop: the screen reader labels of the home tab arrows are in English, or in French when Jellyfin is in French.
+
+The two TV changes were checked on a Samsung Tizen 9.
+
+---
+
 #### v1.6.13: Home page background filled to the bottom on TV
 
 - TV, home page with the Editor's Choice banner (hero style): the dark veil behind the rows, which stopped before the bottom of the screen and left a lighter band, is gone. It no longer darkens the page's background image.
@@ -849,6 +859,16 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.14 : Logo du titre et Top 10 à la télé
+
+- TV : sur les fiches, le logo du titre est plus petit et ne passe plus derrière les icônes du haut quand la page défile à l'ouverture.
+- TV : dans les rangées classées du plugin Media Carousel, l'affiche choisie grossit vers le bas et ne recouvre plus le titre de la rangée.
+- Ordinateur : les libellés des flèches d'onglets de l'accueil, lus par les lecteurs d'écran, sont en anglais, ou en français quand Jellyfin est en français.
+
+Les deux changements TV ont été vérifiés sur une Samsung Tizen 9.
 
 ---
 
