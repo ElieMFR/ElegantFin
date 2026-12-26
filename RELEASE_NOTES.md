@@ -13,6 +13,13 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.15: New version notice in the settings
+
+- Fixed version: a "New version available" box with the GitHub address appears at the bottom of the settings menu once a newer one is out. With `@main`, the theme updates by itself. Nothing shows while you are up to date.
+- It works from this version on: versions released earlier cannot show it.
+
+---
+
 #### v1.6.14: Title logo and Top 10 on TV
 
 - TV: on detail pages, the title logo is smaller, so it no longer goes behind the top icons when the page scrolls on opening.
@@ -859,6 +866,13 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.15 : Avis de nouvelle version dans les Paramètres
+
+- Version figée : un cadre « Nouvelle version disponible » et l'adresse GitHub apparaissent en bas du menu des Paramètres quand une plus récente sort. Avec `@main`, le thème se met à jour seul. Rien ne s'affiche si vous êtes à jour.
+- Il fonctionne à partir de cette version : les versions sorties avant ne peuvent pas l'afficher.
 
 ---
 
