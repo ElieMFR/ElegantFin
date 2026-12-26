@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.15
+/* ElegantFin Cinema Edition v1.6.16
 GPL-2.0. Basé sur ElegantFin de lscambo13 (github.com/lscambo13/ElegantFin) ;
 styles adaptés d'elegantfin-jf12 de mihaif7 (github.com/mihaif7/elegantfin-jf12). */
 @font-face {
@@ -34,7 +34,7 @@ font-display: swap;
 unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
---elegantFinFooterText: "ElegantFin Cinema Edition v1.6.15";
+--elegantFinFooterText: "ElegantFin Cinema Edition v1.6.16";
 color-scheme: dark;
 --darkerGradientPoint: #111827;
 --darkerGradientPointAlpha: rgba(17, 24, 39, 0.85);
@@ -5676,10 +5676,10 @@ opacity: 0 !important;
 transform-origin: 50% 0 !important;
 }
 #myPreferencesMenuPage::after {
-content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-en.svg");
+content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.16-en.svg");
 display: block;
 text-align: center;
 }
 #myPreferencesMenuPage:lang(fr)::after {
-content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-fr.svg");
+content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.16-fr.svg");
 }

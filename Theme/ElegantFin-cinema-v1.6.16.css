@@ -1,4 +1,4 @@
-/* ElegantFin Cinema Edition v1.6.15
+/* ElegantFin Cinema Edition v1.6.16
    GPL-2.0. Basé sur ElegantFin de lscambo13 (github.com/lscambo13/ElegantFin) ;
    styles adaptés d'elegantfin-jf12 de mihaif7 (github.com/mihaif7/elegantfin-jf12). */
 /* Cinematic modules for a premium streaming experience */
@@ -55,7 +55,7 @@
        Enhanced reconnaît ElegantFin à `--elegantFinFooterText` (themer.js,
        `uniqueIdentifier`) et prend `--activeColor` comme accent de ses propres
        éléments (indicateur des lectures en cours…). Vérifié sur la 12.1 (v1.3.10). */
-    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.15";
+    --elegantFinFooterText: "ElegantFin Cinema Edition v1.6.16";
 
     /* Base theme colors */
     color-scheme: dark;
@@ -8345,11 +8345,11 @@ html body #xfusionSearchHeaderButton.MuiIconButton-root:focus-visible {
 /* Avis « nouvelle version » sous les Réglages : image vide tant que cette version est la dernière,
    remplie ensuite sur @main (scripts/notice.py, à lancer à chaque publication). */
 #myPreferencesMenuPage::after {
-    content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-en.svg");
+    content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.16-en.svg");
     display: block;
     text-align: center;
 }
 
 #myPreferencesMenuPage:lang(fr)::after {
-    content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.15-fr.svg");
+    content: url("https://cdn.jsdelivr.net/gh/ElieMFR/ElegantFin@main/Theme/notice/1.6.16-fr.svg");
 }

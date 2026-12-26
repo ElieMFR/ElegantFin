@@ -13,6 +13,20 @@ This release transforms the ElegantFin theme into a professional, premium stream
 
 ---
 
+#### v1.6.16: Row arrows, keyboard focus and TV readability
+
+- Desktop: on the Suggestions and Genres tabs, the two row arrows are back on each side.
+- Keyboard: the open tab turns white when it has focus.
+- Guide, desktop and phone: the chosen day stays purple after a click.
+- Desktop: the "Save" buttons react to the mouse.
+- TV: thicker white frame around the selected poster.
+- TV: titles under the other posters of a row are easier to read; only their artwork is dimmed.
+- TV: the arrows of the Editor's Choice banner stay on one line.
+
+Checked by applying the rules to the web client in a browser, not yet on a TV.
+
+---
+
 #### v1.6.15: New version notice in the settings
 
 - Fixed version: a "New version available" box with the GitHub address appears at the bottom of the settings menu once a newer one is out. With `@main`, the theme updates by itself. Nothing shows while you are up to date.
@@ -866,6 +880,20 @@ The music screen was checked on a Samsung Tizen 9. The other changes were checke
 ### Edition Cinema : modules cinematiques par-dessus ElegantFin
 
 Cette version transforme le theme ElegantFin en une experience de streaming professionnelle inspiree des grandes apps de streaming, tout en gardant la compatibilite complete avec bureau, mobile et TV.
+
+---
+
+#### v1.6.16 : flèches des rangées, repère au clavier et lisibilité à la télé
+
+- PC : dans les onglets Suggestions et Genres, les deux flèches d'une rangée sont de nouveau de chaque côté.
+- Clavier : l'onglet ouvert passe en blanc quand il a le focus.
+- Guide, PC et téléphone : le jour choisi reste violet après un clic.
+- PC : les boutons « Sauvegarder » réagissent à la souris.
+- TV : cadre blanc plus épais autour de l'affiche choisie.
+- TV : les titres sous les autres affiches d'une rangée sont plus lisibles ; seule leur image est assombrie.
+- TV : les flèches de la bannière Editor's Choice tiennent sur une ligne.
+
+Vérifié en appliquant les règles à l'interface web dans un navigateur, pas encore sur une télé.
 
 ---
 

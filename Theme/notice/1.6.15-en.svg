@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="48" viewBox="0 0 260 48" font-family="Inter, Roboto, Arial, sans-serif" text-anchor="middle" fill="#fff">
+<rect x="0.5" y="0.5" width="259" height="47" rx="10" fill="#22234a" stroke="#775BF4"/>
+<text x="130" y="21" font-size="13" font-weight="700">New version available</text>
+<text x="130" y="38" font-size="12" opacity="0.8">github.com/ElieMFR/ElegantFin</text>
+</svg>
