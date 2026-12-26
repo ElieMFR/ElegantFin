@@ -3811,6 +3811,12 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
     border-radius: 0.5em;
 }
 
+/* Hors TV, le jour cliqué garde le focus : il reste violet tant que ce n'est pas le clavier. */
+:root:not(.layout-tv) .guide-date-tab-button.emby-tab-button-active:focus:not(:focus-visible) {
+    background-color: var(--activeColor) !important;
+    color: #fff !important;
+}
+
 #btnDeleteImage {
     background: var(--btnDeleteColor);
     border: solid var(--btnDeleteBorderColor) var(--borderWidth);
@@ -3819,6 +3825,13 @@ div[data-type="PhotoAlbum"] .play_arrow:before {
 .button-submit {
     background: var(--btnSubmitColor) !important;
     border: solid var(--btnSubmitBorderColor) var(--borderWidth) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :root:not(.layout-tv) .button-submit:hover:not(:focus),
+    :root:not(.layout-tv) .userPreferencesPage .MuiButton-containedPrimary:hover:not(:focus) {
+        background: var(--activeColor) !important;
+    }
 }
 
 /* `.collapseContent` retiré de ce groupe : plus haut, `.collapseContent { background-color:
@@ -6595,6 +6608,13 @@ html:lang(fr) .visualLoginForm::before {
     font-weight: 600 !important;
 }
 
+/* L'onglet actif reste violet au repos ; au clavier il passe en blanc, sinon le focus ne se
+   voit pas. Règle à part : un moteur sans `:focus-visible` la rejette seule. */
+:root:not(.layout-tv) .sectionTabs .emby-tab-button-active:focus-visible {
+    background-color: #fff !important;
+    color: #000 !important;
+}
+
 /* this increases page top padding when section tabs are expanded */
 .libraryPage:not(.noSecondaryNavPage) {
     padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
@@ -6706,6 +6726,13 @@ html:lang(fr) .visualLoginForm::before {
 .layout-tv .editorsChoiceHeroMode .editorsChoiceItemBanner .editorsChoiceBackdrop {
     -webkit-mask-image: linear-gradient(#000 55%, transparent) !important;
     mask-image: linear-gradient(#000 55%, transparent) !important;
+}
+
+/* Trois boutons de 52 px dans un conteneur de 140 px : la flèche « suivant » passait à la ligne. */
+.layout-tv .editorsChoiceContainer .splide__arrows {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
 }
 
 /* La bannière, positionnée, se peint par-dessus le titre de la première rangée. */
@@ -6852,14 +6879,14 @@ html:lang(fr) .visualLoginForm::before {
    demande de l'utilisateur) ; le survol n'a pas d'ombre propre. */
 .layout-tv .card:focus .cardScalable {
     box-shadow:
-        inset 0 0 0 3px rgba(255, 255, 255, 0.95),
+        0 0 0 3px #fff,
         0 0 16px rgba(255, 255, 255, 0.3) !important;
 }
 
 /* ⚠️ SÉPARÉ : ne jamais recoller ces deux règles (sélecteur moderne). */
 .layout-tv .card:focus-visible .cardScalable {
     box-shadow:
-        inset 0 0 0 3px rgba(255, 255, 255, 0.95),
+        0 0 0 3px #fff,
         0 0 16px rgba(255, 255, 255, 0.3) !important;
 }
 
@@ -7214,13 +7241,13 @@ html:lang(fr) .missingIndicator::after {
     transition: none !important;
 }
 
-.layout-tv .emby-scroller:focus-within .card:not(:focus) {
+.layout-tv .emby-scroller:focus-within .card:not(:focus) .cardScalable {
     opacity: 0.5;
 }
 
 /* Cartes Seerr : le focus est sur un enfant de la carte, qui restait à 50 %.
    Règle à part : un moteur sans `:focus-within` la rejette seule. */
-html.layout-tv body .emby-scroller:focus-within .card:focus-within {
+html.layout-tv body .emby-scroller:focus-within .card:focus-within .cardScalable {
     opacity: 1;
     transition: none !important;
 }
@@ -7232,7 +7259,7 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .layout-tv .emby-scroller:focus-within .card:not(:focus) {
+    .layout-tv .emby-scroller:focus-within .card:not(:focus) .cardScalable {
         opacity: 1 !important;
     }
 }
@@ -7395,12 +7422,14 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
         z-index: 10 !important;
     }
 
-    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="left"] {
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="left"],
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button.btnPrev {
         left: 0 !important;
         right: auto !important;
     }
 
-    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="right"] {
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="right"],
+    .layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button.btnNext {
         right: 0 !important;
         left: auto !important;
     }

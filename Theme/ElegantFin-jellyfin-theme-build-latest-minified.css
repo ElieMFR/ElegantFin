@@ -2667,6 +2667,10 @@ background-color: #fff !important;
 color: #000 !important;
 border-radius: 0.5em;
 }
+:root:not(.layout-tv) .guide-date-tab-button.emby-tab-button-active:focus:not(:focus-visible) {
+background-color: var(--activeColor) !important;
+color: #fff !important;
+}
 #btnDeleteImage {
 background: var(--btnDeleteColor);
 border: solid var(--btnDeleteBorderColor) var(--borderWidth);
@@ -2674,6 +2678,12 @@ border: solid var(--btnDeleteBorderColor) var(--borderWidth);
 .button-submit {
 background: var(--btnSubmitColor) !important;
 border: solid var(--btnSubmitBorderColor) var(--borderWidth) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+:root:not(.layout-tv) .button-submit:hover:not(:focus),
+:root:not(.layout-tv) .userPreferencesPage .MuiButton-containedPrimary:hover:not(:focus) {
+background: var(--activeColor) !important;
+}
 }
 .formDialogFooter:not(.formDialogFooter-clear),
 .formDialogHeader:not(.formDialogHeader-clear) {
@@ -4596,6 +4606,10 @@ background-color: var(--activeColor) !important;
 color: #fff !important;
 font-weight: 600 !important;
 }
+:root:not(.layout-tv) .sectionTabs .emby-tab-button-active:focus-visible {
+background-color: #fff !important;
+color: #000 !important;
+}
 .libraryPage:not(.noSecondaryNavPage) {
 padding-top: calc(var(--appBarHeight) * 2 + 0.5em) !important;
 }
@@ -4663,6 +4677,11 @@ background: linear-gradient(var(--darkerGradientPoint) 25em, rgba(17, 24, 39, 0)
 .layout-tv .editorsChoiceHeroMode .editorsChoiceItemBanner .editorsChoiceBackdrop {
 -webkit-mask-image: linear-gradient(#000 55%, transparent) !important;
 mask-image: linear-gradient(#000 55%, transparent) !important;
+}
+.layout-tv .editorsChoiceContainer .splide__arrows {
+display: flex !important;
+flex-wrap: nowrap !important;
+width: max-content !important;
 }
 .layout-tv .editorsChoiceHeroMode .editorsChoiceContainer ~ .verticalSection {
 position: relative;
@@ -4755,12 +4774,12 @@ box-shadow: none !important;
 }
 .layout-tv .card:focus .cardScalable {
 box-shadow:
-inset 0 0 0 3px rgba(255, 255, 255, 0.95),
+0 0 0 3px #fff,
 0 0 16px rgba(255, 255, 255, 0.3) !important;
 }
 .layout-tv .card:focus-visible .cardScalable {
 box-shadow:
-inset 0 0 0 3px rgba(255, 255, 255, 0.95),
+0 0 0 3px #fff,
 0 0 16px rgba(255, 255, 255, 0.3) !important;
 }
 .layout-tv .dialog:not(.dialog-fullscreen),
@@ -4982,10 +5001,10 @@ filter: none !important;
 opacity: 1;
 transition: none !important;
 }
-.layout-tv .emby-scroller:focus-within .card:not(:focus) {
+.layout-tv .emby-scroller:focus-within .card:not(:focus) .cardScalable {
 opacity: 0.5;
 }
-html.layout-tv body .emby-scroller:focus-within .card:focus-within {
+html.layout-tv body .emby-scroller:focus-within .card:focus-within .cardScalable {
 opacity: 1;
 transition: none !important;
 }
@@ -4994,7 +5013,7 @@ border-color: #fff !important;
 box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 0 16px rgba(255, 255, 255, 0.3) !important;
 }
 @media (prefers-reduced-motion: reduce) {
-.layout-tv .emby-scroller:focus-within .card:not(:focus) {
+.layout-tv .emby-scroller:focus-within .card:not(:focus) .cardScalable {
 opacity: 1 !important;
 }
 }
@@ -5102,11 +5121,13 @@ background: rgba(0, 0, 0, 0.65) padding-box !important;
 opacity: 0 !important;
 z-index: 10 !important;
 }
-.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="left"] {
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="left"],
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button.btnPrev {
 left: 0 !important;
 right: auto !important;
 }
-.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="right"] {
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button[data-direction="right"],
+.layout-desktop .verticalSection > .emby-scrollbuttons .emby-scrollbuttons-button.btnNext {
 right: 0 !important;
 left: auto !important;
 }
