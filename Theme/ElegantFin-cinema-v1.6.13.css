@@ -7521,13 +7521,21 @@ html.layout-tv body .jellyseerr-card:focus-within .cardScalable {
     }
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(right) {
-        content: "chevron_right" / "Onglets suivants";
+        content: "chevron_right" / "Next tabs";
         right: 0;
     }
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(left) {
-        content: "chevron_left" / "Onglets précédents";
+        content: "chevron_left" / "Previous tabs";
         left: 0;
+    }
+
+    .layout-desktop:lang(fr) .headerTabs .emby-tabs.scrollX::scroll-button(right) {
+        content: "chevron_right" / "Onglets suivants";
+    }
+
+    .layout-desktop:lang(fr) .headerTabs .emby-tabs.scrollX::scroll-button(left) {
+        content: "chevron_left" / "Onglets précédents";
     }
 
     .layout-desktop .headerTabs .emby-tabs.scrollX::scroll-button(*):hover {
